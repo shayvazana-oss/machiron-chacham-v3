@@ -6,7 +6,7 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      // Dark night-violet page like the hero film: one violet accent for actions, the mascots' colours as section light. Values live in src/index.css.
+      // Bright page: white ground, warm grey panels, one violet for actions, the agents' colours as accents. Values live in src/index.css.
       colors: {
         bg: token('bg'),
         surface: token('surface'),
@@ -16,6 +16,8 @@ export default {
         line: token('line'),
         accent: token('accent'),
         'accent-ink': token('accent-ink'),
+        ok: token('ok'),
+        bad: token('bad'),
         'accent-hi': token('accent-hi'),
         night: '#0C0F0B', // fixed dark used on top of media, same in both themes
       },

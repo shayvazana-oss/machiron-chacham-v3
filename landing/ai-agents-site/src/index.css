@@ -6,24 +6,28 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tokens. The page speaks the film's language: a deep night-violet ground, glassy cards, light ink, one violet accent,
-   and each section lit by one mascot colour (see .tint-*). */
+/* Tokens. A bright page in the manner of the film's daylight office: white ground, warm grey panels, white cards,
+   near-black ink, one violet for actions. The agents' colours are the accents. */
 :root {
-  color-scheme: dark;
-  --bg: 18 12 38;
-  --surface: 30 22 62;
-  --card: 27 20 56;
-  --ink: 246 244 255;
-  --muted: 184 176 214;
-  --line: 60 49 102;
-  --accent: 124 92 255;
-  --accent-hi: 201 188 255;
+  color-scheme: light;
+  --bg: 255 255 255;
+  --surface: 243 241 238;
+  --card: 255 255 255;
+  --ink: 23 20 31;
+  --muted: 104 100 112;
+  --line: 228 224 218;
+  --accent: 108 76 255;
+  --accent-hi: 88 56 230;
   --accent-ink: 255 255 255;
-  --c: 150 120 255;
-  --c2: 111 214 255;
+  --ok: 19 138 75;
+  --bad: 200 60 40;
+  --c: 139 108 255;
+  --c2: 47 168 245;
+  --ct: 98 62 240;
 }
-/* App screens inside the page (the agent's previews) stay light, like real apps. */
-.light { --bg: 255 255 255; --surface: 245 242 255; --card: 255 255 255; --ink: 27 21 48; --muted: 92 86 116; --line: 230 225 245; --accent-hi: 88 56 230; color: rgb(var(--ink)); }
+/* Zones that sit on film or on the violet panel. */
+.dark { --bg: 18 12 38; --surface: 30 22 62; --card: 27 20 56; --ink: 246 244 255; --muted: 200 194 226; --line: 60 49 102; --accent-hi: 201 188 255; --ok: 74 222 128; --bad: 255 138 122; color: rgb(var(--ink)); }
+.light { --bg: 255 255 255; --surface: 243 241 238; --card: 255 255 255; --ink: 23 20 31; --muted: 104 100 112; --line: 228 224 218; --accent-hi: 88 56 230; --ok: 19 138 75; --bad: 200 60 40; color: rgb(var(--ink)); }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-padding-top: 5rem; }
@@ -49,20 +53,6 @@
   .no-bar { scrollbar-width: none; }
   .no-bar::-webkit-scrollbar { display: none; }
 }
-
-/* Section grounds: the hero gets all the mascot colours as soft light; the rest take one each. */
-.hero-bg { background:
-  radial-gradient(38% 45% at 88% 12%, #FFE2CC 0%, transparent 70%),
-  radial-gradient(34% 42% at 8% 28%, #E3F6C4 0%, transparent 70%),
-  radial-gradient(40% 50% at 30% 100%, #D7F1FF 0%, transparent 70%),
-  radial-gradient(34% 40% at 70% 85%, #FFDDEE 0%, transparent 70%),
-  #F4F0FF; }
-/* Each section is lit by one mascot colour, like the film's agents on a dark desk. */
-.tint-orange { background: radial-gradient(55% 70% at 92% 0%, rgb(255 150 70 / 0.16), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgb(255 150 70 / 0.07), transparent 70%), rgb(var(--bg)); }
-.tint-cyan { background: radial-gradient(55% 70% at 8% 0%, rgb(111 214 255 / 0.15), transparent 70%), radial-gradient(40% 50% at 100% 100%, rgb(111 214 255 / 0.07), transparent 70%), rgb(var(--bg)); }
-.tint-lime { background: radial-gradient(55% 70% at 92% 0%, rgb(182 235 92 / 0.13), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgb(182 235 92 / 0.06), transparent 70%), rgb(var(--bg)); }
-.tint-pink { background: radial-gradient(55% 70% at 8% 0%, rgb(255 126 184 / 0.15), transparent 70%), radial-gradient(40% 50% at 100% 100%, rgb(255 126 184 / 0.07), transparent 70%), rgb(var(--bg)); }
-.tint-violet { background: radial-gradient(55% 70% at 92% 0%, rgb(150 120 255 / 0.2), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgb(150 120 255 / 0.09), transparent 70%), rgb(var(--bg)); }
 
 /* Hero computer: the n8n-style workflow on the screen. */
 .wf { background-image: radial-gradient(rgb(var(--ink) / 0.09) 1px, transparent 1.2px); background-size: 18px 18px; }
@@ -107,38 +97,39 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
 }
-.light .text-\[\#4ADE80\] { color: #138A4B; }
 
-/* ---------------------------------------------------------------- Scenes: the film carries on down the page.
-   A scene is lit by two soft lights in its agent colour (--c, --c2) that drift slowly, over a faint workflow grid. */
-.scene { position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid rgb(255 255 255 / 0.06); }
-.scene::before { content: ''; position: absolute; inset: -12%; z-index: -1; pointer-events: none;
-  background: radial-gradient(30% 30% at 82% 36%, rgb(var(--c) / 0.34), transparent 72%), radial-gradient(28% 28% at 12% 68%, rgb(var(--c2) / 0.22), transparent 72%);
-  animation: drift 14s ease-in-out infinite alternate; will-change: transform; }
-.scene-flip::before { background: radial-gradient(30% 30% at 16% 36%, rgb(var(--c) / 0.34), transparent 72%), radial-gradient(28% 28% at 88% 68%, rgb(var(--c2) / 0.22), transparent 72%); animation-direction: alternate-reverse; }
-.scene::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: radial-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1.3px); background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(75% 55% at 50% 0%, #000 0%, transparent 78%); mask-image: radial-gradient(75% 55% at 50% 0%, #000 0%, transparent 78%); }
-@keyframes drift { from { transform: translate3d(-4%, -2%, 0) scale(1); } to { transform: translate3d(5%, 2%, 0) scale(1.1); } }
+/* ---------------------------------------------------------------- Scenes: soft rounded panels on the white page. */
+.scene { position: relative; overflow: hidden; margin: 0.5rem 0.5rem 0; border-radius: 28px; background: rgb(var(--surface)); }
+.scene .page { padding-inline: 1rem; }
+@media (min-width: 640px) { .scene { margin: 0.75rem 0.75rem 0; } .scene .page { padding-inline: 2rem; } }
+@media (min-width: 1024px) { .scene { margin: 1.25rem 1.25rem 0; border-radius: 40px; } }
 
-/* Section opener: a workflow node, fed by a wire from the section above with a packet running down it. */
-.node-chip { --wire: 4rem; position: relative; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0.7rem 0.3rem 0.85rem; border-radius: 999px;
-  font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 0.78rem; color: rgb(var(--c)); border: 1px solid rgb(var(--c) / 0.45); background: rgb(var(--c) / 0.1); }
-@media (min-width: 1024px) { .node-chip { --wire: 6rem; } }
-.node-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: rgb(var(--c)); box-shadow: 0 0 0 4px rgb(var(--c) / 0.2), 0 0 14px rgb(var(--c)); }
-.node-chip::before { content: ''; position: absolute; bottom: 100%; right: calc(0.95rem - 1px); width: 2px; height: var(--wire); background: linear-gradient(to bottom, transparent, rgb(var(--c) / 0.75)); }
-.node-chip::after { content: ''; position: absolute; bottom: 100%; right: calc(0.95rem - 4px); width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--c)); box-shadow: 0 0 12px 2px rgb(var(--c));
-  animation: drop 2.6s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
-@keyframes drop { 0% { transform: translateY(calc(var(--wire) * -1)); opacity: 0; } 20% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(2px); opacity: 0; } }
+/* Section opener chip. */
+.node-chip { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0.7rem 0.3rem 0.85rem; border-radius: 999px; background: rgb(var(--card));
+  font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 0.78rem; color: rgb(var(--ct)); box-shadow: 0 4px 12px -8px rgb(23 20 31 / 0.4); }
+.node-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: rgb(var(--c)); }
 
-/* Glass card with the scene colour on its rim; .lift raises it and lights it on hover. */
-.glass { border: 1px solid transparent; border-radius: 22px;
-  background: linear-gradient(rgb(var(--card) / 0.82), rgb(var(--card) / 0.82)) padding-box,
-    linear-gradient(140deg, rgb(var(--c) / 0.8), rgb(255 255 255 / 0.1) 34%, rgb(255 255 255 / 0.05) 66%, rgb(var(--c2) / 0.5)) border-box;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 24px 50px -32px rgb(0 0 0 / 0.9); }
-.lift { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s, border-color 0.3s; }
-@media (hover: hover) { .lift:hover { transform: translateY(-6px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 30px 70px -28px rgb(var(--c) / 0.75); } }
-.grad { background-image: linear-gradient(100deg, rgb(var(--c2)), rgb(var(--c))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* White card; .lift raises it on hover. (.glass and .grad keep their names from the earlier dark pass.) */
+.glass { border-radius: 22px; background: rgb(var(--card)); box-shadow: 0 1px 2px rgb(23 20 31 / 0.05), 0 14px 34px -22px rgb(23 20 31 / 0.28); }
+.lift { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s; }
+@media (hover: hover) { .lift:hover { transform: translateY(-5px); box-shadow: 0 1px 2px rgb(23 20 31 / 0.05), 0 26px 50px -24px rgb(var(--c) / 0.75); } }
+.grad { color: rgb(var(--ct)); }
+
+/* Bots. --ex / --ey (−1..1) are set every frame from the pointer. */
+.bot-wrap { display: block; aspect-ratio: 1; }
+.bot { --ex: 0; --ey: 0; display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
+.bot-body { transform-origin: 50% 92%; transform: translate(calc(var(--ex) * 2.5px), calc(var(--ey) * 1.5px)) rotate(calc(var(--ex) * 5deg)); }
+.bot-eyes { transform: translate(calc(var(--ex) * 9px), calc(var(--ey) * 8px)); }
+.bot-eye { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite; animation-delay: var(--blink, 0s); }
+@keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+.bot-smile { opacity: 0; }
+.bot:hover .bot-open, .bot-happy .bot-open { opacity: 0; }
+.bot:hover .bot-smile, .bot-happy .bot-smile { opacity: 1; }
+.bot:hover, .bot-happy { animation: squish 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes squish { 0% { transform: scale(1, 1); } 30% { transform: scale(1.12, 0.86); } 60% { transform: scale(0.94, 1.08); } 100% { transform: scale(1, 1); } }
+.bot-sleepy .bot-eye { animation: none; transform: scaleY(0.28) translateY(60%); }
+.bot-think .bot-eyes { animation: scan 0.9s ease-in-out infinite alternate; }
+@keyframes scan { from { transform: translate(-8px, -4px); } to { transform: translate(8px, -4px); } }
 
 /* Arrive on scroll. */
 .rv { opacity: 0; transform: translateY(26px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
