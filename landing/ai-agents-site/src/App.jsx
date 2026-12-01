@@ -301,15 +301,15 @@ function TaskStudio() {
     setDraft('')
   }
   const halted = !reduceMotion && (!visible || !motion)
-  const doneAt = 0.6 + task.steps.length * STEP_GAP
-  const [done, setDone] = useState(reduceMotion)
+  // Every step is listed from the start: done, in progress, or waiting. The card never shows an empty gap.
+  const [cur, setCur] = useState(reduceMotion ? 99 : 0) // index of the step in progress
+  useEffect(() => { if (!reduceMotion) setCur(0) }, [runId])
   useEffect(() => {
-    if (reduceMotion) return
-    setDone(false)
-    if (halted) return
-    const id = setTimeout(() => setDone(true), doneAt * 1000)
+    if (reduceMotion || halted || cur > task.steps.length) return
+    const id = setTimeout(() => setCur((c) => c + 1), (cur === 0 ? 0.6 : STEP_GAP) * 1000)
     return () => clearTimeout(id)
-  }, [runId, halted])
+  }, [cur, halted, runId])
+  const done = cur > task.steps.length
   return (
     <div ref={box} className="grid gap-5 lg:grid-cols-12 lg:gap-8">
       <div className="lg:col-span-5">
@@ -344,20 +344,37 @@ function TaskStudio() {
             <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-line px-2.5 py-1 font-mono text-xs"><Mark {...task.model} className="h-3.5 w-3.5" />{task.model.name}</span>
           </div>
           <ol className="mt-4 space-y-2">
-            {task.steps.map((st, i) => (
-              <li key={st} className="b relative flex items-center gap-2.5 text-[0.95rem]" style={d(0.3 + i * STEP_GAP)}>
-                <span className="relative grid h-5 w-5 shrink-0 place-items-center">
-                  <span className="leave absolute h-4 w-4 rounded-full border-2 border-accent border-t-transparent spin" style={d(0.3 + (i + 1) * STEP_GAP - 0.05)} />
-                  <CheckCircle size={20} weight="fill" className="b absolute text-ok" style={d(0.3 + (i + 1) * STEP_GAP)} />
-                </span>
-                {st}
-              </li>
-            ))}
+            {task.steps.map((st, i) => {
+              const state = i + 1 < cur ? 'done' : i + 1 === cur ? 'work' : 'wait'
+              return (
+                <li key={st} className={`flex items-center gap-2.5 text-[0.95rem] transition-colors duration-300 ${state === 'wait' ? 'text-muted/60' : ''}`}>
+                  <span className="grid h-5 w-5 shrink-0 place-items-center">
+                    {state === 'done' && <CheckCircle size={20} weight="fill" className="fade-in text-ok" />}
+                    {state === 'work' && <span className="spin-loop h-4 w-4 rounded-full border-2 border-accent border-t-transparent" />}
+                    {state === 'wait' && <span className="h-3.5 w-3.5 rounded-full border-2 border-line" />}
+                  </span>
+                  {st}
+                </li>
+              )
+            })}
           </ol>
-          <div className="b mt-5" style={d(doneAt)}>
-            <p className="mb-2 flex items-center gap-2 font-display font-semibold text-ok"><Sparkle size={18} weight="fill" />מוכן. זה מה שהסוכן הכין:</p>
-            <TaskResult id={task.id} />
-            <a href="#quiz" className="mt-4 inline-flex items-center gap-2 font-semibold text-accent-hi underline-offset-4 hover:underline">רוצים ללמוד לבנות סוכן כזה? השאירו פרטים<Arrow /></a>
+          <div className="mt-5">
+            {done ? (
+              <div className="fade-in">
+                <p className="mb-2 flex items-center gap-2 font-display font-semibold text-ok"><Sparkle size={18} weight="fill" />מוכן. זה מה שהסוכן הכין:</p>
+                <TaskResult id={task.id} />
+                <a href="#quiz" className="mt-4 inline-flex items-center gap-2 font-semibold text-accent-hi underline-offset-4 hover:underline">רוצים ללמוד לבנות סוכן כזה? השאירו פרטים<Arrow /></a>
+              </div>
+            ) : (
+              <div aria-hidden="true">
+                <p className="mb-2 flex items-center gap-2 font-display font-semibold text-muted"><Sparkle size={18} weight="fill" className="animate-pulse" />מכין את התוצאה…</p>
+                <div className="space-y-2.5 rounded-xl border border-dashed border-line p-4">
+                  <i className="block h-3 w-2/3 animate-pulse rounded-full bg-surface" />
+                  <i className="block h-3 w-1/2 animate-pulse rounded-full bg-surface" />
+                  <i className="block h-12 w-full animate-pulse rounded-lg bg-surface" />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
