@@ -3,6 +3,7 @@ import {
   ArrowLeft, Phone, Pause, Play, List, X, CheckCircle, Check, Certificate, CaretDown,
   OpenAiLogo, Lightning, Megaphone, Clock, Globe, PaperPlaneRight, Sparkle, Briefcase, UsersThree, Wrench, Laptop, ChatsCircle,
 } from '@phosphor-icons/react'
+import { isLive, track } from './track.js'
 import {
   IMG, VID, LOGO, PHONE, PRIVACY_URL, TERMS_URL, NAV_LINKS, STATS, AUDIENCE, ADMISSION, CAPABILITIES,
   PROJECTS, PHASES, ROLES, CERTS, TRACKS, FORM_TRACKS, FAQS,
@@ -291,13 +292,13 @@ function TaskStudio() {
   const [prompt, setPrompt] = useState(TASKS[0].chip)
   const [runId, setRunId] = useState(0)
   const [draft, setDraft] = useState('')
-  const start = (t, text) => { setTask(t); setPrompt(text); setRunId((v) => v + 1) }
+  const start = (t, text, typed = false) => { track('task_demo', { task: t.id, typed }); setTask(t); setPrompt(text); setRunId((v) => v + 1) }
   const onSubmit = (e) => {
     e.preventDefault()
     const text = draft.trim()
     if (!text) return
     const t = TASKS.find((x) => x.words.some((w) => text.includes(w))) || TASKS[1]
-    start(t, text)
+    start(t, text, true)
     setDraft('')
   }
   const halted = !reduceMotion && (!visible || !motion)
@@ -394,7 +395,6 @@ function readUtm() {
   } catch { /* storage unavailable */ }
   return saved
 }
-const isLive = () => /^https?:$/.test(window.location.protocol) && !/claude|localhost|127\.0\.0\.1/.test(window.location.hostname)
 
 function Field({ label, id, error, ...props }) {
   return (
@@ -410,7 +410,7 @@ function Field({ label, id, error, ...props }) {
 function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }) {
   const [status, setStatus] = useState('idle') // idle | sending | sent
   const [errors, setErrors] = useState({})
-  const [track, setTrack] = useState(initialTrack)
+  const [trackName, setTrack] = useState(initialTrack)
   const utm = useRef({})
   useEffect(() => { utm.current = readUtm() }, [])
   const onSubmit = async (e) => {
@@ -426,16 +426,14 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
     if (Object.keys(errs).length) return
     setStatus('sending')
     const done = () => {
-      window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({ event: 'generate_lead', form: 'lead-ai-agents', form_place: place, track: track || 'לא נבחר', ...extra })
-      if (window.fbq) { try { window.fbq('track', 'Lead') } catch { /* pixel not ready */ } }
+      track('generate_lead', { form: 'lead-ai-agents', form_place: place, track: trackName || 'לא נבחר', ...extra })
       setStatus('sent')
       onSent?.()
     }
     if (!isLive()) return setTimeout(done, 900) // preview: nothing is sent
     const body = new URLSearchParams({
       'form-name': 'lead-ai-agents', subject: 'ליד חדש: קורס AI Agents', 'bot-field': val('bot-field'),
-      name: val('name'), mobile, email: val('email'), track,
+      name: val('name'), mobile, email: val('email'), track: trackName,
       consent_marketing: el.namedItem('consent_marketing').checked ? 'yes' : '', consent_terms: 'yes',
       page_url: window.location.href.split('#')[0], form_place: place, ...extra, ...utm.current,
     })
@@ -468,8 +466,8 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
           <legend className="mb-2 font-medium">מסלול מימון לבדיקה (לא חובה)</legend>
           <div className="flex flex-wrap gap-2">
             {FORM_TRACKS.map((t) => (
-              <button type="button" key={t} onClick={() => setTrack(track === t ? '' : t)} aria-pressed={track === t}
-                className={`rounded-full px-4 py-2 transition-colors duration-300 ${track === t ? 'bg-accent text-accent-ink' : 'text-muted ring-1 ring-inset ring-line hover:text-ink'}`}>{t}</button>
+              <button type="button" key={t} onClick={() => setTrack(trackName === t ? '' : t)} aria-pressed={trackName === t}
+                className={`rounded-full px-4 py-2 transition-colors duration-300 ${trackName === t ? 'bg-accent text-accent-ink' : 'text-muted ring-1 ring-inset ring-line hover:text-ink'}`}>{t}</button>
             ))}
           </div>
         </fieldset>
@@ -1104,9 +1102,14 @@ function Quiz({ quizRef, id = 'quiz', place = 'quiz', closing = false }) {
   const [a, setA] = useState({})
   const [step, setStep] = useState(0)
   const [sent, setSent] = useState(false)
-  const pick = (key, v) => { setA((x) => ({ ...x, [key]: v })); setStep((s) => s + 1) }
+  const pick = (key, v) => {
+    track(step === 0 ? 'quiz_start' : 'quiz_answer', { quiz: place, step: step + 1, question: key, answer: v })
+    if (step === QUIZ.length - 1) track('quiz_complete', { quiz: place })
+    setA((x) => ({ ...x, [key]: v }))
+    setStep((s) => s + 1)
+  }
   const done = step >= QUIZ.length
-  const track = a.track && a.track.startsWith('לא יודעים') ? '' : a.track
+  const route = a.track && a.track.startsWith('לא יודעים') ? '' : a.track
   return (
     <Scene tone="violet" id={id} ref={quizRef} className={closing ? '!bg-[#ECE8FF]' : ''} aria-label="בדיקת התאמה ומימון">
       <div className="page grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-20">
@@ -1165,10 +1168,10 @@ function Quiz({ quizRef, id = 'quiz', place = 'quiz', closing = false }) {
                 {!sent && (
                   <div className="mb-5 rounded-2xl bg-surface p-4">
                     <p className="font-semibold">{FIT[a.role] || 'הקורס פתוח לכל מי שעומד בתנאי הקבלה: יכולת בסיסית בעבודת מחשב ואנגלית ברמה בסיסית.'}</p>
-                    <p className="mt-1 text-muted">{track ? `השאירו פרטים, ויועץ לימודים יבדוק איתכם את ${track === 'מילואימניקים' ? 'המימון למילואימניקים' : track}.` : 'השאירו פרטים, ויועץ לימודים יבדוק איתכם איזה מסלול מימון מתאים לכם.'}</p>
+                    <p className="mt-1 text-muted">{route ? `השאירו פרטים, ויועץ לימודים יבדוק איתכם את ${route === 'מילואימניקים' ? 'המימון למילואימניקים' : route}.` : 'השאירו פרטים, ויועץ לימודים יבדוק איתכם איזה מסלול מימון מתאים לכם.'}</p>
                   </div>
                 )}
-                <LeadForm place={place} initialTrack={track} extra={{ role: a.role || '', goal: a.goal || '' }} onSent={() => setSent(true)} />
+                <LeadForm place={place} initialTrack={route} extra={{ role: a.role || '', goal: a.goal || '' }} onSent={() => setSent(true)} />
                 {!sent && <button type="button" onClick={() => setStep(QUIZ.length - 1)} className="mt-3 text-sm text-muted underline-offset-4 hover:underline">חזרה לשאלה הקודמת</button>}
               </div>
             )}
