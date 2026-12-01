@@ -156,6 +156,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .scene { transform: translateY(calc((1 - var(--in, 1)) * 90px)) scale(calc(0.92 + var(--in, 1) * 0.08)); transform-origin: 50% 0; opacity: calc(0.35 + var(--in, 1) * 0.65); }
   .band { transform: scale(calc(1.22 - var(--in, 1) * 0.22)); }
+  #quiz, #contact { transform: none; opacity: 1; } /* jump targets: no docking, so a link lands exactly on them */
 }
 /* 3. Heading words rise one by one; the intro follows. */
 .word { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.08em 0 0.16em; margin: -0.08em 0 -0.16em; }

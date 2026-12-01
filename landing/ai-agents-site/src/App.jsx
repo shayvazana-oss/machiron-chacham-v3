@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft, Phone, Pause, Play, List, X, CheckCircle, Check, Certificate, CaretDown,
-  OpenAiLogo, Lightning, Megaphone, Clock, Globe, PaperPlaneRight, Sparkle,
+  OpenAiLogo, Lightning, Megaphone, Clock, Globe, PaperPlaneRight, Sparkle, Briefcase, UsersThree, Wrench, Laptop, ChatsCircle,
 } from '@phosphor-icons/react'
 import {
   IMG, VID, LOGO, PHONE, PRIVACY_URL, TERMS_URL, NAV_LINKS, STATS, AUDIENCE, ADMISSION, CAPABILITIES,
@@ -390,10 +390,10 @@ function Field({ label, id, error, ...props }) {
   )
 }
 
-function LeadForm({ place, full = false, onSent }) {
+function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }) {
   const [status, setStatus] = useState('idle') // idle | sending | sent
   const [errors, setErrors] = useState({})
-  const [track, setTrack] = useState('')
+  const [track, setTrack] = useState(initialTrack)
   const utm = useRef({})
   useEffect(() => { utm.current = readUtm() }, [])
   const onSubmit = async (e) => {
@@ -410,7 +410,7 @@ function LeadForm({ place, full = false, onSent }) {
     setStatus('sending')
     const done = () => {
       window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({ event: 'generate_lead', form: 'lead-ai-agents', form_place: place, track: track || 'לא נבחר' })
+      window.dataLayer.push({ event: 'generate_lead', form: 'lead-ai-agents', form_place: place, track: track || 'לא נבחר', ...extra })
       if (window.fbq) { try { window.fbq('track', 'Lead') } catch { /* pixel not ready */ } }
       setStatus('sent')
       onSent?.()
@@ -420,7 +420,7 @@ function LeadForm({ place, full = false, onSent }) {
       'form-name': 'lead-ai-agents', subject: 'ליד חדש: קורס AI Agents', 'bot-field': val('bot-field'),
       name: val('name'), mobile, email: val('email'), track,
       consent_marketing: el.namedItem('consent_marketing').checked ? 'yes' : '', consent_terms: 'yes',
-      page_url: window.location.href.split('#')[0], ...utm.current,
+      page_url: window.location.href.split('#')[0], form_place: place, ...extra, ...utm.current,
     })
     try {
       const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
@@ -580,11 +580,11 @@ function Hero({ heroRef }) {
         {/* The pitch */}
         <div className="-mt-36 sm:-mt-28 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
           <div className="max-w-2xl">
-            <h1 className="text-[2.2rem] leading-[1.08] text-white min-[400px]:text-[2.45rem] sm:text-6xl lg:text-[4rem]"><span className="block whitespace-nowrap">כולם משתמשים ב־AI.</span><span className="block text-[#C9BCFF]">אתם תבנו אותו.</span></h1>
-            <p className="mt-5 max-w-md text-lg text-white/85 sm:text-xl">קורס סוכני AI ואוטומציה: לומדים לבנות סוכנים שעושים את העבודה, לפני שמישהו אחר יבנה אותם במקומכם. <span className="font-semibold text-white">160 שעות, 8 פרויקטים, תעודת הסמכה ממשלתית.</span></p>
+            <h1 className="text-[2.35rem] leading-[1.08] text-white min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[4.2rem]"><span className="block">תגרמו ל־AI לעבוד בשבילכם.</span><span className="block text-[#C9BCFF]">לא במקומכם.</span></h1>
+            <p className="mt-5 max-w-md text-lg text-white/85 sm:text-xl">קורס סוכני AI ואוטומציה. לומדים לבנות סוכנים שעונים ללקוחות, מסננים לידים ומפיקים דוחות, גם בלי רקע בתכנות. <span className="font-semibold text-white">תעודת הסמכה ממשלתית.</span></p>
             <p className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-4 py-2 font-display text-lg font-semibold backdrop-blur-md"><CheckCircle size={22} weight="fill" className="shrink-0 text-ok" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
             <div className="mt-7 flex items-center gap-3">
-              <a href="#contact" className="btn btn-accent min-w-0 flex-1 !px-3 sm:flex-none sm:!px-6">{CTA}<Arrow /></a>
+              <a href="#quiz" className="btn btn-accent min-w-0 flex-1 !px-3 sm:flex-none sm:!px-6"><span className="sm:hidden">בדקו התאמה</span><span className="hidden sm:inline">בדקו התאמה ב־30 שניות</span><Arrow /></a>
               <a href="#about" className="btn min-w-0 flex-1 border border-white/25 bg-white/10 !px-3 text-white backdrop-blur-md transition-colors hover:bg-white/20 sm:flex-none sm:!px-6">תנו משימה לסוכן</a>
             </div>
           </div>
@@ -919,7 +919,7 @@ function Projects() {
   return (
     <Scene tone="violet" id="projects" className="py-14 lg:py-24" peek={[['lime', 'left-6 lg:left-24']]}>
       <div className="page">
-        <Head split sub="לאורך הקורס בונים שמונה מערכות עובדות, מאפס.">8 פרויקטים. <span className="grad">8 סוכנים שעובדים.</span></Head>
+        <Head split sub="לאורך הקורס בונים מערכות שעובדות באמת, מאפס, ויוצאים עם תיק עבודות.">פרויקטים אמיתיים. סוכנים שעובדים.</Head>
       </div>
       <Reveal as="ol" stagger className="no-bar mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 pt-2 sm:px-8 lg:mx-auto lg:grid lg:max-w-page lg:grid-cols-4 lg:overflow-visible">
         {PROJECTS.map(([title, text, en], i) => (
@@ -983,36 +983,6 @@ function Syllabus() {
   )
 }
 
-/* ---------------------------------------------------------------- Certificates. Only Elta, the course partner named on the graduate certificate, gets a logo. */
-function Credentials() {
-  return (
-    <Scene tone="gold" id="certificates" peek={[['violet', 'left-6 lg:left-24']]}>
-      <div className="page grid gap-9 py-14 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-24">
-        <Reveal className="wipe order-last lg:order-none lg:col-span-5">
-          <div className="media aspect-[4/3]">
-            <img src={IMG('m-grad')} alt="הסוכן עם כובע סיום, לצידו תעודה מגולגלת עם חותמת זהב" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-          </div>
-        </Reveal>
-        <div className="lg:col-span-7">
-          <Head>מסיימים עם <span className="grad">שתי תעודות</span></Head>
-          <Reveal stagger className="mt-7 grid gap-3">
-            {CERTS.map(([title, text], i) => (
-              <div key={title} className="glass lift flex items-center gap-4 p-5">
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[rgb(var(--c)/0.18)] text-[rgb(var(--ct))]"><Certificate size={30} weight="duotone" aria-hidden="true" /></span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-xl leading-snug">{title}</h3>
-                  <p className="mt-1 text-muted">{text}</p>
-                </div>
-                {i === 1 && <img src={LOGO('elta')} alt="אלתא מערכות" loading="lazy" className="hidden h-12 w-auto shrink-0 sm:block" />}
-              </div>
-            ))}
-          </Reveal>
-        </div>
-      </div>
-    </Scene>
-  )
-}
-
 /* ---------------------------------------------------------------- Who it is for, and admission terms */
 function Audience() {
   const Items = ({ items, last }) => (
@@ -1029,7 +999,7 @@ function Audience() {
             <h2 className="h2">למי הקורס <span className="grad">מתאים</span></h2>
             <p className="mt-4 text-muted">למי שרוצה לדעת לבנות בעצמו אפליקציות, אוטומציות וסוכני AI לעסק. למשל:</p>
             <Items items={AUDIENCE} last="וכל מי שלא רוצה להישאר מאחור" />
-            <a href="#contact" className="btn btn-accent mt-7 w-full sm:w-auto">בדקו אם הקורס מתאים לכם<Arrow /></a>
+            <a href="#quiz" className="btn btn-accent mt-7 w-full sm:w-auto">בדקו אם הקורס מתאים לכם<Arrow /></a>
           </div>
           <div className="glass lift p-6 sm:p-8" style={tone('orange')}>
             <h2 className="h2">תנאי <span className="grad">קבלה</span></h2>
@@ -1088,7 +1058,7 @@ function Funding() {
             <h3 className="text-2xl">לא בטוחים לאיזה מסלול אתם זכאים?</h3>
             <p className="mt-1 text-lg text-muted">משאירים פרטים, ובשיחת הייעוץ בודקים את זה יחד.</p>
           </div>
-          <a href="#contact" className="btn btn-accent w-full shrink-0 sm:w-auto">בדקו את הזכאות שלכם<Arrow /></a>
+          <a href="#quiz" className="btn btn-accent w-full shrink-0 sm:w-auto">בדקו התאמה ומימון<Arrow /></a>
         </Reveal>
       </div>
     </Scene>
@@ -1123,28 +1093,116 @@ function Faq() {
   )
 }
 
-/* ---------------------------------------------------------------- Mid-page offer: a short form, right after the projects */
-const OFFER_FACTS = ['160 שעות אקדמיות, 12 מודולים, 8 פרויקטים', 'תעודת הסמכה ממשלתית', 'לזכאים: עד 90% מימון בתוכנית השוברים']
 const NEXT_STEPS = ['משאירים פרטים', 'יועץ לימודים חוזר אליכם', 'בודקים יחד התאמה ומסלול מימון']
-function Offer({ offerRef }) {
-  const [sent, setSent] = useState(false)
+/* ---------------------------------------------------------------- What you get: everything in the course, as one stack */
+const VALUE = [
+  { Icon: Certificate, title: 'תעודת הסמכה ממשלתית', text: 'פיתוח פתרונות דיגיטליים לפרויקטים עסקיים, No-Code & AI.' },
+  { Icon: Certificate, title: 'תעודת בוגר Agents and Automation', text: 'מטעם היחידה ללימודי חוץ ומפעל הסייבר של אלתא מערכות.', logo: 'elta' },
+  { Icon: Briefcase, title: 'תיק עבודות של מערכות שעובדות', text: 'פרויקטים מעשיים ופרויקט גמר שאפשר להציג בראיון עבודה או ללקוח.' },
+  { Icon: UsersThree, title: 'חממת התעסוקה של היחידה', text: '80%+ השמה בחממת התעסוקה שמובילה היחידה.' },
+  { Icon: Wrench, title: 'הכלים שהשוק עובד איתם', text: 'ChatGPT, Claude, Gemini, Make ו-n8n, בעבודה על משימות אמיתיות.' },
+  { Icon: Laptop, title: 'לומדים אונליין, מכל מקום', text: 'לימודים בפיקוח, מכל מקום בארץ.' },
+  { Icon: ChatsCircle, title: 'שיחת ייעוץ והכוונה', text: 'לפני שמתחילים בודקים יחד התאמה ומסלול מימון.' },
+]
+function Value() {
   return (
-    <Scene tone="violet" ref={offerRef} className="dark !bg-[#17141F] text-white" aria-label="השארת פרטים">
+    <Scene tone="gold" id="value" peek={[['violet', 'left-6 lg:left-24']]}>
+      <div className="page grid gap-10 py-14 lg:grid-cols-12 lg:gap-14 lg:py-24">
+        <div className="lg:col-span-5">
+          <Head sub="לא רק שיעורים. כל מה שצריך כדי לצאת מהקורס עם מקצוע ביד.">מה מקבלים בקורס</Head>
+          <Reveal className="wipe mt-8 hidden lg:block">
+            <div className="media aspect-[4/3]">
+              <img src={IMG('m-grad')} alt="הסוכן עם כובע סיום, לצידו תעודה מגולגלת עם חותמת זהב" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+            </div>
+          </Reveal>
+        </div>
+        <div className="lg:col-span-7">
+          <Reveal as="ul" stagger className="glass divide-y divide-line overflow-hidden">
+            {VALUE.map((v) => (
+              <li key={v.title} className="flex items-center gap-4 p-4 sm:p-5">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[rgb(var(--c)/0.18)] text-[rgb(var(--ct))]"><v.Icon size={26} weight="duotone" aria-hidden="true" /></span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-lg leading-snug sm:text-xl">{v.title}</h3>
+                  <p className="mt-0.5 text-muted">{v.text}</p>
+                </div>
+                {v.logo && <img src={LOGO(v.logo)} alt="אלתא מערכות" loading="lazy" className="hidden h-10 w-auto shrink-0 sm:block" />}
+                <CheckCircle size={24} weight="fill" className="shrink-0 text-ok" aria-hidden="true" />
+              </li>
+            ))}
+          </Reveal>
+          <Reveal className="mt-4 flex flex-col items-start gap-4 rounded-[22px] bg-ink p-5 text-bg sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <p className="text-xl font-semibold leading-snug">וכל זה, לזכאים, עם מימון של עד 90%.</p>
+            <a href="#quiz" className="btn btn-accent w-full shrink-0 sm:w-auto">בדקו התאמה ומימון<Arrow /></a>
+          </Reveal>
+        </div>
+      </div>
+    </Scene>
+  )
+}
+
+/* ---------------------------------------------------------------- Fit and funding check: three taps, then a short form.
+   The answers travel with the lead, so the advisor calls already knowing the person. Nothing here decides eligibility. */
+const QUIZ = [
+  { key: 'role', q: 'מה אתם עושים היום?', options: ['שיווק או מכירות', 'פרילנס או ייעוץ', 'יש לי עסק', 'מחפשים עבודה', 'משהו אחר'] },
+  { key: 'goal', q: 'מה אתם רוצים שיקרה?', options: ['מקצוע חדש בתחום', 'להתקדם בתפקיד שלי', 'להכניס AI לעסק שלי', 'עוד לא בטוחים'] },
+  { key: 'track', q: 'איזה מסלול מימון לבדוק?', options: ['פיקדון חיילים משוחררים', 'תוכנית השוברים', 'מילואימניקים', 'לא יודעים, תבדקו לי'] },
+]
+const FIT = {
+  'שיווק או מכירות': 'אנשי שיווק ומכירות הם בדיוק הקהל שהקורס נבנה בשבילו.',
+  'פרילנס או ייעוץ': 'פרילנסרים ויועצים שרוצים להטמיע AI אצל לקוחות הם בדיוק הקהל שהקורס נבנה בשבילו.',
+  'יש לי עסק': 'בעלי עסקים הם בדיוק הקהל שהקורס נבנה בשבילו.',
+}
+function Quiz({ quizRef }) {
+  const [a, setA] = useState({})
+  const [step, setStep] = useState(0)
+  const [sent, setSent] = useState(false)
+  const pick = (key, v) => { setA((x) => ({ ...x, [key]: v })); setStep((s) => s + 1) }
+  const done = step >= QUIZ.length
+  const track = a.track && a.track.startsWith('לא יודעים') ? '' : a.track
+  return (
+    <Scene tone="violet" id="quiz" ref={quizRef} className="dark !bg-[#17141F] text-white" aria-label="בדיקת התאמה ומימון">
       <div className="page grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-20">
         <Reveal>
-          <h2 className="h2">רוצים לבנות את הסוכנים האלה בעצמכם?</h2>
-          <p className="mt-4 max-w-md text-lg text-white/80">השאירו פרטים, ויועץ לימודים יחזור אליכם עם כל הפרטים על הקורס ועל המימון.</p>
-          <ul className="mt-6 space-y-3">
-            {OFFER_FACTS.map((t) => <li key={t} className="flex items-center gap-3 text-lg"><CheckCircle size={22} weight="fill" className="shrink-0 text-ok" aria-hidden="true" />{t}</li>)}
-          </ul>
+          <h2 className="h2">הקורס מתאים לכם? בדקו ב־30 שניות</h2>
+          <p className="mt-4 max-w-md text-lg text-white/80">שלוש שאלות קצרות. יועץ לימודים יחזור אליכם עם תשובה מסודרת על התאמה ומימון.</p>
+          <ol className="mt-7 flex gap-2" aria-hidden="true">
+            {[...QUIZ, { key: 'form' }].map((s, i) => <li key={s.key} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= step ? 'bg-[#C9BCFF]' : 'bg-white/15'}`} />)}
+          </ol>
         </Reveal>
         <Reveal className="relative mt-12 lg:mt-14">
           <div className="absolute inset-x-6 -top-[4.4rem] flex items-end justify-between sm:inset-x-10">
-            <Bot hue="violet" mood={sent ? 'happy' : ''} className="w-24" />
-            <Bot hue="cyan" mood={sent ? 'happy' : ''} className="w-20" />
-            <Bot hue="orange" mood={sent ? 'happy' : ''} className="w-24" />
+            <Bot hue="violet" mood={sent || done ? 'happy' : ''} className="w-24" />
+            <Bot hue="cyan" mood={sent ? 'happy' : step === 1 ? 'think' : ''} className="w-20" />
+            <Bot hue="orange" mood={sent || done ? 'happy' : ''} className="w-24" />
           </div>
-          <div className="light relative rounded-[22px] bg-card p-5 sm:p-8"><LeadForm place="offer" onSent={() => setSent(true)} /></div>
+          <div className="light relative min-h-[22rem] rounded-[22px] bg-card p-5 sm:p-8">
+            {!done ? (
+              <div key={step} className="fade-in">
+                <p className="text-sm text-muted">שאלה {step + 1} מתוך {QUIZ.length}</p>
+                <h3 className="mt-1 text-2xl">{QUIZ[step].q}</h3>
+                <div className="mt-5 grid gap-2.5">
+                  {QUIZ[step].options.map((o) => (
+                    <button key={o} type="button" onClick={() => pick(QUIZ[step].key, o)}
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-line px-4 py-3.5 text-start text-lg font-medium transition-all duration-200 hover:border-accent hover:bg-accent/5 active:scale-[0.98]">
+                      {o}<ArrowLeft size={18} className="shrink-0 text-muted" aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+                {step > 0 && <button type="button" onClick={() => setStep(step - 1)} className="mt-4 text-sm text-muted underline-offset-4 hover:underline">חזרה לשאלה הקודמת</button>}
+              </div>
+            ) : (
+              <div className="fade-in">
+                {!sent && (
+                  <div className="mb-5 rounded-2xl bg-surface p-4">
+                    <p className="font-semibold">{FIT[a.role] || 'הקורס פתוח לכל מי שעומד בתנאי הקבלה: יכולת בסיסית בעבודת מחשב ואנגלית ברמה בסיסית.'}</p>
+                    <p className="mt-1 text-muted">{track ? `השאירו פרטים, ויועץ לימודים יבדוק איתכם את ${track === 'מילואימניקים' ? 'המימון למילואימניקים' : track}.` : 'השאירו פרטים, ויועץ לימודים יבדוק איתכם איזה מסלול מימון מתאים לכם.'}</p>
+                  </div>
+                )}
+                <LeadForm place="quiz" initialTrack={track} extra={{ role: a.role || '', goal: a.goal || '' }} onSent={() => setSent(true)} />
+                {!sent && <button type="button" onClick={() => setStep(QUIZ.length - 1)} className="mt-3 text-sm text-muted underline-offset-4 hover:underline">חזרה לשאלה הקודמת</button>}
+              </div>
+            )}
+          </div>
         </Reveal>
       </div>
     </Scene>
@@ -1292,12 +1350,12 @@ export default function App() {
         <Stack />
         <Thread>
         <WhyNow />
+        <Value />
+        <Quiz quizRef={offerRef} />
         <About />
         <Numbers />
         <Projects />
-        <Offer offerRef={offerRef} />
         <Syllabus />
-        <Credentials />
         <Audience />
         <Roles />
         <Funding />
