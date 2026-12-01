@@ -4,31 +4,30 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tokens. A bright page in the manner of the film's daylight office: white ground, warm grey panels, white cards,
-   near-black ink, one violet for actions. The agents' colours are the accents. */
+/* Tokens. A warm, light page: cream ground, white cards, near-black ink. One dark navy for every button and
+   active state. Each section is tinted in the colour of its agent (--c strong, --ct for text, --tint for the ground). */
 :root {
   color-scheme: light;
-  --bg: 255 255 255;
-  --surface: 243 241 238;
+  --bg: 251 248 243;
+  --surface: 245 240 232;
   --card: 255 255 255;
-  --ink: 23 20 31;
-  --muted: 104 100 112;
-  --line: 228 224 218;
-  --accent: 108 76 255;
-  --accent-hi: 88 56 230;
+  --ink: 28 27 34;
+  --muted: 98 95 106;
+  --line: 232 226 216;
+  --accent: 30 41 69;
+  --accent-hi: 30 41 69;
   --accent-ink: 255 255 255;
   --ok: 19 138 75;
   --bad: 200 60 40;
-  --c: 139 108 255;
-  --c2: 47 168 245;
-  --ct: 98 62 240;
+  --c: 30 41 69;
+  --ct: 30 41 69;
+  --tint: 245 240 232;
 }
-/* Zones that sit on film or on the violet panel. */
-.dark { --bg: 18 12 38; --surface: 30 22 62; --card: 27 20 56; --ink: 246 244 255; --muted: 200 194 226; --line: 60 49 102; --accent-hi: 201 188 255; --ok: 74 222 128; --bad: 255 138 122; color: rgb(var(--ink)); }
-.light { --bg: 255 255 255; --surface: 243 241 238; --card: 255 255 255; --ink: 23 20 31; --muted: 104 100 112; --line: 228 224 218; --accent-hi: 88 56 230; --ok: 19 138 75; --bad: 200 60 40; color: rgb(var(--ink)); }
 
 @layer base {
-  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-padding-top: 5rem; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-padding-top: 5rem; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+  a, button { touch-action: manipulation; }
+  button, .btn { -webkit-user-select: none; user-select: none; }
   body { @apply bg-bg font-body text-ink; font-size: 1.0625rem; line-height: 1.6; overflow-x: hidden; }
   h1, h2, h3 { @apply font-display; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
   h1, h2 { font-weight: 600; }
@@ -45,26 +44,13 @@
   .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-display font-semibold; padding: 0.9rem 1.5rem; font-size: 1.125rem;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s, border-color 0.25s, box-shadow 0.25s; }
   .btn:active { transform: scale(0.97); }
-  .btn-accent { @apply bg-accent text-accent-ink; box-shadow: 0 10px 28px -8px rgb(124 92 255 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.18); }
-  .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgb(108 76 255 / 0.8); }
-  .media { @apply relative overflow-hidden rounded-[22px] bg-[#1B1530]; }
+  .btn-accent { @apply bg-accent text-accent-ink; box-shadow: 0 10px 22px -12px rgb(30 41 69 / 0.6); }
+  @media (hover: hover) and (pointer: fine) { .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -12px rgb(30 41 69 / 0.7); } }
+  .media { @apply relative overflow-hidden rounded-[22px] bg-accent; }
   .no-bar { scrollbar-width: none; }
   .no-bar::-webkit-scrollbar { display: none; }
 }
 
-/* Hero computer: the n8n-style workflow on the screen. */
-.wf { background-image: radial-gradient(rgb(var(--ink) / 0.09) 1px, transparent 1.2px); background-size: 18px 18px; }
-.node-l { border: 1px solid rgb(var(--line)); background: white; border-radius: 14px; padding: 0.5rem 0.75rem; box-shadow: 0 4px 14px -8px rgb(40 20 90 / 0.25); }
-.node-agent { border: 2px solid rgb(var(--accent)); padding: 0.55rem 0.85rem; box-shadow: 0 10px 24px -12px rgb(108 76 255 / 0.55); }
-.wire-v { position: relative; display: block; width: 2px; height: 1.35rem; background: rgb(var(--accent) / 0.45); }
-.wire-h { display: block; width: 66%; height: 2px; margin-bottom: 0.55rem; background: rgb(var(--accent) / 0.45); }
-.grow-y { transform-origin: top; animation: grow-y 0.35s ease-out both; animation-delay: var(--d, 0s); }
-@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-.grow-x { animation: grow-x 0.35s ease-out both; animation-delay: var(--d, 0s); }
-@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.packet { position: absolute; left: -3px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--accent) / 0.2);
-  animation: packet 0.5s ease-in both; animation-delay: var(--d, 0s); }
-@keyframes packet { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(1.1rem); } }
 .caret { display: inline-block; width: 2px; height: 1.05em; margin-inline-start: 2px; vertical-align: -0.15em; background: currentColor; animation: caret 0.9s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 /* The agents jump out of the screen to their places. */
@@ -96,20 +82,18 @@
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
 }
 
-/* ---------------------------------------------------------------- Scenes: soft rounded panels on the white page. */
-.scene { position: relative; overflow: hidden; margin: 0.5rem 0.5rem 0; border-radius: 28px; background: rgb(var(--surface)); }
+/* ---------------------------------------------------------------- Scenes: rounded panels on the cream page, each in its agent's tint. */
+.scene { position: relative; overflow: hidden; margin: 0.5rem 0.5rem 0; border-radius: 28px; background: rgb(var(--tint)); }
 .scene .page { padding-inline: 1rem; }
 @media (min-width: 640px) { .scene { margin: 0.75rem 0.75rem 0; } .scene .page { padding-inline: 2rem; } }
 @media (min-width: 1024px) { .scene { margin: 1.25rem 1.25rem 0; border-radius: 40px; } }
 
-/* White card; .lift raises it on hover. (.glass and .grad keep their names from the earlier dark pass.) */
-.glass { border-radius: 22px; background: rgb(var(--card)); box-shadow: 0 1px 2px rgb(23 20 31 / 0.05), 0 14px 34px -22px rgb(23 20 31 / 0.28); }
+/* Solid white card; .lift raises it on hover. (.glass keeps its old name; it has no glass effect.) */
+.glass { border-radius: 22px; background: rgb(var(--card)); border: 1px solid rgb(var(--c) / 0.14); box-shadow: 0 1px 2px rgb(28 27 34 / 0.04), 0 12px 28px -22px rgb(28 27 34 / 0.3); }
 .lift { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s; }
-@media (hover: hover) { .lift:hover { transform: translateY(-5px); box-shadow: 0 1px 2px rgb(23 20 31 / 0.05), 0 26px 50px -24px rgb(var(--c) / 0.75); } }
+@media (hover: hover) and (pointer: fine) { .lift:hover { transform: translateY(-5px); box-shadow: 0 1px 2px rgb(23 20 31 / 0.05), 0 26px 50px -24px rgb(var(--c) / 0.75); } }
 .grad { color: inherit; } /* headings stay one colour */
 
-/* The thread down the side of the page. */
-.thread { right: max(1.9rem, calc((100vw - 1240px) / 2 - 1.4rem)); }
 
 /* Bots. --ex / --ey (−1..1) are set every frame from the pointer. */
 .bot-wrap { display: block; aspect-ratio: 1; }
@@ -149,8 +133,8 @@
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .hero-pin { padding-bottom: 100vh; }
   .hero-pin > section { position: sticky; top: 0; transform: scale(calc(1 - var(--out, 0) * 0.07)); transform-origin: 50% 50%; border-radius: calc(var(--out, 0) * 44px); }
-  .hero-pin > section::after { content: ''; position: absolute; inset: 0; z-index: 30; pointer-events: none; background: #0B0718; opacity: calc(var(--out, 0) * 0.65); }
-  .sheet { margin-top: -100vh; border-radius: 44px 44px 0 0; box-shadow: 0 -30px 80px -20px rgb(11 7 24 / 0.55); }
+  .hero-pin > section::after { content: ''; position: absolute; inset: 0; z-index: 30; pointer-events: none; background: rgb(var(--accent)); opacity: calc(var(--out, 0) * 0.3); }
+  .sheet { margin-top: -100vh; border-radius: 44px 44px 0 0; box-shadow: 0 -24px 60px -24px rgb(30 41 69 / 0.35); }
 }
 /* 2. Each panel docks into place as it scrolls in (--in runs 0 → 1 with the scroll). */
 @media (prefers-reduced-motion: no-preference) {
