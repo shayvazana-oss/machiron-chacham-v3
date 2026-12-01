@@ -12,7 +12,7 @@ export const NAV_LINKS = [
   { label: 'סילבוס', href: '#syllabus' },
   { label: 'פרויקטים', href: '#projects' },
   { label: 'מה מקבלים', href: '#value' },
-  { label: 'מימון', href: '#funding' },
+  { label: 'מימון', href: '#quiz' },
   { label: 'שאלות', href: '#faq' },
 ]
 

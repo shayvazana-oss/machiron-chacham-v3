@@ -357,7 +357,7 @@ function TaskStudio() {
           <div className="b mt-5" style={d(doneAt)}>
             <p className="mb-2 flex items-center gap-2 font-display font-semibold text-ok"><Sparkle size={18} weight="fill" />מוכן. זה מה שהסוכן הכין:</p>
             <TaskResult id={task.id} />
-            <a href="#contact" className="mt-4 inline-flex items-center gap-2 font-semibold text-accent-hi underline-offset-4 hover:underline">רוצים ללמוד לבנות סוכן כזה? השאירו פרטים<Arrow /></a>
+            <a href="#quiz" className="mt-4 inline-flex items-center gap-2 font-semibold text-accent-hi underline-offset-4 hover:underline">רוצים ללמוד לבנות סוכן כזה? השאירו פרטים<Arrow /></a>
           </div>
         </div>
       </div>
@@ -491,7 +491,7 @@ function Nav() {
           </nav>
           <div className="flex items-center gap-1.5">
             <a href={`tel:${PHONE}`} className="hidden items-center gap-2 px-2 font-display text-lg font-semibold lg:flex"><Phone size={18} weight="fill" className={dark ? 'text-[#C9BCFF]' : 'text-accent'} aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
-            <a href="#contact" className="btn btn-accent !hidden !px-4 !py-2.5 !text-base sm:!inline-flex">{CTA}</a>
+            <a href="#quiz" className="btn btn-accent !hidden !px-4 !py-2.5 !text-base sm:!inline-flex">בדקו התאמה</a>
             <a href={`tel:${PHONE}`} aria-label={`חיוג ${PHONE}`} className={`grid h-11 w-11 place-items-center rounded-full sm:hidden ${dark ? 'text-white' : 'text-accent'}`}><Phone size={22} weight="fill" /></a>
             <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'} aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full lg:hidden">
               {open ? <X size={24} /> : <List size={24} />}
@@ -504,7 +504,7 @@ function Nav() {
           {NAV_LINKS.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-line py-4 font-display text-xl font-semibold">{l.label}</a>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="btn btn-accent mt-6">{CTA}</a>
+          <a href="#quiz" onClick={() => setOpen(false)} className="btn btn-accent mt-6">בדקו התאמה ב־30 שניות</a>
         </nav>
       </div>
     </>
@@ -638,7 +638,8 @@ const TONES = { // [fill, second fill, text on light]
   orange: ['255 122 26', '255 111 174', '199 84 0'], cyan: ['47 168 245', '139 108 255', '3 105 161'], violet: ['139 108 255', '47 168 245', '98 62 240'],
   lime: ['143 204 31', '47 168 245', '77 124 15'], gold: ['245 178 40', '255 122 26', '161 98 7'], pink: ['255 111 174', '255 122 26', '214 40 120'],
 }
-const tone = (name) => ({ '--c': TONES[name][0], '--c2': TONES[name][1], '--ct': TONES[name][2] })
+// One accent for the whole bright part of the page; the agents' own colours stay on the agents.
+const tone = () => ({})
 function Scene({ tone: t, peek = [], className = '', children, ref, ...rest }) {
   return (
     <section ref={ref} className={`scene ${className}`} style={tone(t)} {...rest}>
@@ -855,7 +856,7 @@ function WhyNow() {
         </Reveal>
         <p className="mt-3 text-sm text-muted">הדגמה להמחשה.</p>
         <Reveal className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
-          <a href="#contact" className="btn btn-accent w-full sm:w-auto">אני רוצה שהיום שלי ייראה ככה<Arrow /></a>
+          <a href="#quiz" className="btn btn-accent w-full sm:w-auto">אני רוצה שהיום שלי ייראה ככה<Arrow /></a>
           <p className="text-muted">משאירים פרטים, ויועץ לימודים חוזר אליכם.</p>
         </Reveal>
       </div>
@@ -863,9 +864,7 @@ function WhyNow() {
   )
 }
 
-/* ---------------------------------------------------------------- Give the agent a task, then what you learn to build.
-   Each capability card carries one of the film's agents. */
-const CAP_ART = [['a-support', 'violet'], ['a-leads', 'orange'], ['a-data', 'lime'], ['a-mail', 'pink']]
+/* ---------------------------------------------------------------- Give the agent a task */
 function About() {
   return (
     <Scene tone="cyan" id="about" peek={[['pink', 'left-6 lg:left-24']]}>
@@ -874,20 +873,6 @@ function About() {
           תנו משימה לסוכן. <span className="grad">ככה זה מרגיש כשהידע אצלכם.</span>
         </Head>
         <Reveal className="mt-10"><TaskStudio /></Reveal>
-        <Reveal as="ul" stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CAPABILITIES.map((c, i) => (
-            <li key={c.title} className="glass lift group overflow-hidden" style={tone(CAP_ART[i][1])}>
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <img src={IMG(CAP_ART[i][0])} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
-              </div>
-              <div className="px-5 pb-6 pt-4">
-                <p dir="ltr" className="text-right font-mono text-[0.8rem] text-[rgb(var(--ct))]">{c.en}</p>
-                <h3 className="mt-1 text-xl leading-snug">{c.title}</h3>
-                <p className="mt-2 text-muted">{c.text}</p>
-              </div>
-            </li>
-          ))}
-        </Reveal>
       </div>
     </Scene>
   )
@@ -917,7 +902,7 @@ function Numbers() {
 /* ---------------------------------------------------------------- Projects: one agent, one clip, per project. Swipe on a phone, grid on a desktop. */
 function Projects() {
   return (
-    <Scene tone="violet" id="projects" className="py-14 lg:py-24" peek={[['lime', 'left-6 lg:left-24']]}>
+    <Scene tone="violet" id="projects" className="py-14 lg:py-24">
       <div className="page">
         <Head split sub="לאורך הקורס בונים מערכות שעובדות באמת, מאפס, ויוצאים עם תיק עבודות.">פרויקטים אמיתיים. סוכנים שעובדים.</Head>
       </div>
@@ -952,7 +937,7 @@ function Syllabus() {
     document.getElementById(`tab-${next}`)?.focus()
   }
   return (
-    <Scene tone="lime" id="syllabus" peek={[['orange', 'right-6 lg:right-24']]}>
+    <Scene tone="lime" id="syllabus">
       <div className="page grid gap-10 py-14 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <div className="lg:col-span-4">
           <Head sub="12 מודולים בשלושה שלבים: לימוד עיוני, תרגול מעשי ופרויקט גמר. כדי לקבל את התעודות צריך 80% נוכחות, להגיש מטלות ולעבור את המבחנים.">תוכנית <span className="grad">הלימודים</span></Head>
@@ -964,12 +949,12 @@ function Syllabus() {
               </button>
             ))}
           </div>
-          <a href="#contact" className="btn btn-accent mt-7 w-full sm:w-auto">לפרטים מלאים על התוכנית<Arrow /></a>
+          <a href="#quiz" className="btn btn-accent mt-7 w-full sm:w-auto">לפרטים מלאים על התוכנית<Arrow /></a>
         </div>
         <Reveal as="ol" stagger id="syllabus-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} key={tab} className="relative grid gap-3 before:absolute before:bottom-8 before:right-[2.7rem] before:top-8 before:w-0.5 before:bg-[rgb(var(--c)/0.6)] sm:before:right-[3.2rem] lg:col-span-8">
           {phase.modules.map(([title, text, en], i) => (
             <li key={title} className="glass lift relative grid grid-cols-[3rem_1fr] gap-x-4 p-5 sm:grid-cols-[3.5rem_1fr] sm:p-6">
-              <span dir="ltr" className="grid h-12 w-12 place-items-center rounded-full bg-[rgb(var(--c))] font-display text-xl font-bold text-ink sm:h-14 sm:w-14 sm:text-2xl" aria-hidden="true">{String(offset + i + 1).padStart(2, '0')}</span>
+              <span dir="ltr" className="grid h-12 w-12 place-items-center rounded-full bg-[rgb(var(--c))] font-display text-xl font-bold text-white sm:h-14 sm:w-14 sm:text-2xl" aria-hidden="true">{String(offset + i + 1).padStart(2, '0')}</span>
               <div>
                 <p dir="ltr" className="mb-1 text-right font-mono text-[0.8rem] text-muted">{en}</p>
                 <h3 className="text-lg leading-snug sm:text-xl">{title}</h3>
@@ -1011,65 +996,11 @@ function Audience() {
   )
 }
 
-/* ---------------------------------------------------------------- After the course, with the team clip */
-function Roles() {
-  return (
-    <Scene tone="violet" peek={[['orange', 'right-6 lg:right-24']]}>
-      <div className="page grid gap-9 py-14 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-24">
-        <Reveal className="wipe order-last lg:order-none lg:col-span-6">
-          <div className="media aspect-[4/3]">
-            <Clip name="m-team" position="50% 60%" alt="חמישה סוכנים קטנים וצבעוניים עומדים על במה, לכל אחד אביזר אחר: אוזניות, זכוכית מגדלת, גרף, לוח שנה ומעטפה" />
-          </div>
-        </Reveal>
-        <div className="lg:col-span-6">
-          <Head sub="לתפקיד בארגון בינוני או גדול, או לעבודה עצמאית: להטמיע AI ואוטומציה אצל לקוחות.">לאן ממשיכים <span className="grad">אחרי הקורס</span></Head>
-          <Reveal as="ul" stagger className="mt-7 flex flex-wrap gap-2.5">
-            {ROLES.map(([he, en], i) => (
-              <li key={he} className="lift flex items-baseline gap-2 rounded-full bg-card px-4 py-2 shadow-[0_6px_16px_-10px_rgb(23_20_31/0.35)]" style={tone(STAT_TONE[i % STAT_TONE.length])}>
-                <i className="h-2.5 w-2.5 shrink-0 self-center rounded-full bg-[rgb(var(--c))]" aria-hidden="true" />
-                <span className="font-display font-semibold">{he}</span><span dir="ltr" className="font-mono text-xs text-muted">{en}</span>
-              </li>
-            ))}
-          </Reveal>
-        </div>
-      </div>
-    </Scene>
-  )
-}
-
-/* ---------------------------------------------------------------- Funding */
-function Funding() {
-  const tones = ['cyan', 'lime']
-  return (
-    <Scene tone="lime" id="funding" peek={[['pink', 'left-6 lg:left-24'], ['violet', 'left-28 !w-12 lg:left-64 lg:!w-20']]}>
-      <div className="page py-14 lg:py-24">
-        <Head split sub="בשיחת הייעוץ בודקים יחד איזה מסלול מתאים לכם.">מסלולי <span className="grad">מימון</span></Head>
-        <Reveal stagger className="mt-9 grid gap-4 md:grid-cols-2">
-          {TRACKS.map((t, i) => (
-            <div key={t.id} className="glass lift relative overflow-hidden p-6 sm:p-8" style={tone(tones[i % tones.length])}>
-              <p className="font-medium text-muted">{t.name}</p>
-              <p className="mt-2 font-display text-6xl font-bold leading-tight sm:text-7xl"><span className="grad">{t.value}</span></p>
-              <p className="mt-3 text-lg">{t.text}</p>
-            </div>
-          ))}
-        </Reveal>
-        <Reveal className="glass mt-4 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div>
-            <h3 className="text-2xl">לא בטוחים לאיזה מסלול אתם זכאים?</h3>
-            <p className="mt-1 text-lg text-muted">משאירים פרטים, ובשיחת הייעוץ בודקים את זה יחד.</p>
-          </div>
-          <a href="#quiz" className="btn btn-accent w-full shrink-0 sm:w-auto">בדקו התאמה ומימון<Arrow /></a>
-        </Reveal>
-      </div>
-    </Scene>
-  )
-}
-
 /* ---------------------------------------------------------------- FAQ */
 function Faq() {
   const [open, setOpen] = useState(0)
   return (
-    <Scene tone="cyan" id="faq" peek={[['lime', 'right-6 lg:right-24']]}>
+    <Scene tone="cyan" id="faq">
       <div className="page grid gap-8 py-14 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <Head className="lg:col-span-4">שאלות <span className="grad">נפוצות</span></Head>
         <Reveal as="ul" stagger className="space-y-3 lg:col-span-8">
@@ -1084,7 +1015,7 @@ function Faq() {
           ))}
           <li className="flex flex-col items-start gap-3 px-1 pt-3 sm:flex-row sm:items-center sm:gap-5">
             <p className="text-lg font-semibold">יש לכם שאלה אחרת?</p>
-            <a href="#contact" className="btn btn-accent w-full sm:w-auto">דברו עם יועץ לימודים<Arrow /></a>
+            <a href="#quiz" className="btn btn-accent w-full sm:w-auto">דברו עם יועץ לימודים<Arrow /></a>
             <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 text-lg font-semibold"><Phone size={18} weight="fill" className="text-accent" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
           </li>
         </Reveal>
@@ -1106,7 +1037,7 @@ const VALUE = [
 ]
 function Value() {
   return (
-    <Scene tone="gold" id="value" peek={[['violet', 'left-6 lg:left-24']]}>
+    <Scene tone="gold" id="value">
       <div className="page grid gap-10 py-14 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <div className="lg:col-span-5">
           <Head sub="לא רק שיעורים. כל מה שצריך כדי לצאת מהקורס עם מקצוע ביד.">מה מקבלים בקורס</Head>
@@ -1130,7 +1061,7 @@ function Value() {
               </li>
             ))}
           </Reveal>
-          <Reveal className="mt-4 flex flex-col items-start gap-4 rounded-[22px] bg-ink p-5 text-bg sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <Reveal className="mt-4 flex flex-col items-start gap-4 rounded-[22px] bg-accent/10 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <p className="text-xl font-semibold leading-snug">וכל זה, לזכאים, עם מימון של עד 90%.</p>
             <a href="#quiz" className="btn btn-accent w-full shrink-0 sm:w-auto">בדקו התאמה ומימון<Arrow /></a>
           </Reveal>
@@ -1152,7 +1083,7 @@ const FIT = {
   'פרילנס או ייעוץ': 'פרילנסרים ויועצים שרוצים להטמיע AI אצל לקוחות הם בדיוק הקהל שהקורס נבנה בשבילו.',
   'יש לי עסק': 'בעלי עסקים הם בדיוק הקהל שהקורס נבנה בשבילו.',
 }
-function Quiz({ quizRef }) {
+function Quiz({ quizRef, id = 'quiz', place = 'quiz', closing = false }) {
   const [a, setA] = useState({})
   const [step, setStep] = useState(0)
   const [sent, setSent] = useState(false)
@@ -1160,14 +1091,36 @@ function Quiz({ quizRef }) {
   const done = step >= QUIZ.length
   const track = a.track && a.track.startsWith('לא יודעים') ? '' : a.track
   return (
-    <Scene tone="violet" id="quiz" ref={quizRef} className="dark !bg-[#17141F] text-white" aria-label="בדיקת התאמה ומימון">
+    <Scene tone="violet" id={id} ref={quizRef} className={closing ? '!bg-[#ECE8FF]' : ''} aria-label="בדיקת התאמה ומימון">
       <div className="page grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-20">
-        <Reveal>
-          <h2 className="h2">הקורס מתאים לכם? בדקו ב־30 שניות</h2>
-          <p className="mt-4 max-w-md text-lg text-white/80">שלוש שאלות קצרות. יועץ לימודים יחזור אליכם עם תשובה מסודרת על התאמה ומימון.</p>
-          <ol className="mt-7 flex gap-2" aria-hidden="true">
-            {[...QUIZ, { key: 'form' }].map((s, i) => <li key={s.key} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= step ? 'bg-[#C9BCFF]' : 'bg-white/15'}`} />)}
+        <Reveal className="flex flex-col">
+          <h2 className="h2">{closing ? 'למדו לבנות AI, לפני שהשוק יתקדם בלעדיכם' : 'הקורס מתאים לכם? בדקו ב־30 שניות'}</h2>
+          <p className="mt-4 max-w-md text-lg text-muted">שלוש שאלות קצרות. יועץ לימודים יחזור אליכם עם תשובה מסודרת על התאמה ומימון.</p>
+          <ol className="mt-7 flex max-w-md gap-2" aria-hidden="true">
+            {[...QUIZ, { key: 'form' }].map((s, i) => <li key={s.key} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= step ? 'bg-accent' : 'bg-ink/10'}`} />)}
           </ol>
+          {closing ? (
+            <>
+              <ol className="mt-7 space-y-3">
+                {NEXT_STEPS.map((t, i) => (
+                  <li key={t} className="flex items-center gap-3 text-lg"><span dir="ltr" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent font-semibold text-white">{i + 1}</span>{t}</li>
+                ))}
+              </ol>
+              <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-2 self-start text-lg font-semibold">מעדיפים לדבר? <Phone size={20} weight="fill" className="text-accent" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
+              <div className="media mt-8 hidden aspect-video lg:block">
+                <Clip name="f-done" position="50% 40%" alt="אדם יושב עם כוס קפה ליד המחשב, וחמשת הסוכנים עומדים על השולחן לידו" />
+              </div>
+            </>
+          ) : (
+            <ul className="mt-7 grid max-w-md gap-2.5">
+              {TRACKS.map((t) => (
+                <li key={t.id} className="flex items-center gap-3 rounded-2xl bg-card px-4 py-3">
+                  <span className="shrink-0 text-xl font-bold text-accent-hi">{t.value}</span>
+                  <span className="text-muted">{t.name}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Reveal>
         <Reveal className="relative mt-12 lg:mt-14">
           <div className="absolute inset-x-6 -top-[4.4rem] flex items-end justify-between sm:inset-x-10">
@@ -1175,7 +1128,7 @@ function Quiz({ quizRef }) {
             <Bot hue="cyan" mood={sent ? 'happy' : step === 1 ? 'think' : ''} className="w-20" />
             <Bot hue="orange" mood={sent || done ? 'happy' : ''} className="w-24" />
           </div>
-          <div className="light relative min-h-[22rem] rounded-[22px] bg-card p-5 sm:p-8">
+          <div className="glass relative min-h-[22rem] p-5 sm:p-8">
             {!done ? (
               <div key={step} className="fade-in">
                 <p className="text-sm text-muted">שאלה {step + 1} מתוך {QUIZ.length}</p>
@@ -1198,7 +1151,7 @@ function Quiz({ quizRef }) {
                     <p className="mt-1 text-muted">{track ? `השאירו פרטים, ויועץ לימודים יבדוק איתכם את ${track === 'מילואימניקים' ? 'המימון למילואימניקים' : track}.` : 'השאירו פרטים, ויועץ לימודים יבדוק איתכם איזה מסלול מימון מתאים לכם.'}</p>
                   </div>
                 )}
-                <LeadForm place="quiz" initialTrack={track} extra={{ role: a.role || '', goal: a.goal || '' }} onSent={() => setSent(true)} />
+                <LeadForm place={place} initialTrack={track} extra={{ role: a.role || '', goal: a.goal || '' }} onSent={() => setSent(true)} />
                 {!sent && <button type="button" onClick={() => setStep(QUIZ.length - 1)} className="mt-3 text-sm text-muted underline-offset-4 hover:underline">חזרה לשאלה הקודמת</button>}
               </div>
             )}
@@ -1209,38 +1162,6 @@ function Quiz({ quizRef }) {
   )
 }
 
-/* ---------------------------------------------------------------- Closing form: the film's last shot, and three bots that watch you type */
-function Contact({ contactRef }) {
-  const [sent, setSent] = useState(false)
-  return (
-    <Scene tone="violet" id="contact" ref={contactRef} className="dark !bg-accent text-white">
-      <div className="page grid gap-8 py-12 lg:grid-cols-2 lg:gap-14 lg:py-20">
-        <Reveal className="flex flex-col">
-          <h2 className="h2">למדו לבנות AI, לפני שהשוק יתקדם בלעדיכם</h2>
-          <p className="mt-4 max-w-md text-lg text-white/85">השאירו פרטים לשיחת ייעוץ והכוונה. נבדוק יחד התאמה ומסלול מימון.</p>
-          <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-3 self-start font-display text-4xl font-bold"><Phone size={28} weight="fill" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
-          <ol className="mt-7 space-y-3">
-            {NEXT_STEPS.map((t, i) => (
-              <li key={t} className="flex items-center gap-3 text-lg"><span dir="ltr" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 font-semibold">{i + 1}</span>{t}</li>
-            ))}
-          </ol>
-          <div className="media mt-8 aspect-video lg:mt-auto">
-            <Clip name="f-done" position="50% 40%" alt="אדם יושב עם כוס קפה ליד המחשב, וחמשת הסוכנים עומדים על השולחן לידו" />
-            <span dir="ltr" className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-[#1FBF6A] px-3 py-1 font-mono text-xs font-medium text-white" aria-hidden="true"><CheckCircle size={14} weight="fill" />Task complete</span>
-          </div>
-        </Reveal>
-        <Reveal className="relative mt-14 lg:mt-16">
-          <div className="absolute inset-x-6 -top-[4.4rem] flex items-end justify-between sm:inset-x-10">
-            <Bot hue="lime" mood={sent ? 'happy' : ''} className="w-24" />
-            <Bot hue="orange" mood={sent ? 'happy' : ''} className="w-20" />
-            <Bot hue="pink" mood={sent ? 'happy' : ''} className="w-24" />
-          </div>
-          <div className="light relative rounded-[22px] bg-card p-5 shadow-[0_30px_60px_-30px_rgb(20_10_60/0.7)] sm:p-8"><LeadForm place="contact" full onSent={() => setSent(true)} /></div>
-        </Reveal>
-      </div>
-    </Scene>
-  )
-}
 
 /* ---------------------------------------------------------------- The thread: one line that runs through every section.
    It draws itself as the page scrolls, lights a node at each section, and an agent rides its tip.
@@ -1319,7 +1240,7 @@ function Footer() {
   )
 }
 
-/* Mobile action bar: appears once the hero is gone and steps aside at the closing form. */
+/* Mobile action bar: appears once the hero is gone and steps aside wherever the fit check is on screen. */
 function StickyBar({ heroRef, contactRef, offerRef }) {
   const heroOn = useOnScreen(heroRef)
   const contactOn = useOnScreen(contactRef, { threshold: 0.15 })
@@ -1330,7 +1251,7 @@ function StickyBar({ heroRef, contactRef, offerRef }) {
   return (
     <div className={`fixed inset-x-0 bottom-0 z-30 flex gap-2 bg-[#fff]/95 p-3 shadow-[0_-1px_0_rgb(var(--line))] backdrop-blur transition-transform duration-500 md:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}>
       <a href={`tel:${PHONE}`} className="btn flex-[0.7] ring-1 ring-inset ring-line"><Phone size={18} weight="bold" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
-      <a href="#contact" className="btn btn-accent flex-1">{CTA}</a>
+      <a href="#quiz" className="btn btn-accent flex-1">בדקו התאמה</a>
     </div>
   )
 }
@@ -1357,10 +1278,8 @@ export default function App() {
         <Projects />
         <Syllabus />
         <Audience />
-        <Roles />
-        <Funding />
         <Faq />
-        <Contact contactRef={contactRef} />
+        <Quiz quizRef={contactRef} id="contact" place="contact" closing />
         </Thread>
         </div>
       </main>
