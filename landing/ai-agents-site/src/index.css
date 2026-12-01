@@ -1,6 +1,4 @@
-@import '@fontsource-variable/fredoka/wght.css';
-@import '@fontsource-variable/rubik/wght.css';
-@import '@fontsource-variable/geist-mono/wght.css';
+@import '@fontsource-variable/heebo/wght.css';
 
 @tailwind base;
 @tailwind components;
@@ -32,8 +30,8 @@
 @layer base {
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-padding-top: 5rem; }
   body { @apply bg-bg font-body text-ink; font-size: 1.0625rem; line-height: 1.6; overflow-x: hidden; }
-  h1, h2, h3 { @apply font-display; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
-  h1, h2 { font-weight: 700; }
+  h1, h2, h3 { @apply font-display; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+  h1, h2 { font-weight: 600; }
   h3 { font-weight: 600; }
   p { text-wrap: pretty; }
   ::selection { background: rgb(var(--accent)); color: rgb(var(--accent-ink)); }
@@ -42,8 +40,8 @@
 
 @layer components {
   .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
-  .h2 { font-size: 2.2rem; }
-  @media (min-width: 640px) { .h2 { font-size: 3.2rem; } }
+  .h2 { font-size: 2rem; }
+  @media (min-width: 640px) { .h2 { font-size: 2.9rem; } }
   .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-display font-semibold; padding: 0.9rem 1.5rem; font-size: 1.125rem;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s, border-color 0.25s, box-shadow 0.25s; }
   .btn:active { transform: scale(0.97); }
@@ -104,16 +102,14 @@
 @media (min-width: 640px) { .scene { margin: 0.75rem 0.75rem 0; } .scene .page { padding-inline: 2rem; } }
 @media (min-width: 1024px) { .scene { margin: 1.25rem 1.25rem 0; border-radius: 40px; } }
 
-/* Section opener chip. */
-.node-chip { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0.7rem 0.3rem 0.85rem; border-radius: 999px; background: rgb(var(--card));
-  font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 0.78rem; color: rgb(var(--ct)); box-shadow: 0 4px 12px -8px rgb(23 20 31 / 0.4); }
-.node-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: rgb(var(--c)); }
-
 /* White card; .lift raises it on hover. (.glass and .grad keep their names from the earlier dark pass.) */
 .glass { border-radius: 22px; background: rgb(var(--card)); box-shadow: 0 1px 2px rgb(23 20 31 / 0.05), 0 14px 34px -22px rgb(23 20 31 / 0.28); }
 .lift { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s; }
 @media (hover: hover) { .lift:hover { transform: translateY(-5px); box-shadow: 0 1px 2px rgb(23 20 31 / 0.05), 0 26px 50px -24px rgb(var(--c) / 0.75); } }
-.grad { color: rgb(var(--ct)); }
+.grad { color: inherit; } /* headings stay one colour */
+
+/* The thread down the side of the page. */
+.thread { right: max(1.9rem, calc((100vw - 1240px) / 2 - 1.4rem)); }
 
 /* Bots. --ex / --ey (−1..1) are set every frame from the pointer. */
 .bot-wrap { display: block; aspect-ratio: 1; }

@@ -22,9 +22,9 @@ export default {
         night: '#0C0F0B', // fixed dark used on top of media, same in both themes
       },
       fontFamily: {
-        display: ['"Fredoka Variable"', '"Rubik Variable"', 'system-ui', 'sans-serif'],
-        body: ['"Rubik Variable"', 'system-ui', 'sans-serif'],
-        mono: ['"Geist Mono Variable"', 'ui-monospace', 'monospace'],
+        display: ['"Heebo Variable"', 'system-ui', 'sans-serif'],
+        body: ['"Heebo Variable"', 'system-ui', 'sans-serif'],
+        mono: ['"Heebo Variable"', 'system-ui', 'sans-serif'], // labels use the same family, no monospace
       },
       // Radius rule: media and panels 24px, small tiles 16px, inputs 12px, buttons full pill.
       borderRadius: { media: '24px', tile: '16px', field: '12px' },

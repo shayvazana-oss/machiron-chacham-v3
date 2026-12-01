@@ -542,7 +542,7 @@ function Hero({ heroRef }) {
         {/* The pitch */}
         <div className="-mt-36 sm:-mt-28 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
           <div className="max-w-xl">
-            <h1 className="text-[2.9rem] leading-[1.02] text-white sm:text-6xl lg:text-[4.6rem]">קורס סוכני AI <span className="block bg-gradient-to-l from-[#B9A8FF] via-[#8EE3FF] to-[#C8F27A] bg-clip-text text-transparent">ואוטומציה</span></h1>
+            <h1 className="text-[2.9rem] leading-[1.02] text-white sm:text-6xl lg:text-[4.6rem]">קורס סוכני AI <span className="block text-[#C9BCFF]">ואוטומציה</span></h1>
             <p className="mt-5 max-w-md text-lg text-white/85 sm:text-xl">AI כבר עושה את העבודה. השאלה אם אתם בונים אותו, או מחכים שיחליף אתכם. <span className="font-semibold text-white">160 שעות, תעודה ממשלתית.</span></p>
             <p className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-4 py-2 font-display text-lg font-semibold backdrop-blur-md"><CheckCircle size={22} weight="fill" className="shrink-0 text-ok" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
             <div className="mt-7 flex items-center gap-3">
@@ -621,12 +621,16 @@ function Reveal({ as: Tag = 'div', stagger = false, className = '', children, ..
   const seen = useSeen(ref, { threshold: 0.1 })
   return <Tag ref={ref} className={`${stagger ? 'stagger' : 'rv'} ${seen ? 'in' : ''} ${className}`} {...rest}>{children}</Tag>
 }
-const NodeChip = ({ n, en }) => <span dir="ltr" className="node-chip">{n} · {en}<i className="node-dot" /></span>
-function Head({ n, en, sub, children, className = '' }) {
+function Head({ sub, split = false, children, className = '' }) {
+  if (split && sub) return (
+    <Reveal className={`grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-14 ${className}`}>
+      <h2 className="h2 lg:col-span-7">{children}</h2>
+      <p className="text-lg text-muted lg:col-span-5 lg:pb-1.5">{sub}</p>
+    </Reveal>
+  )
   return (
     <Reveal className={className}>
-      <p className="flex" aria-hidden="true"><NodeChip n={n} en={en} /></p>
-      <h2 className="h2 mt-5 max-w-3xl">{children}</h2>
+      <h2 className="h2 max-w-3xl">{children}</h2>
       {sub && <p className="mt-4 max-w-2xl text-lg text-muted">{sub}</p>}
     </Reveal>
   )
@@ -720,7 +724,7 @@ function WhyNow() {
   return (
     <Scene tone="orange">
       <div className="page py-14 lg:py-24">
-        <Head n="01" en="Why now" sub="ארגונים כבר מחפשים אנשים שיודעים לבנות סוכני AI ואוטומציות. מי שנכנס עכשיו מוביל את השינוי. מי שמחכה ירדוף אחריו.">
+        <Head split sub="ארגונים כבר מחפשים אנשים שיודעים לבנות סוכני AI ואוטומציות. מי שנכנס עכשיו מוביל את השינוי. מי שמחכה ירדוף אחריו.">
           בזמן שאתם עושים את זה ידנית, <span className="grad">מישהו אחר כבר בנה סוכן שעושה את זה.</span>
         </Head>
         <Reveal stagger className="mt-10 grid gap-4 lg:grid-cols-2">
@@ -766,7 +770,7 @@ function About() {
   return (
     <Scene tone="cyan" id="about" peek={[['pink', 'left-6 lg:left-24']]}>
       <div className="page py-14 lg:py-24">
-        <Head n="02" en="Try it" sub="טריגר מפעיל את הסוכן, מודל שפה מחליט מה לעשות, והכלים מבצעים. בקורס לוקחים אתגר עסקי אמיתי ובונים סוכן שעושה את העבודה.">
+        <Head split sub="טריגר מפעיל את הסוכן, מודל שפה מחליט מה לעשות, והכלים מבצעים. בקורס לוקחים אתגר עסקי אמיתי ובונים סוכן שעושה את העבודה.">
           תנו משימה לסוכן. <span className="grad">ככה זה מרגיש כשהידע אצלכם.</span>
         </Head>
         <Reveal className="mt-10"><TaskStudio /></Reveal>
@@ -815,7 +819,7 @@ function Projects() {
   return (
     <Scene tone="violet" id="projects" className="py-14 lg:py-24" peek={[['lime', 'left-6 lg:left-24']]}>
       <div className="page">
-        <Head n="03" en="Projects" sub="לאורך הקורס בונים שמונה מערכות עובדות, מאפס.">8 פרויקטים. <span className="grad">8 סוכנים שעובדים.</span></Head>
+        <Head split sub="לאורך הקורס בונים שמונה מערכות עובדות, מאפס.">8 פרויקטים. <span className="grad">8 סוכנים שעובדים.</span></Head>
       </div>
       <Reveal as="ol" stagger className="no-bar mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 pt-2 sm:px-8 lg:mx-auto lg:grid lg:max-w-page lg:grid-cols-4 lg:overflow-visible">
         {PROJECTS.map(([title, text, en], i) => (
@@ -851,7 +855,7 @@ function Syllabus() {
     <Scene tone="lime" id="syllabus" peek={[['orange', 'right-6 lg:right-24']]}>
       <div className="page grid gap-10 py-14 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <div className="lg:col-span-4">
-          <Head n="04" en="Syllabus" sub="12 מודולים בשלושה שלבים. למידה עיונית, מעשית ופרויקט גמר. לקבלת התעודות נדרשות 80% נוכחות, מטלות שוטפות ועמידה במבחנים.">תוכנית <span className="grad">הלימודים</span></Head>
+          <Head sub="12 מודולים בשלושה שלבים. למידה עיונית, מעשית ופרויקט גמר. לקבלת התעודות נדרשות 80% נוכחות, מטלות שוטפות ועמידה במבחנים.">תוכנית <span className="grad">הלימודים</span></Head>
           <div role="tablist" aria-label="שלבי הסילבוס" aria-orientation="vertical" onKeyDown={onKey} className="mt-8 flex flex-wrap gap-2 lg:flex-col">
             {PHASES.map((p, i) => (
               <button key={p.tab} id={`tab-${i}`} role="tab" type="button" aria-selected={tab === i} aria-controls="syllabus-panel" tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)}
@@ -889,7 +893,7 @@ function Credentials() {
           </div>
         </Reveal>
         <div className="lg:col-span-7">
-          <Head n="05" en="Certificates">מסיימים עם <span className="grad">שתי תעודות</span></Head>
+          <Head>מסיימים עם <span className="grad">שתי תעודות</span></Head>
           <Reveal stagger className="mt-7 grid gap-3">
             {CERTS.map(([title, text], i) => (
               <div key={title} className="glass lift flex items-center gap-4 p-5">
@@ -918,8 +922,7 @@ function Audience() {
   return (
     <Scene tone="pink" peek={[['cyan', 'left-1/2 -translate-x-1/2']]}>
       <div className="page py-14 lg:py-24">
-        <Reveal><p className="flex" aria-hidden="true"><NodeChip n="06" en="Who it's for" /></p></Reveal>
-        <Reveal stagger className="mt-6 grid gap-4 md:grid-cols-2">
+        <Reveal stagger className="grid gap-4 md:grid-cols-2">
           <div className="glass lift p-6 sm:p-8">
             <h2 className="h2">למי הקורס <span className="grad">מתאים</span></h2>
             <p className="mt-4 text-muted">למי שרוצה ידע מקצועי ומעשי בבניית אפליקציות, מערכות אוטומציה וסוכני AI לצרכים עסקיים. בין היתר:</p>
@@ -946,7 +949,7 @@ function Roles() {
           </div>
         </Reveal>
         <div className="lg:col-span-6">
-          <Head n="07" en="Careers" sub="לארגונים בינוניים וגדולים, או לעבודה כעצמאים שמטמיעים AI ואוטומציה אצל לקוחות.">לאן ממשיכים <span className="grad">אחרי הקורס</span></Head>
+          <Head sub="לארגונים בינוניים וגדולים, או לעבודה כעצמאים שמטמיעים AI ואוטומציה אצל לקוחות.">לאן ממשיכים <span className="grad">אחרי הקורס</span></Head>
           <Reveal as="ul" stagger className="mt-7 flex flex-wrap gap-2.5">
             {ROLES.map(([he, en], i) => (
               <li key={he} className="lift flex items-baseline gap-2 rounded-full bg-card px-4 py-2 shadow-[0_6px_16px_-10px_rgb(23_20_31/0.35)]" style={tone(STAT_TONE[i % STAT_TONE.length])}>
@@ -967,7 +970,7 @@ function Funding() {
   return (
     <Scene tone="lime" id="funding" peek={[['pink', 'left-6 lg:left-24'], ['violet', 'left-28 !w-12 lg:left-64 lg:!w-20']]}>
       <div className="page py-14 lg:py-24">
-        <Head n="08" en="Funding" sub="בשיחת הייעוץ בודקים יחד איזה מסלול מתאים לכם.">מסלולי <span className="grad">מימון</span></Head>
+        <Head split sub="בשיחת הייעוץ בודקים יחד איזה מסלול מתאים לכם.">מסלולי <span className="grad">מימון</span></Head>
         <Reveal stagger className="mt-9 grid gap-4 md:grid-cols-2">
           {TRACKS.map((t, i) => (
             <div key={t.id} className="glass lift relative overflow-hidden p-6 sm:p-8" style={tone(tones[i % tones.length])}>
@@ -988,7 +991,7 @@ function Faq() {
   return (
     <Scene tone="cyan" id="faq" peek={[['lime', 'right-6 lg:right-24']]}>
       <div className="page grid gap-8 py-14 lg:grid-cols-12 lg:gap-14 lg:py-24">
-        <Head n="09" en="FAQ" className="lg:col-span-4">שאלות <span className="grad">נפוצות</span></Head>
+        <Head className="lg:col-span-4">שאלות <span className="grad">נפוצות</span></Head>
         <Reveal as="ul" stagger className="space-y-3 lg:col-span-8">
           {FAQS.map(([q, a], i) => (
             <li key={q} className="glass px-5">
@@ -1033,6 +1036,63 @@ function Contact({ contactRef }) {
   )
 }
 
+/* ---------------------------------------------------------------- The thread: one line that runs through every section.
+   It draws itself as the page scrolls, lights a node at each section, and an agent rides its tip.
+   Desktop: down the side of the page. Phone: along the bottom edge of the top bar. */
+function Thread({ children }) {
+  const box = useRef(null)
+  const fill = useRef(null)
+  const rider = useRef(null)
+  const bar = useRef(null)
+  const [nodes, setNodes] = useState([])
+  const [reached, setReached] = useState(-1)
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const el = box.current
+    let ys = []
+    const measure = () => {
+      const list = [...el.querySelectorAll(':scope > .scene')].map((s) => ({ y: s.offsetTop + 64, c: getComputedStyle(s).getPropertyValue('--c') }))
+      ys = list.map((n) => n.y)
+      setNodes(list)
+      update()
+    }
+    const update = () => {
+      const r = el.getBoundingClientRect()
+      const y = Math.max(0, Math.min(r.height, window.innerHeight * 0.45 - r.top))
+      const p = r.height ? y / r.height : 0
+      if (fill.current) fill.current.style.transform = `scaleY(${p})`
+      if (rider.current) rider.current.style.transform = `translate(50%, ${y}px)`
+      if (bar.current) bar.current.style.setProperty('--p', p.toFixed(4))
+      setReached(ys.filter((v) => v <= y).length - 1)
+      setOn(y > 0 && y < r.height)
+    }
+    let raf = 0
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update() }) }
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => { ro.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll) }
+  }, [])
+  return (
+    <div ref={box} className="relative">
+      {children}
+      <div className="thread pointer-events-none absolute inset-y-0 z-10 hidden w-0.5 lg:block" aria-hidden="true">
+        <span className="absolute inset-0 rounded-full bg-ink/10" />
+        <span ref={fill} className="absolute inset-0 origin-top rounded-full bg-ink" style={{ transform: 'scaleY(0)' }} />
+        {nodes.map((n, i) => (
+          <i key={i} className={`absolute right-1/2 h-3.5 w-3.5 translate-x-1/2 rounded-full border-2 border-ink transition-all duration-500 ${i <= reached ? 'scale-125' : 'bg-bg'}`} style={{ top: n.y, background: i <= reached ? `rgb(${n.c})` : undefined }} />
+        ))}
+        <div ref={rider} className={`absolute right-1/2 top-0 -mt-5 w-10 transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-0'}`} style={{ transform: 'translate(50%, 0)' }}><Bot hue="violet" /></div>
+      </div>
+      <div ref={bar} className={`thread-bar pointer-events-none fixed inset-x-0 top-16 z-40 h-[3px] transition-opacity duration-300 lg:hidden ${on ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true">
+        <span className="absolute inset-0 origin-right bg-accent" style={{ transform: 'scaleX(var(--p, 0))' }} />
+        <div className="absolute -top-1 right-0 w-7" style={{ transform: 'translateX(calc(var(--p, 0) * (1.75rem - 100vw)))' }}><Bot hue="violet" still /></div>
+      </div>
+    </div>
+  )
+}
+
 function Footer() {
   return (
     <footer>
@@ -1073,6 +1133,7 @@ export default function App() {
       <main className={motion ? '' : 'halt'}>
         <Hero heroRef={heroRef} />
         <Stack />
+        <Thread>
         <WhyNow />
         <About />
         <Numbers />
@@ -1084,6 +1145,7 @@ export default function App() {
         <Funding />
         <Faq />
         <Contact contactRef={contactRef} />
+        </Thread>
       </main>
       <Footer />
       <StickyBar heroRef={heroRef} contactRef={contactRef} />
