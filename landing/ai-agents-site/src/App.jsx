@@ -870,7 +870,7 @@ function About() {
   return (
     <Scene tone="cyan" id="about" peek={[['pink', 'left-6 lg:left-24']]}>
       <div className="page py-14 lg:py-24">
-        <Head split sub="טריגר מפעיל את הסוכן, מודל שפה מחליט מה לעשות, והכלים מבצעים. בקורס לוקחים אתגר עסקי אמיתי ובונים סוכן שעושה את העבודה.">
+        <Head split sub="משהו קורה, הסוכן מחליט מה לעשות, והכלים מבצעים. בקורס לוקחים בעיה אמיתית מעסק ובונים סוכן שפותר אותה.">
           תנו משימה לסוכן. <span className="grad">ככה זה מרגיש כשהידע אצלכם.</span>
         </Head>
         <Reveal className="mt-10"><TaskStudio /></Reveal>
@@ -955,7 +955,7 @@ function Syllabus() {
     <Scene tone="lime" id="syllabus" peek={[['orange', 'right-6 lg:right-24']]}>
       <div className="page grid gap-10 py-14 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <div className="lg:col-span-4">
-          <Head sub="12 מודולים בשלושה שלבים. למידה עיונית, מעשית ופרויקט גמר. לקבלת התעודות נדרשות 80% נוכחות, מטלות שוטפות ועמידה במבחנים.">תוכנית <span className="grad">הלימודים</span></Head>
+          <Head sub="12 מודולים בשלושה שלבים: לימוד עיוני, תרגול מעשי ופרויקט גמר. כדי לקבל את התעודות צריך 80% נוכחות, להגיש מטלות ולעבור את המבחנים.">תוכנית <span className="grad">הלימודים</span></Head>
           <div role="tablist" aria-label="שלבי הסילבוס" aria-orientation="vertical" onKeyDown={onKey} className="mt-8 flex flex-wrap gap-2 lg:flex-col">
             {PHASES.map((p, i) => (
               <button key={p.tab} id={`tab-${i}`} role="tab" type="button" aria-selected={tab === i} aria-controls="syllabus-panel" tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)}
@@ -1027,7 +1027,7 @@ function Audience() {
         <Reveal stagger className="grid gap-4 md:grid-cols-2">
           <div className="glass lift p-6 sm:p-8">
             <h2 className="h2">למי הקורס <span className="grad">מתאים</span></h2>
-            <p className="mt-4 text-muted">למי שרוצה ידע מקצועי ומעשי בבניית אפליקציות, מערכות אוטומציה וסוכני AI לצרכים עסקיים. בין היתר:</p>
+            <p className="mt-4 text-muted">למי שרוצה לדעת לבנות בעצמו אפליקציות, אוטומציות וסוכני AI לעסק. למשל:</p>
             <Items items={AUDIENCE} last="וכל מי שלא רוצה להישאר מאחור" />
             <a href="#contact" className="btn btn-accent mt-7 w-full sm:w-auto">בדקו אם הקורס מתאים לכם<Arrow /></a>
           </div>
@@ -1052,7 +1052,7 @@ function Roles() {
           </div>
         </Reveal>
         <div className="lg:col-span-6">
-          <Head sub="לארגונים בינוניים וגדולים, או לעבודה כעצמאים שמטמיעים AI ואוטומציה אצל לקוחות.">לאן ממשיכים <span className="grad">אחרי הקורס</span></Head>
+          <Head sub="לתפקיד בארגון בינוני או גדול, או לעבודה עצמאית: להטמיע AI ואוטומציה אצל לקוחות.">לאן ממשיכים <span className="grad">אחרי הקורס</span></Head>
           <Reveal as="ul" stagger className="mt-7 flex flex-wrap gap-2.5">
             {ROLES.map(([he, en], i) => (
               <li key={he} className="lift flex items-baseline gap-2 rounded-full bg-card px-4 py-2 shadow-[0_6px_16px_-10px_rgb(23_20_31/0.35)]" style={tone(STAT_TONE[i % STAT_TONE.length])}>
