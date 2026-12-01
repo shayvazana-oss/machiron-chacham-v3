@@ -29,6 +29,27 @@ function useOnScreen(ref, options) {
    A still first; the video is added only once the clip is on screen, and it plays only while it stays there.
    One switch (in the hero) stops every clip and demo on the page. */
 const Motion = createContext({ motion: true, setMotion: () => {} })
+/* An iPhone in Low Power Mode (and some browsers with autoplay switched off) will not start a video on its own.
+   Every video that should be running is kept here and started again on the visitor's next tap. */
+const wanted = new Set()
+function want(v, on, onBlocked) {
+  if (!v) return
+  if (!on) { wanted.delete(v); v.pause(); return }
+  v.muted = true
+  v.setAttribute('muted', '')
+  v.setAttribute('playsinline', '')
+  wanted.add(v)
+  v.play().catch((e) => { if (e?.name === 'NotAllowedError') onBlocked?.() })
+}
+if (typeof window !== 'undefined') {
+  const kick = () => wanted.forEach((v) => {
+    if (!v.isConnected) wanted.delete(v)
+    else if (v.paused) v.play().catch(() => {})
+  })
+  window.addEventListener('touchend', kick, { passive: true })
+  window.addEventListener('click', kick)
+}
+
 function Clip({ name, alt = '', position = 'center' }) {
   const { motion } = useContext(Motion)
   const box = useRef(null)
@@ -40,8 +61,8 @@ function Clip({ name, alt = '', position = 'center' }) {
   useEffect(() => {
     const v = vid.current
     if (!v) return
-    if (play) v.play().catch(() => {})
-    else v.pause()
+    want(v, play)
+    return () => { wanted.delete(v) }
   }, [play, mounted])
   const fit = 'absolute inset-0 h-full w-full object-cover'
   return (
@@ -500,11 +521,12 @@ function Hero({ heroRef }) {
   const live = motion && visible && !reduceMotion
   const film = FILMS[useMedia('(min-width: 640px)') ? 'wide' : 'tall']
   const [t, setT] = useState(reduceMotion ? film.len : 0)
+  const [blocked, setBlocked] = useState(false) // the browser refused to start the film by itself
   useEffect(() => {
     const v = vid.current
     if (!v || reduceMotion) return
-    if (live) v.play().catch(() => {})
-    else v.pause()
+    want(v, live, () => setBlocked(true))
+    return () => { wanted.delete(v) }
   }, [live, film])
   useEffect(() => {
     const v = vid.current
@@ -537,12 +559,18 @@ function Hero({ heroRef }) {
       <p className="sr-only">סרטון: אדם בונה מערכת סוכני AI במחשב ומפעיל חמישה סוכנים, וכל אחד עושה עבודה אחרת: {AGENTS.map((a) => a.he).join(', ')}. בסוף הכול רץ לבד והוא מתפנה לעיקר.</p>
 
       {/* The film */}
-      <div className="relative aspect-[3/4] w-full sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto" aria-hidden="true">
-        <video ref={vid} key={film.name} src={VID(film.name)} poster={IMG(film.name)} muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#120C26]/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#120C26] via-[#120C26]/70 to-transparent lg:h-1/2 lg:via-[#120C26]/50" />
-        <div className="absolute inset-y-0 right-0 hidden w-[62%] bg-gradient-to-l from-[#120C26]/90 via-[#120C26]/55 to-transparent lg:block" />
-        <div className="absolute inset-x-0 top-20 px-5 sm:px-8 lg:hidden">
+      <div className="relative aspect-[3/4] w-full sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto">
+        <video ref={vid} key={film.name} src={VID(film.name)} poster={IMG(film.name)} muted loop playsInline preload="auto" onPlaying={() => setBlocked(false)} aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#120C26]/70 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#120C26] via-[#120C26]/70 to-transparent lg:h-1/2 lg:via-[#120C26]/50" aria-hidden="true" />
+        <div className="absolute inset-y-0 right-0 hidden w-[62%] bg-gradient-to-l from-[#120C26]/90 via-[#120C26]/55 to-transparent lg:block" aria-hidden="true" />
+        {blocked && (
+          <button type="button" onClick={() => vid.current?.play().catch(() => {})} className="absolute left-1/2 top-[38%] z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 lg:left-[30%] lg:top-1/2">
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-[#fff] text-[#17141F] shadow-[0_14px_40px_rgb(0_0_0/0.45)]"><Play size={30} weight="fill" className="translate-x-0.5" aria-hidden="true" /></span>
+            <span className="rounded-full bg-black/55 px-3 py-1 text-sm font-medium text-white backdrop-blur">הפעילו את הסרט</span>
+          </button>
+        )}
+        <div className="absolute inset-x-0 top-20 px-5 sm:px-8 lg:hidden" aria-hidden="true">
           {caption(false)}
           <span className="mt-2.5 block h-0.5 overflow-hidden rounded-full bg-white/20"><span className="block h-full origin-right bg-[#fff]" style={{ transform: `scaleX(${Math.min(1, t / film.len)})` }} /></span>
         </div>
