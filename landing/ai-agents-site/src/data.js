@@ -22,15 +22,16 @@ export const STATS = [
   ['160', 'שעות אקדמיות'],
   ['12', 'מודולים'],
   ['8', 'פרויקטים מעשיים'],
-  ['90%', 'עד, מימון בתוכנית השוברים למתאימים'],
+  ['90%', 'מימון לזכאים בתוכנית השוברים', 'עד'],
   ['80%+', 'השמה בחממת התעסוקה שמובילה היחידה'],
 ]
 
 // Who stands behind the certificate. [logo file, organisation, what it means for the student]
+// Partners shown beside the certificates. The government certificate is not attributed to any one body.
 export const RECOGNITION = [
-  ['labor', 'משרד העבודה', 'תעודת הסמכה ממשלתית'],
-  ['elta', 'אלתא מערכות', 'תעודת בוגר מטעם מפעל הסייבר של אלתא'],
-  ['taasuka', 'שירות התעסוקה', 'היחידה מובילה את חממת התעסוקה'],
+  ['elta', 'אלתא מערכות'],
+  ['iai', 'התעשייה האווירית'],
+  ['taasuka', 'שירות התעסוקה'],
 ]
 
 export const AUDIENCE = [
@@ -115,11 +116,13 @@ export const LOGOS = [
   ['edx', 'edX'], ['labor', 'משרד העבודה'], ['taasuka', 'שירות התעסוקה'], ['otzar', 'משרד האוצר'], ['kalkala', 'משרד הכלכלה והתעשייה'],
 ]
 
+// Funding routes shown on the page. Reservists are part of the voucher programme.
 export const TRACKS = [
   { id: 'פיקדון חיילים משוחררים', name: 'חיילים משוחררים', value: 'פיקדון', text: 'הקורס מוכר לשימוש בכספי הפיקדון.' },
-  { id: 'תוכנית השוברים', name: 'תוכנית השוברים', value: 'עד 90%', text: 'מימון למתאימים, בכפוף לתנאי התוכנית.' },
-  { id: 'מילואימניקים', name: 'משרתי מילואים', value: 'מילואים', text: 'בודקים יחד בשיחת הייעוץ את ההטבות שמגיעות לכם.' },
+  { id: 'תוכנית השוברים', name: 'תוכנית השוברים, כולל מילואימניקים', value: 'עד 90%', text: 'לזכאים, כולל משרתי מילואים, הקורס מוכר בתוכנית השוברים עם מימון של עד 90%, בכפוף לתנאי התוכנית.' },
 ]
+// Options in the lead form: reservists stay a separate choice so the advisor knows before the call.
+export const FORM_TRACKS = ['פיקדון חיילים משוחררים', 'תוכנית השוברים', 'מילואימניקים']
 
 export const FAQS = [
   ['איך בנויה התוכנית?', '160 שעות אקדמיות של למידה עיונית, מעשית ועבודה על פרויקט גמר. הלימודים אונליין בפיקוח, מכל מקום בארץ.'],

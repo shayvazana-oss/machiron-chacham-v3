@@ -4,8 +4,8 @@ import {
   OpenAiLogo, Lightning, Megaphone, Clock, Globe, PaperPlaneRight, Sparkle,
 } from '@phosphor-icons/react'
 import {
-  IMG, VID, LOGO, PHONE, PRIVACY_URL, TERMS_URL, NAV_LINKS, STATS, RECOGNITION, AUDIENCE, ADMISSION, CAPABILITIES,
-  PROJECTS, PHASES, ROLES, CERTS, LOGOS, TRACKS, FAQS,
+  IMG, VID, LOGO, PHONE, PRIVACY_URL, TERMS_URL, NAV_LINKS, STATS, AUDIENCE, ADMISSION, CAPABILITIES,
+  PROJECTS, PHASES, ROLES, CERTS, TRACKS, FORM_TRACKS, FAQS,
 } from './data.js'
 
 const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -484,9 +484,9 @@ function LeadForm({ place, full = false }) {
         <fieldset>
           <legend className="mb-2 font-medium">מסלול מימון לבדיקה (לא חובה)</legend>
           <div className="flex flex-wrap gap-2">
-            {TRACKS.map((t) => (
-              <button type="button" key={t.id} onClick={() => setTrack(track === t.id ? '' : t.id)} aria-pressed={track === t.id}
-                className={`rounded-full px-4 py-2 transition-colors duration-300 ${track === t.id ? 'bg-accent text-accent-ink' : 'text-muted ring-1 ring-inset ring-line hover:text-ink'}`}>{t.id}</button>
+            {FORM_TRACKS.map((t) => (
+              <button type="button" key={t} onClick={() => setTrack(track === t ? '' : t)} aria-pressed={track === t}
+                className={`rounded-full px-4 py-2 transition-colors duration-300 ${track === t ? 'bg-accent text-accent-ink' : 'text-muted ring-1 ring-inset ring-line hover:text-ink'}`}>{t}</button>
             ))}
           </div>
         </fieldset>
@@ -545,6 +545,7 @@ function Hero({ heroRef }) {
           <p dir="ltr" className="text-right font-mono text-sm font-medium text-accent-hi">AI Agent &amp; Automation Specialist</p>
           <h1 className="mt-3 text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.3rem]">קורס סוכני AI <span className="block text-accent">ואוטומציה</span></h1>
           <p className="mt-5 max-w-md text-lg sm:text-xl">AI כבר עושה את העבודה. השאלה אם אתם בונים אותו, או מחכים שיחליף אתכם. <span className="font-semibold">160 שעות, תעודה ממשלתית.</span></p>
+          <p className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2 font-display text-lg font-semibold shadow-[0_6px_18px_-10px_rgb(60_40_140/0.5)]"><CheckCircle size={22} weight="fill" className="shrink-0 text-[#138A4B]" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
           <div className="mt-7 flex items-center gap-3">
             <a href="#contact" className="btn btn-accent min-w-0 flex-1 !px-3 sm:flex-none sm:!px-6">{CTA}<Arrow /></a>
             <a href="#about" className="btn min-w-0 flex-1 border-2 border-ink/10 bg-white !px-3 transition-colors hover:border-accent sm:flex-none sm:!px-6">תנו משימה לסוכן</a>
@@ -679,10 +680,10 @@ function Numbers() {
   return (
     <section className="bg-accent text-white" aria-label="הקורס במספרים">
       <dl className="page grid grid-cols-2 gap-y-8 py-12 lg:grid-cols-5 lg:py-14">
-        {STATS.map(([n, label], i) => (
+        {STATS.map(([n, label, pre], i) => (
           <div key={label} className={`flex flex-col-reverse px-2 ${i === STATS.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`}>
             <dt className="mt-1.5 leading-snug text-white/85">{label}</dt>
-            <dd dir="ltr" className="text-right font-display text-[3rem] font-bold leading-none lg:text-[3.8rem]">{n}</dd>
+            <dd dir="ltr" className="text-right font-display text-[3rem] font-bold leading-none lg:text-[3.8rem]">{n}{pre && <span dir="rtl" className="ms-2 text-[1.6rem] font-semibold opacity-85 lg:text-[2rem]">{pre}</span>}</dd>
           </div>
         ))}
       </dl>
@@ -757,42 +758,29 @@ function Syllabus() {
   )
 }
 
-/* ---------------------------------------------------------------- Certificates and the bodies behind them */
+/* ---------------------------------------------------------------- Certificates. Only Elta, the course partner named on the graduate certificate, gets a logo. */
 function Credentials() {
-  const rest = LOGOS.filter(([file]) => file !== 'yechida' && !RECOGNITION.some(([f]) => f === file))
   return (
     <section id="certificates" className="bg-white">
-      <div className="page py-16 lg:py-24">
-        <div className="grid gap-9 lg:grid-cols-12 lg:items-center lg:gap-14">
-          <div className="media aspect-[4/3] lg:col-span-5">
-            <img src={IMG('m-grad')} alt="הסוכן עם כובע סיום, לצידו תעודה מגולגלת עם חותמת זהב" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-          </div>
-          <div className="lg:col-span-7">
-            <h2 className="h2">מסיימים עם <span className="text-accent">שתי תעודות</span></h2>
-            <div className="mt-7 grid gap-3">
-              {CERTS.map(([title, text]) => (
-                <div key={title} className="flex gap-4 rounded-2xl bg-surface p-5">
-                  <Certificate size={32} weight="duotone" className="shrink-0 text-accent" aria-hidden="true" />
-                  <div>
-                    <h3 className="text-xl leading-snug">{title}</h3>
-                    <p className="mt-1 text-muted">{text}</p>
-                  </div>
+      <div className="page grid gap-9 py-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-24">
+        <div className="media aspect-[4/3] lg:col-span-5">
+          <img src={IMG('m-grad')} alt="הסוכן עם כובע סיום, לצידו תעודה מגולגלת עם חותמת זהב" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        </div>
+        <div className="lg:col-span-7">
+          <h2 className="h2">מסיימים עם <span className="text-accent">שתי תעודות</span></h2>
+          <div className="mt-7 grid gap-3">
+            {CERTS.map(([title, text], i) => (
+              <div key={title} className="flex items-center gap-4 rounded-2xl bg-surface p-5">
+                <Certificate size={32} weight="duotone" className="shrink-0 text-accent" aria-hidden="true" />
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-xl leading-snug">{title}</h3>
+                  <p className="mt-1 text-muted">{text}</p>
                 </div>
-              ))}
-            </div>
-            <ul className="mt-5 grid grid-cols-3 gap-3">
-              {RECOGNITION.map(([file, org]) => (
-                <li key={file} className="grid h-20 place-items-center rounded-2xl border border-line bg-white px-3"><img src={LOGO(file)} alt={org} loading="lazy" className="max-h-11 w-auto max-w-full object-contain" /></li>
-              ))}
-            </ul>
+                {i === 1 && <img src={LOGO('elta')} alt="אלתא מערכות" loading="lazy" className="hidden h-12 w-auto shrink-0 rounded-lg bg-white p-1.5 sm:block" />}
+              </div>
+            ))}
           </div>
         </div>
-        <p className="mt-14 text-center font-medium text-muted">עוד שותפים וגופים שאיתם עובדת היחידה ללימודי חוץ</p>
-        <ul className="mt-6 grid grid-cols-3 items-center gap-x-6 gap-y-7 sm:grid-cols-7">
-          {rest.map(([file, name]) => (
-            <li key={file} className="flex justify-center"><img src={LOGO(file)} alt={name} loading="lazy" className="max-h-10 w-auto max-w-[6rem] object-contain" /></li>
-          ))}
-        </ul>
       </div>
     </section>
   )
@@ -850,7 +838,7 @@ function Funding() {
       <div className="page py-16 lg:py-24">
         <h2 className="h2">מסלולי מימון</h2>
         <p className="mt-4 max-w-xl text-lg text-muted">בשיחת הייעוץ בודקים יחד איזה מסלול מתאים לכם.</p>
-        <div className="mt-9 grid gap-3 md:grid-cols-3">
+        <div className="mt-9 grid gap-3 md:grid-cols-2">
           {TRACKS.map((t, i) => (
             <div key={t.id} className="rounded-[22px] bg-white p-6">
               <p className="font-medium text-muted">{t.name}</p>
