@@ -78,7 +78,6 @@ function MotionSwitch({ className = '' }) {
   )
 }
 
-/* Types `text` out while `run` is true; shows it whole under reduced motion. */
 function useMedia(q) {
   const [on, setOn] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
   useEffect(() => {
@@ -104,24 +103,24 @@ const FILMS = {
   wide: {
     name: 'hero-wide', len: 15.04,
     chapters: [
-      { t: 0, en: 'Prompt', he: 'נותנים לסוכנים משימה' },
-      { t: 4.08, en: 'Agents deployed', he: 'הסוכנים יוצאים מהמסך', deploy: true },
+      { t: 0, en: 'Build', he: 'בונים מערכת סוכנים אחת' },
+      { t: 4.08, en: 'Run', he: 'מפעילים חמישה סוכנים', deploy: true },
       { t: 7.65, en: 'Support · Leads', he: 'אחד עונה ללקוחות, אחד מסנן לידים', work: ['support', 'leads'] },
-      { t: 10.54, en: 'Data · Schedule · Mail', he: 'נתונים, פגישות ומיילים. במקביל.', work: ['data', 'schedule', 'mail'] },
-      { t: 12.7, en: 'Task complete', he: 'העבודה נעשתה. אתם על הקפה.', done: true },
+      { t: 10.54, en: 'Data · Schedule · Mail', he: 'אחרים מנתחים נתונים, קובעים פגישות ושולחים מיילים', work: ['data', 'schedule', 'mail'] },
+      { t: 12.7, en: 'Task complete', he: 'הכול רץ לבד. אתם מתפנים לעיקר.', done: true },
     ],
   },
   tall: {
     name: 'hero-tall', len: 10.04,
     chapters: [
-      { t: 0, en: 'Prompt', he: 'נותנים לסוכנים משימה' },
-      { t: 2.875, en: 'Agents deployed', he: 'הסוכנים יוצאים מהמסך', deploy: true },
+      { t: 0, en: 'Build', he: 'בונים מערכת סוכנים אחת' },
+      { t: 2.875, en: 'Run', he: 'מפעילים חמישה סוכנים', deploy: true },
       { t: 4.375, en: 'Support Agent', he: 'עונה ללקוחות בוואטסאפ', work: ['support'] },
       { t: 5.8, en: 'Lead Agent', he: 'מסנן את הלידים החמים', work: ['leads'] },
       { t: 6.6, en: 'Data Agent', he: 'מנתח את הנתונים', work: ['data'] },
       { t: 7.2, en: 'Schedule Agent', he: 'קובע פגישות ביומן', work: ['schedule'] },
       { t: 7.95, en: 'Mail Agent', he: 'שולח את המיילים', work: ['mail'] },
-      { t: 8.75, en: 'Task complete', he: 'העבודה נעשתה. אתם על הקפה.', done: true },
+      { t: 8.75, en: 'Task complete', he: 'הכול רץ לבד. אתם מתפנים לעיקר.', done: true },
     ],
   },
 }
@@ -135,71 +134,6 @@ function agentState(film, id, t) {
   if (t < start) return 'ready'
   if (t < end) return 'working'
   return 'done'
-}
-
-function HeroFilm() {
-  const { motion } = useContext(Motion)
-  const box = useRef(null)
-  const vid = useRef(null)
-  const visible = useOnScreen(box, { threshold: 0.2 })
-  const live = motion && visible && !reduceMotion
-  const film = FILMS[useMedia('(min-width: 640px)') ? 'wide' : 'tall']
-  const [t, setT] = useState(reduceMotion ? film.len : 0)
-  useEffect(() => {
-    const v = vid.current
-    if (!v || reduceMotion) return
-    if (live) v.play().catch(() => {})
-    else v.pause()
-  }, [live, film])
-  useEffect(() => {
-    const v = vid.current
-    if (!v || reduceMotion || !live) return
-    let raf
-    const tick = () => { setT(v.currentTime); raf = requestAnimationFrame(tick) }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [live, film])
-  let ci = 0
-  film.chapters.forEach((c, i) => { if (t >= c.t) ci = i })
-  const ch = film.chapters[ci]
-  return (
-    <div ref={box} className={`stage relative ${!live && !reduceMotion ? 'halt' : ''}`}>
-      <p className="sr-only">סרטון: אדם נותן משימה לסוכני AI במחשב. חמישה סוכנים יוצאים מהמסך, וכל אחד עושה עבודה אחרת: {AGENTS.map((a) => a.he).join(', ')}. בסוף העבודה נעשתה והוא שותה קפה.</p>
-      <div className="relative overflow-hidden rounded-[22px] border border-line bg-white shadow-[0_30px_80px_-30px_rgb(60_40_140/0.45)]">
-        <div className="flex items-center gap-2 border-b border-line bg-surface/70 px-3 py-2">
-          {!reduceMotion && <MotionSwitch className="h-8 w-8" />}
-          <span className="flex gap-2" aria-hidden="true"><span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" /><span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" /><span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" /></span>
-          <span dir="ltr" aria-hidden="true" className="ms-auto flex items-center gap-1.5 font-mono text-[0.72rem] text-muted">
-            {ch.done ? <CheckCircle size={14} weight="fill" className="text-[#138A4B]" /> : <span className="live-dot" />}
-            {ch.done ? '5/5 tasks done' : `${AGENTS.length} agents running`}
-          </span>
-        </div>
-        <div className="relative aspect-[4/5] bg-[#1B1530] sm:aspect-video" aria-hidden="true">
-          <video ref={vid} key={film.name} src={VID(film.name)} poster={IMG(film.name)} muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
-          <p key={`${film.name}-${ci}`} className="fade-in absolute bottom-4 right-4 left-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-white sm:bottom-5 sm:right-5">
-            <span dir="ltr" className={`rounded-full px-2.5 py-0.5 font-mono text-[0.72rem] font-medium ${ch.done ? 'bg-[#1FBF6A]' : 'bg-accent'}`}>{ch.en}</span>
-            <span className="font-display text-lg font-semibold leading-tight drop-shadow sm:text-2xl">{ch.he}</span>
-          </p>
-          <span className="absolute bottom-0 right-0 h-1 bg-accent transition-[width] duration-200 ease-linear" style={{ width: `${Math.min(100, (t / film.len) * 100)}%` }} />
-        </div>
-      </div>
-      <ul className="mt-4 grid grid-cols-5 gap-1.5 sm:gap-2.5" aria-label="הסוכנים בסרטון">
-        {AGENTS.map((a) => {
-          const s = agentState(film, a.id, t)
-          return (
-            <li key={a.id} className={`relative flex flex-col items-center rounded-2xl border bg-white px-1 pb-2 pt-1.5 text-center transition-all duration-300 sm:px-2 ${s === 'working' ? '-translate-y-1.5 border-accent shadow-[0_12px_28px_-12px_rgb(108_76_255/0.6)]' : 'border-line'} ${s === 'idle' ? 'opacity-45' : ''}`}>
-              <Mascot hue={a.hue} wave={s === 'working'} className={`h-10 w-10 sm:h-14 sm:w-14 ${s === 'working' ? 'bob' : ''}`} />
-              <span dir="ltr" className="hidden font-mono text-[0.66rem] text-accent-hi sm:block">{a.en}</span>
-              <span className="text-[0.7rem] font-semibold leading-tight sm:text-[0.8rem]">{a.he}</span>
-              {s === 'done' && <CheckCircle size={18} weight="fill" className="pop absolute -top-1.5 left-1 text-[#138A4B]" style={{ '--from': 'scale(0.4)' }} aria-hidden="true" />}
-              {s === 'working' && <span className="spin-loop absolute -top-1.5 left-1 h-4 w-4 rounded-full border-2 border-accent/25 border-t-accent" aria-hidden="true" />}
-            </li>
-          )
-        })}
-      </ul>
-    </div>
-  )
 }
 
 /* ---------------------------------------------------------------- Task studio: the visitor gives the agent a task.
@@ -441,19 +375,27 @@ function LeadForm({ place, full = false }) {
 /* ---------------------------------------------------------------- Navigation */
 function Nav() {
   const [open, setOpen] = useState(false)
+  const [solid, setSolid] = useState(false)
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
+  useEffect(() => {
+    const f = () => setSolid(window.scrollY > 40)
+    f()
+    window.addEventListener('scroll', f, { passive: true })
+    return () => window.removeEventListener('scroll', f)
+  }, [])
+  const dark = !solid && !open // over the hero film
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-line/70 bg-white/80 backdrop-blur-md">
+      <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${dark ? 'border-transparent bg-transparent text-white' : 'border-line/70 bg-white/80 text-ink backdrop-blur-md'}`}>
         <div className="page flex h-16 items-center justify-between gap-4">
-          <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className="h-6 w-auto sm:h-7" /></a>
+          <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className={`h-6 w-auto transition-[filter] duration-300 sm:h-7 ${dark ? 'brightness-0 invert' : ''}`} /></a>
           <nav className="hidden items-center gap-6 lg:flex" aria-label="ניווט ראשי">
-            {NAV_LINKS.map((l) => <a key={l.href} href={l.href} className="font-medium text-muted transition-colors hover:text-ink">{l.label}</a>)}
+            {NAV_LINKS.map((l) => <a key={l.href} href={l.href} className={`font-medium transition-colors ${dark ? 'text-white/80 hover:text-white' : 'text-muted hover:text-ink'}`}>{l.label}</a>)}
           </nav>
           <div className="flex items-center gap-1.5">
-            <a href={`tel:${PHONE}`} className="hidden items-center gap-2 px-2 font-display text-lg font-semibold lg:flex"><Phone size={18} weight="fill" className="text-accent" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
+            <a href={`tel:${PHONE}`} className="hidden items-center gap-2 px-2 font-display text-lg font-semibold lg:flex"><Phone size={18} weight="fill" className={dark ? 'text-white' : 'text-accent'} aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
             <a href="#contact" className="btn btn-accent !hidden !px-4 !py-2.5 !text-base sm:!inline-flex">{CTA}</a>
-            <a href={`tel:${PHONE}`} aria-label={`חיוג ${PHONE}`} className="grid h-11 w-11 place-items-center rounded-full text-accent sm:hidden"><Phone size={22} weight="fill" /></a>
+            <a href={`tel:${PHONE}`} aria-label={`חיוג ${PHONE}`} className={`grid h-11 w-11 place-items-center rounded-full sm:hidden ${dark ? 'text-white' : 'text-accent'}`}><Phone size={22} weight="fill" /></a>
             <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'} aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full lg:hidden">
               {open ? <X size={24} /> : <List size={24} />}
             </button>
@@ -472,27 +414,106 @@ function Nav() {
   )
 }
 
-/* ---------------------------------------------------------------- Hero: the course, and the computer where the agents are built */
+/* ---------------------------------------------------------------- Hero: full-width film. Someone builds an agent system,
+   runs five agents and each one does a different job. The course pitch sits over the film; under it the chapters
+   run like a timeline and the agent bar lights up whoever is on screen. Desktop: text over the film. Mobile: film on top. */
 function Hero({ heroRef }) {
+  const { motion } = useContext(Motion)
+  const vid = useRef(null)
+  const visible = useOnScreen(heroRef, { threshold: 0.15 })
+  const live = motion && visible && !reduceMotion
+  const film = FILMS[useMedia('(min-width: 640px)') ? 'wide' : 'tall']
+  const [t, setT] = useState(reduceMotion ? film.len : 0)
+  useEffect(() => {
+    const v = vid.current
+    if (!v || reduceMotion) return
+    if (live) v.play().catch(() => {})
+    else v.pause()
+  }, [live, film])
+  useEffect(() => {
+    const v = vid.current
+    if (!v || reduceMotion || !live) return
+    let raf
+    const tick = () => { setT(v.currentTime); raf = requestAnimationFrame(tick) }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [live, film])
+  const cs = film.chapters
+  let ci = 0
+  cs.forEach((c, i) => { if (t >= c.t) ci = i })
+  const ch = cs[ci]
+  const caption = (big) => (
+    <p key={`${film.name}-${ci}`} className="fade-in flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <span dir="ltr" className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[0.72rem] font-medium text-white ${ch.done ? 'bg-[#1FBF6A]' : 'bg-accent'}`}>{ch.en}</span>
+      <span className={`min-w-0 font-display font-semibold leading-tight text-white drop-shadow ${big ? 'text-2xl xl:text-[1.7rem]' : 'text-base'}`}>{ch.he}</span>
+    </p>
+  )
   return (
-    <section id="home" ref={heroRef} className="hero-bg relative overflow-hidden">
-      <div className="page flex flex-col gap-7 pb-20 pt-24 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24 lg:pt-32">
-        <div className="contents lg:col-span-5 lg:block">
-          <div className="order-1">
-          <p dir="ltr" className="text-right font-mono text-sm font-medium text-accent-hi">AI Agent &amp; Automation Specialist</p>
-          <h1 className="mt-3 text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.3rem]">קורס סוכני AI <span className="block text-accent">ואוטומציה</span></h1>
-          <p className="mt-5 max-w-md text-lg sm:text-xl">AI כבר עושה את העבודה. השאלה אם אתם בונים אותו, או מחכים שיחליף אתכם. <span className="font-semibold">160 שעות, תעודה ממשלתית.</span></p>
-          </div>
-          <div className="order-3">
-          <p className="inline-flex lg:mt-4 items-center gap-2 rounded-2xl bg-white px-4 py-2 font-display text-lg font-semibold shadow-[0_6px_18px_-10px_rgb(60_40_140/0.5)]"><CheckCircle size={22} weight="fill" className="shrink-0 text-[#138A4B]" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
-          <div className="mt-7 flex items-center gap-3">
-            <a href="#contact" className="btn btn-accent min-w-0 flex-1 !px-3 sm:flex-none sm:!px-6">{CTA}<Arrow /></a>
-            <a href="#about" className="btn min-w-0 flex-1 border-2 border-ink/10 bg-white !px-3 transition-colors hover:border-accent sm:flex-none sm:!px-6">תנו משימה לסוכן</a>
-          </div>
+    <section id="home" ref={heroRef} className={`relative overflow-hidden bg-[#120C26] text-white lg:h-[100svh] lg:max-h-[1000px] lg:min-h-[740px] ${!live && !reduceMotion ? 'halt' : ''}`}>
+      <p className="sr-only">סרטון: אדם בונה מערכת סוכני AI במחשב ומפעיל חמישה סוכנים, וכל אחד עושה עבודה אחרת: {AGENTS.map((a) => a.he).join(', ')}. בסוף הכול רץ לבד והוא מתפנה לעיקר.</p>
+
+      {/* The film */}
+      <div className="relative aspect-[3/4] w-full sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto" aria-hidden="true">
+        <video ref={vid} key={film.name} src={VID(film.name)} poster={IMG(film.name)} muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#120C26]/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#120C26] via-[#120C26]/70 to-transparent lg:h-1/2 lg:via-[#120C26]/50" />
+        <div className="absolute inset-y-0 right-0 hidden w-[62%] bg-gradient-to-l from-[#120C26]/90 via-[#120C26]/55 to-transparent lg:block" />
+        <div className="absolute inset-x-0 top-20 px-5 sm:px-8 lg:hidden">
+          {caption(false)}
+          <span className="mt-2.5 block h-0.5 overflow-hidden rounded-full bg-white/20"><span className="block h-full origin-right bg-white" style={{ transform: `scaleX(${Math.min(1, t / film.len)})` }} /></span>
+        </div>
+      </div>
+
+      <div className="page relative flex flex-col lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-0 lg:pb-7 lg:pt-28">
+        {/* The pitch */}
+        <div className="-mt-36 sm:-mt-28 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
+          <div className="max-w-xl">
+            <p dir="ltr" className="text-right font-mono text-sm font-medium text-[#C9BCFF]">AI Agent &amp; Automation Specialist</p>
+            <h1 className="mt-3 text-[2.9rem] leading-[1.02] text-white sm:text-6xl lg:text-[4.6rem]">קורס סוכני AI <span className="block bg-gradient-to-l from-[#B9A8FF] via-[#8EE3FF] to-[#C8F27A] bg-clip-text text-transparent">ואוטומציה</span></h1>
+            <p className="mt-5 max-w-md text-lg text-white/85 sm:text-xl">AI כבר עושה את העבודה. השאלה אם אתם בונים אותו, או מחכים שיחליף אתכם. <span className="font-semibold text-white">160 שעות, תעודה ממשלתית.</span></p>
+            <p className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-4 py-2 font-display text-lg font-semibold backdrop-blur-md"><CheckCircle size={22} weight="fill" className="shrink-0 text-[#4ADE80]" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
+            <div className="mt-7 flex items-center gap-3">
+              <a href="#contact" className="btn btn-accent min-w-0 flex-1 !px-3 sm:flex-none sm:!px-6">{CTA}<Arrow /></a>
+              <a href="#about" className="btn min-w-0 flex-1 border border-white/25 bg-white/10 !px-3 text-white backdrop-blur-md transition-colors hover:bg-white/20 sm:flex-none sm:!px-6">תנו משימה לסוכן</a>
+            </div>
           </div>
         </div>
-        <div className="order-2 sm:px-8 lg:col-span-7 lg:px-6">
-          <HeroFilm />
+
+        {/* Chapters and agents */}
+        <div className="mt-9 pb-10 lg:mt-0 lg:pb-0">
+          <div className="hidden items-end justify-between gap-6 lg:flex">
+            {caption(true)}
+            {!reduceMotion && <MotionSwitch className="h-9 w-9 !border-white/20 !bg-white/10 !text-white backdrop-blur-md" />}
+          </div>
+          <div className="mt-4 hidden gap-1.5 lg:flex" aria-hidden="true">
+            {cs.map((c, i) => {
+              const end = cs[i + 1] ? cs[i + 1].t : film.len
+              const fill = Math.max(0, Math.min(1, (t - c.t) / (end - c.t)))
+              return (
+                <div key={c.t} style={{ flexGrow: end - c.t, flexBasis: 0 }}>
+                  <span className="block h-1 overflow-hidden rounded-full bg-white/20"><span className="block h-full origin-right rounded-full bg-white" style={{ transform: `scaleX(${fill})` }} /></span>
+                  <span dir="ltr" className={`mt-1.5 block truncate text-right font-mono text-[0.68rem] transition-colors ${i === ci ? 'text-white' : 'text-white/45'}`}>{c.en}</span>
+                </div>
+              )
+            })}
+          </div>
+          <ul className="mt-4 grid grid-cols-5 gap-1.5 sm:gap-3" aria-label="הסוכנים בסרטון">
+            {AGENTS.map((a) => {
+              const s = agentState(film, a.id, t)
+              return (
+                <li key={a.id} className={`relative flex flex-col items-center gap-1 rounded-2xl border px-1 pb-2 pt-1.5 text-center backdrop-blur-md transition-all duration-300 lg:flex-row lg:gap-3 lg:px-3 lg:py-2.5 lg:text-start ${s === 'working' ? '-translate-y-1.5 border-[#B9A8FF] bg-accent/35 shadow-[0_14px_34px_-12px_rgb(108_76_255/0.9)]' : 'border-white/15 bg-white/[0.07]'} ${s === 'idle' ? 'opacity-45' : ''}`}>
+                  <Mascot hue={a.hue} wave={s === 'working'} className={`h-10 w-10 shrink-0 sm:h-12 sm:w-12 ${s === 'working' ? 'bob' : ''}`} />
+                  <span className="min-w-0">
+                    <span dir="ltr" className="hidden truncate font-mono text-[0.66rem] text-[#C9BCFF] lg:block">{a.en}</span>
+                    <span className="block text-[0.7rem] font-semibold leading-tight sm:text-[0.85rem] lg:text-[0.9rem]">{a.he}</span>
+                  </span>
+                  {s === 'done' && <CheckCircle size={18} weight="fill" className="pop absolute -top-1.5 left-1.5 text-[#4ADE80]" style={{ '--from': 'scale(0.4)' }} aria-hidden="true" />}
+                  {s === 'working' && <span className="spin-loop absolute -top-1.5 left-1.5 h-4 w-4 rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />}
+                </li>
+              )
+            })}
+          </ul>
+          {!reduceMotion && <div className="mt-4 flex justify-center lg:hidden"><MotionSwitch className="h-9 w-9 !border-white/20 !bg-white/10 !text-white" /></div>}
         </div>
       </div>
     </section>
