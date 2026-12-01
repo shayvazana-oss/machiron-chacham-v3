@@ -6,10 +6,11 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      // Light, colourful page: one violet accent for actions, the mascots' colours for section tints. Values live in src/index.css.
+      // Dark night-violet page like the hero film: one violet accent for actions, the mascots' colours as section light. Values live in src/index.css.
       colors: {
         bg: token('bg'),
         surface: token('surface'),
+        card: token('card'),
         ink: token('ink'),
         muted: token('muted'),
         line: token('line'),

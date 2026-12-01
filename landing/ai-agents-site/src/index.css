@@ -6,19 +6,22 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tokens. A light, colourful page: white ground, a violet-tinted surface, deep ink, one violet accent for actions.
-   Each section borrows one mascot colour as a soft tint (see .tint-*). */
+/* Tokens. The page speaks the film's language: a deep night-violet ground, glassy cards, light ink, one violet accent,
+   and each section lit by one mascot colour (see .tint-*). */
 :root {
-  color-scheme: light;
-  --bg: 255 255 255;
-  --surface: 245 242 255;
-  --ink: 27 21 48;
-  --muted: 92 86 116;
-  --line: 230 225 245;
-  --accent: 108 76 255;
-  --accent-hi: 88 56 230;
+  color-scheme: dark;
+  --bg: 18 12 38;
+  --surface: 30 22 62;
+  --card: 27 20 56;
+  --ink: 246 244 255;
+  --muted: 184 176 214;
+  --line: 60 49 102;
+  --accent: 124 92 255;
+  --accent-hi: 201 188 255;
   --accent-ink: 255 255 255;
 }
+/* App screens inside the page (the agent's previews) stay light, like real apps. */
+.light { --bg: 255 255 255; --surface: 245 242 255; --card: 255 255 255; --ink: 27 21 48; --muted: 92 86 116; --line: 230 225 245; --accent-hi: 88 56 230; color: rgb(var(--ink)); }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-padding-top: 5rem; }
@@ -38,7 +41,7 @@
   .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-display font-semibold; padding: 0.9rem 1.5rem; font-size: 1.125rem;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s, border-color 0.25s, box-shadow 0.25s; }
   .btn:active { transform: scale(0.97); }
-  .btn-accent { @apply bg-accent text-accent-ink; box-shadow: 0 10px 24px -10px rgb(108 76 255 / 0.7); }
+  .btn-accent { @apply bg-accent text-accent-ink; box-shadow: 0 10px 28px -8px rgb(124 92 255 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.18); }
   .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgb(108 76 255 / 0.8); }
   .media { @apply relative overflow-hidden rounded-[22px] bg-[#1B1530]; }
   .no-bar { scrollbar-width: none; }
@@ -52,11 +55,12 @@
   radial-gradient(40% 50% at 30% 100%, #D7F1FF 0%, transparent 70%),
   radial-gradient(34% 40% at 70% 85%, #FFDDEE 0%, transparent 70%),
   #F4F0FF; }
-.tint-orange { background: #FFF5EC; }
-.tint-cyan { background: #EAF7FD; }
-.tint-lime { background: #F3FAE4; }
-.tint-pink { background: #FFF0F6; }
-.tint-violet { background: #F3EFFF; }
+/* Each section is lit by one mascot colour, like the film's agents on a dark desk. */
+.tint-orange { background: radial-gradient(55% 70% at 92% 0%, rgb(255 150 70 / 0.16), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgb(255 150 70 / 0.07), transparent 70%), rgb(var(--bg)); }
+.tint-cyan { background: radial-gradient(55% 70% at 8% 0%, rgb(111 214 255 / 0.15), transparent 70%), radial-gradient(40% 50% at 100% 100%, rgb(111 214 255 / 0.07), transparent 70%), rgb(var(--bg)); }
+.tint-lime { background: radial-gradient(55% 70% at 92% 0%, rgb(182 235 92 / 0.13), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgb(182 235 92 / 0.06), transparent 70%), rgb(var(--bg)); }
+.tint-pink { background: radial-gradient(55% 70% at 8% 0%, rgb(255 126 184 / 0.15), transparent 70%), radial-gradient(40% 50% at 100% 100%, rgb(255 126 184 / 0.07), transparent 70%), rgb(var(--bg)); }
+.tint-violet { background: radial-gradient(55% 70% at 92% 0%, rgb(150 120 255 / 0.2), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgb(150 120 255 / 0.09), transparent 70%), rgb(var(--bg)); }
 
 /* Hero computer: the n8n-style workflow on the screen. */
 .wf { background-image: radial-gradient(rgb(var(--ink) / 0.09) 1px, transparent 1.2px); background-size: 18px 18px; }
@@ -101,3 +105,4 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
 }
+.light .text-\[\#4ADE80\] { color: #138A4B; }

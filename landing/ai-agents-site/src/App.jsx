@@ -72,7 +72,7 @@ function MotionSwitch({ className = '' }) {
   const { motion, setMotion } = useContext(Motion)
   return (
     <button type="button" onClick={() => setMotion(!motion)} aria-label={motion ? 'השהיית האנימציות והסרטונים בדף' : 'הפעלת האנימציות והסרטונים בדף'}
-      className={`grid shrink-0 place-items-center rounded-full border border-line bg-white text-ink shadow-sm transition-colors hover:bg-surface ${className}`}>
+      className={`grid shrink-0 place-items-center rounded-full border border-line bg-card text-ink shadow-sm transition-colors hover:bg-surface ${className}`}>
       {motion ? <Pause size={15} weight="fill" /> : <Play size={15} weight="fill" />}
     </button>
   )
@@ -160,7 +160,7 @@ const STEP_GAP = 0.85
 
 function TaskResult({ id }) {
   if (id === 'landing') return (
-    <div className="overflow-hidden rounded-xl border border-line bg-white">
+    <div className="overflow-hidden rounded-xl border border-line bg-card">
       <div className="flex items-center gap-1.5 border-b border-line px-3 py-1.5"><i className="h-1.5 w-1.5 rounded-full bg-line" /><i className="h-1.5 w-1.5 rounded-full bg-line" /><i className="h-1.5 w-1.5 rounded-full bg-line" /><span dir="ltr" className="ms-2 font-mono text-[0.65rem] text-muted">your-sale.co.il</span></div>
       <div className="grid grid-cols-5 items-center gap-3 p-3">
         <div className="col-span-3">
@@ -173,7 +173,7 @@ function TaskResult({ id }) {
     </div>
   )
   if (id === 'leads') return (
-    <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-white text-[0.88rem]">
+    <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card text-[0.88rem]">
       {[['ליד מהטופס באתר', 'חם', 'bg-[#FFE4E4] text-[#C2261B]'], ['ליד מקמפיין בפייסבוק', 'פושר', 'bg-[#FFF1E0] text-[#B85C00]'], ['ליד מהוואטסאפ', 'חם', 'bg-[#FFE4E4] text-[#C2261B]'], ['ליד מהניוזלטר', 'קר', 'bg-[#E6F3FF] text-[#1D5FA8]']].map(([n, s, c], i) => (
         <li key={i} className="flex items-center justify-between gap-3 px-3 py-2"><span>{n}</span><span className={`rounded-full px-2 py-0.5 text-[0.72rem] font-semibold ${c}`}>{s}</span></li>
       ))}
@@ -182,7 +182,7 @@ function TaskResult({ id }) {
   if (id === 'campaign') return (
     <div className="grid grid-cols-3 gap-2">
       {['p2', 'p7', 'p1'].map((n) => (
-        <div key={n} className="overflow-hidden rounded-xl border border-line bg-white">
+        <div key={n} className="overflow-hidden rounded-xl border border-line bg-card">
           <img src={IMG(n)} alt="" className="aspect-square w-full object-cover" />
           <p className="px-2 py-1.5 text-center text-[0.72rem] font-semibold text-accent-hi">לפרטים</p>
         </div>
@@ -191,7 +191,7 @@ function TaskResult({ id }) {
   )
   return (
     <div className="space-y-2 rounded-xl border border-line bg-[#EFEAE2] p-3 text-[0.88rem]">
-      <p className="max-w-[80%] rounded-xl rounded-tr-sm bg-white px-3 py-2">היי, הקורס מתאים גם למי שלא בא מהייטק?</p>
+      <p className="max-w-[80%] rounded-xl rounded-tr-sm bg-card px-3 py-2">היי, הקורס מתאים גם למי שלא בא מהייטק?</p>
       <p className="ms-auto max-w-[85%] rounded-xl rounded-tl-sm bg-[#D9FDD3] px-3 py-2">היי! הקורס בנוי גם למי שמגיע משיווק, מכירות או עסק עצמאי. השאר/י שם, ויועץ לימודים יחזור אלייך.</p>
     </div>
   )
@@ -223,12 +223,12 @@ function TaskStudio() {
         <div className="mt-4 flex flex-wrap gap-2">
           {TASKS.map((t) => (
             <button key={t.id} type="button" onClick={() => start(t, t.chip)} aria-pressed={task.id === t.id && prompt === t.chip}
-              className={`flex items-center gap-2 rounded-full border px-3.5 py-2 text-start font-medium transition-colors ${task.id === t.id && prompt === t.chip ? 'border-accent bg-accent text-white' : 'border-line bg-white hover:border-accent'}`}>
+              className={`flex items-center gap-2 rounded-full border px-3.5 py-2 text-start font-medium transition-colors ${task.id === t.id && prompt === t.chip ? 'border-accent bg-accent text-white' : 'border-line bg-card hover:border-accent'}`}>
               <Mascot hue={t.hue} className="h-6 w-6" />{t.chip}
             </button>
           ))}
         </div>
-        <form onSubmit={onSubmit} className="mt-5 flex items-center gap-2 rounded-2xl border-2 border-line bg-white p-1.5 ps-4 focus-within:border-accent">
+        <form onSubmit={onSubmit} className="mt-5 flex items-center gap-2 rounded-2xl border-2 border-line bg-card p-1.5 ps-4 focus-within:border-accent">
           <label htmlFor="task-input" className="sr-only">או כתבו משימה משלכם</label>
           <input id="task-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="או כתבו משימה משלכם..." className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-muted" />
           <button type="submit" aria-label="שליחת המשימה לסוכן" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent text-white transition-transform active:scale-95"><PaperPlaneRight size={20} weight="fill" className="-scale-x-100" /></button>
@@ -237,7 +237,7 @@ function TaskStudio() {
       </div>
 
       <div className={`stage lg:col-span-7 ${halted ? 'halt' : ''}`} aria-live="polite">
-        <div key={runId} className="rounded-[22px] border border-line bg-white p-4 shadow-[0_24px_60px_-30px_rgb(60_40_140/0.35)] sm:p-6">
+        <div key={runId} className="rounded-[22px] border border-line bg-card p-4 shadow-[0_24px_60px_-30px_rgb(60_40_140/0.35)] sm:p-6">
           <div className="flex items-start gap-3">
             <div className="max-w-[88%] rounded-2xl rounded-tr-md bg-accent px-3.5 py-2.5 font-medium text-white">{prompt}</div>
           </div>
@@ -254,15 +254,15 @@ function TaskStudio() {
               <li key={st} className="b relative flex items-center gap-2.5 text-[0.95rem]" style={d(0.3 + i * STEP_GAP)}>
                 <span className="relative grid h-5 w-5 shrink-0 place-items-center">
                   <span className="leave absolute h-4 w-4 rounded-full border-2 border-accent border-t-transparent spin" style={d(0.3 + (i + 1) * STEP_GAP - 0.05)} />
-                  <CheckCircle size={20} weight="fill" className="b absolute text-[#138A4B]" style={d(0.3 + (i + 1) * STEP_GAP)} />
+                  <CheckCircle size={20} weight="fill" className="b absolute text-[#4ADE80]" style={d(0.3 + (i + 1) * STEP_GAP)} />
                 </span>
                 {st}
               </li>
             ))}
           </ol>
           <div className="b mt-5" style={d(doneAt)}>
-            <p className="mb-2 flex items-center gap-2 font-display font-semibold text-[#138A4B]"><Sparkle size={18} weight="fill" />מוכן. זה מה שהסוכן הכין:</p>
-            <TaskResult id={task.id} />
+            <p className="mb-2 flex items-center gap-2 font-display font-semibold text-[#4ADE80]"><Sparkle size={18} weight="fill" />מוכן. זה מה שהסוכן הכין:</p>
+            <div className="light"><TaskResult id={task.id} /></div>
           </div>
         </div>
       </div>
@@ -289,8 +289,8 @@ function Field({ label, id, error, ...props }) {
     <div>
       <label htmlFor={id} className="mb-1.5 block font-medium">{label}</label>
       <input id={id} aria-invalid={error ? 'true' : undefined} {...props}
-        className={`w-full rounded-field border bg-bg px-4 py-3 text-lg text-ink placeholder:text-muted/70 transition-colors focus:border-accent-hi focus:outline-none ${error ? 'border-[#C2412C]' : 'border-line'}`} />
-      {error && <p className="mt-1.5 text-[#C2412C]">{error}</p>}
+        className={`w-full rounded-field border bg-bg px-4 py-3 text-lg text-ink placeholder:text-muted/70 transition-colors focus:border-accent-hi focus:outline-none ${error ? 'border-[#FF8A7A]' : 'border-line'}`} />
+      {error && <p className="mt-1.5 text-[#FF8A7A]">{error}</p>}
     </div>
   )
 }
@@ -338,7 +338,7 @@ function LeadForm({ place, full = false }) {
   if (status === 'sent') {
     return (
       <div className="flex min-h-[16rem] flex-col items-center justify-center text-center" role="status">
-        <CheckCircle size={56} weight="fill" className="text-[#138A4B]" aria-hidden="true" />
+        <CheckCircle size={56} weight="fill" className="text-[#4ADE80]" aria-hidden="true" />
         <h3 className="mt-4 text-2xl">קיבלנו את הפרטים</h3>
         <p className="mt-1.5 text-lg text-muted">יועץ לימודים יחזור אליכם בהקדם.</p>
       </div>
@@ -364,10 +364,10 @@ function LeadForm({ place, full = false }) {
       <div className="space-y-2 text-[0.94rem] leading-snug text-muted">
         <label className="flex gap-2.5"><input type="checkbox" name="consent_terms" required className="mt-0.5 h-4 w-4 flex-none accent-[rgb(var(--accent))]" /><span>קראתי ואני מאשר/ת את <a className="text-accent underline" href={PRIVACY_URL} target="_blank" rel="noopener">מדיניות הפרטיות</a> ואת <a className="text-accent underline" href={TERMS_URL} target="_blank" rel="noopener">תקנון האתר</a></span></label>
         <label className="flex gap-2.5"><input type="checkbox" name="consent_marketing" className="mt-0.5 h-4 w-4 flex-none accent-[rgb(var(--accent))]" /><span>מאשר/ת קבלת דיוור מהיחידה ללימודי חוץ</span></label>
-        {errors.terms && <p className="text-[#C2412C]">{errors.terms}</p>}
+        {errors.terms && <p className="text-[#FF8A7A]">{errors.terms}</p>}
       </div>
       <button type="submit" disabled={status === 'sending'} className="btn btn-accent w-full disabled:opacity-60">{status === 'sending' ? 'שולחים...' : <>{CTA}<Arrow /></>}</button>
-      {errors.form && <p role="alert" className="text-[#C2412C]">{errors.form}</p>}
+      {errors.form && <p role="alert" className="text-[#FF8A7A]">{errors.form}</p>}
     </form>
   )
 }
@@ -386,23 +386,23 @@ function Nav() {
   const dark = !solid && !open // over the hero film
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${dark ? 'border-transparent bg-transparent text-white' : 'border-line/70 bg-white/80 text-ink backdrop-blur-md'}`}>
+      <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${dark ? 'border-transparent bg-gradient-to-b from-[#0B0718]/80 via-[#0B0718]/40 to-transparent text-white' : 'border-white/10 bg-[#120C26]/85 text-white backdrop-blur-md'}`}>
         <div className="page flex h-16 items-center justify-between gap-4">
-          <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className={`h-6 w-auto transition-[filter] duration-300 sm:h-7 ${dark ? 'brightness-0 invert' : ''}`} /></a>
+          <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className="h-6 w-auto brightness-0 invert sm:h-7" /></a>
           <nav className="hidden items-center gap-6 lg:flex" aria-label="ניווט ראשי">
-            {NAV_LINKS.map((l) => <a key={l.href} href={l.href} className={`font-medium transition-colors ${dark ? 'text-white/80 hover:text-white' : 'text-muted hover:text-ink'}`}>{l.label}</a>)}
+            {NAV_LINKS.map((l) => <a key={l.href} href={l.href} className="font-display text-[1.08rem] font-semibold text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.55)] transition-colors hover:text-[#C9BCFF]">{l.label}</a>)}
           </nav>
           <div className="flex items-center gap-1.5">
-            <a href={`tel:${PHONE}`} className="hidden items-center gap-2 px-2 font-display text-lg font-semibold lg:flex"><Phone size={18} weight="fill" className={dark ? 'text-white' : 'text-accent'} aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
+            <a href={`tel:${PHONE}`} className="hidden items-center gap-2 px-2 font-display text-lg font-semibold lg:flex"><Phone size={18} weight="fill" className="text-[#C9BCFF]" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
             <a href="#contact" className="btn btn-accent !hidden !px-4 !py-2.5 !text-base sm:!inline-flex">{CTA}</a>
-            <a href={`tel:${PHONE}`} aria-label={`חיוג ${PHONE}`} className={`grid h-11 w-11 place-items-center rounded-full sm:hidden ${dark ? 'text-white' : 'text-accent'}`}><Phone size={22} weight="fill" /></a>
+            <a href={`tel:${PHONE}`} aria-label={`חיוג ${PHONE}`} className={`grid h-11 w-11 place-items-center rounded-full text-white sm:hidden`}><Phone size={22} weight="fill" /></a>
             <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'} aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full lg:hidden">
               {open ? <X size={24} /> : <List size={24} />}
             </button>
           </div>
         </div>
       </header>
-      <div className={`fixed inset-0 z-30 bg-white px-5 pt-20 transition-opacity duration-300 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+      <div className={`fixed inset-0 z-30 bg-bg px-5 pt-20 transition-opacity duration-300 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
         <nav className="flex flex-col" aria-label="ניווט נייד">
           {NAV_LINKS.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-line py-4 font-display text-xl font-semibold">{l.label}</a>
@@ -460,7 +460,7 @@ function Hero({ heroRef }) {
         <div className="absolute inset-y-0 right-0 hidden w-[62%] bg-gradient-to-l from-[#120C26]/90 via-[#120C26]/55 to-transparent lg:block" />
         <div className="absolute inset-x-0 top-20 px-5 sm:px-8 lg:hidden">
           {caption(false)}
-          <span className="mt-2.5 block h-0.5 overflow-hidden rounded-full bg-white/20"><span className="block h-full origin-right bg-white" style={{ transform: `scaleX(${Math.min(1, t / film.len)})` }} /></span>
+          <span className="mt-2.5 block h-0.5 overflow-hidden rounded-full bg-white/20"><span className="block h-full origin-right bg-card" style={{ transform: `scaleX(${Math.min(1, t / film.len)})` }} /></span>
         </div>
       </div>
 
@@ -491,7 +491,7 @@ function Hero({ heroRef }) {
               const fill = Math.max(0, Math.min(1, (t - c.t) / (end - c.t)))
               return (
                 <div key={c.t} style={{ flexGrow: end - c.t, flexBasis: 0 }}>
-                  <span className="block h-1 overflow-hidden rounded-full bg-white/20"><span className="block h-full origin-right rounded-full bg-white" style={{ transform: `scaleX(${fill})` }} /></span>
+                  <span className="block h-1 overflow-hidden rounded-full bg-white/20"><span className="block h-full origin-right rounded-full bg-card" style={{ transform: `scaleX(${fill})` }} /></span>
                   <span dir="ltr" className={`mt-1.5 block truncate text-right font-mono text-[0.68rem] transition-colors ${i === ci ? 'text-white' : 'text-white/45'}`}>{c.en}</span>
                 </div>
               )
@@ -524,7 +524,7 @@ function Hero({ heroRef }) {
 const STACK = [{ Icon: OpenAiLogo, name: 'ChatGPT' }, { logo: 'claude', name: 'Claude' }, { logo: 'googlegemini', name: 'Gemini' }, { logo: 'n8n', name: 'n8n' }, { logo: 'make', name: 'Make' }]
 function Stack() {
   return (
-    <section className="border-y border-line bg-white" aria-label="הכלים בקורס">
+    <section className="border-y border-line bg-card" aria-label="הכלים בקורס">
       <div className="page flex flex-col items-center gap-5 py-7 lg:flex-row lg:justify-between">
         <p className="font-medium text-muted">עובדים עם הכלים שהשוק עובד איתם</p>
         <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-4 sm:gap-x-10">
@@ -568,13 +568,13 @@ function LiveFeed() {
   return (
     <ul ref={box} className="space-y-2.5" aria-label="הדגמה: פעולות שסוכנים מבצעים">
       {rows.map((r, k) => (
-        <li key={r.i} className={`flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ${k === 0 ? 'feed-in' : ''}`} style={{ opacity: 1 - k * 0.16 }}>
+        <li key={r.i} className={`flex items-center gap-3 rounded-2xl bg-card p-3 shadow-sm ${k === 0 ? 'feed-in' : ''}`} style={{ opacity: 1 - k * 0.16 }}>
           <Mascot hue={r.hue} className="h-10 w-10 shrink-0" />
           <div className="min-w-0 flex-1">
             <p dir="ltr" className="text-right font-mono text-xs text-accent-hi">{r.agent}</p>
             <p className="font-semibold leading-snug">{r.text}</p>
           </div>
-          <span className="flex shrink-0 items-center gap-1.5 font-mono text-xs text-muted"><CheckCircle size={16} weight="fill" className="text-[#138A4B]" />{k === 0 ? 'now' : `${k * 2}m`}</span>
+          <span className="flex shrink-0 items-center gap-1.5 font-mono text-xs text-muted"><CheckCircle size={16} weight="fill" className="text-[#4ADE80]" />{k === 0 ? 'now' : `${k * 2}m`}</span>
         </li>
       ))}
     </ul>
@@ -585,15 +585,15 @@ function WhyNow() {
   return (
     <section className="tint-orange">
       <div className="page py-16 lg:py-24">
-        <h2 className="h2 max-w-3xl">בזמן שאתם עושים את זה ידנית, <span className="text-[#E2761B]">מישהו אחר כבר בנה סוכן שעושה את זה.</span></h2>
+        <h2 className="h2 max-w-3xl">בזמן שאתם עושים את זה ידנית, <span className="text-[#FFA25C]">מישהו אחר כבר בנה סוכן שעושה את זה.</span></h2>
         <p className="mt-4 max-w-2xl text-lg text-muted">ארגונים כבר מחפשים אנשים שיודעים לבנות סוכני AI ואוטומציות. מי שנכנס עכשיו מוביל את השינוי. מי שמחכה ירדוף אחריו.</p>
         <div className="mt-10 grid gap-4 lg:grid-cols-2">
-          <div className="rounded-[22px] border-2 border-dashed border-[#F0C9A8] bg-white/60 p-5 sm:p-7">
+          <div className="rounded-[22px] border-2 border-dashed border-[#FFA25C]/40 bg-white/[0.04] p-5 sm:p-7">
             <p dir="ltr" className="text-right font-mono text-sm text-muted">Without AI</p>
             <h3 className="mt-1 text-2xl">היום שלכם בלי סוכנים</h3>
             <ol className="mt-6 space-y-4">
               {MANUAL_DAY.map(([time, text], i) => (
-                <li key={time} className={`flex items-baseline gap-4 ${i === MANUAL_DAY.length - 1 ? 'font-semibold text-[#D1342B]' : 'text-muted'}`}>
+                <li key={time} className={`flex items-baseline gap-4 ${i === MANUAL_DAY.length - 1 ? 'font-semibold text-[#FF8A7A]' : 'text-muted'}`}>
                   <span dir="ltr" className="w-12 shrink-0 font-mono text-sm">{time}</span>
                   <span className="text-lg">{text}</span>
                 </li>
@@ -618,12 +618,12 @@ function About() {
   return (
     <section id="about" className="tint-cyan">
       <div className="page py-16 lg:py-24">
-        <h2 className="h2 max-w-3xl">תנו משימה לסוכן. <span className="text-[#0E8FC2]">ככה זה מרגיש כשהידע אצלכם.</span></h2>
+        <h2 className="h2 max-w-3xl">תנו משימה לסוכן. <span className="text-[#6FD6FF]">ככה זה מרגיש כשהידע אצלכם.</span></h2>
         <p className="mt-4 max-w-2xl text-lg text-muted">טריגר מפעיל את הסוכן, מודל שפה מחליט מה לעשות, והכלים מבצעים. בקורס לוקחים אתגר עסקי אמיתי ובונים סוכן שעושה את העבודה.</p>
         <div className="mt-10"><TaskStudio /></div>
         <ul className="mt-14 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {CAPABILITIES.map((c, i) => (
-            <li key={c.title} className="rounded-2xl bg-white p-5">
+            <li key={c.title} className="rounded-2xl bg-card p-5">
               <Mascot hue={['lime', 'violet', 'orange', 'pink'][i]} className="h-10 w-10" />
               <p dir="ltr" className="mt-3 text-right font-mono text-[0.8rem] text-accent-hi">{c.en}</p>
               <h3 className="mt-1 text-lg leading-snug">{c.title}</h3>
@@ -655,7 +655,7 @@ function Numbers() {
 /* ---------------------------------------------------------------- Projects: one agent, one clip, per project. Swipe on a phone, grid on a desktop. */
 function Projects() {
   return (
-    <section id="projects" className="bg-white py-16 lg:py-24">
+    <section id="projects" className="bg-card py-16 lg:py-24">
       <div className="page">
         <h2 className="h2">8 פרויקטים. <span className="text-accent">8 סוכנים שעובדים.</span></h2>
         <p className="mt-4 max-w-xl text-lg text-muted">לאורך הקורס בונים שמונה מערכות עובדות, מאפס.</p>
@@ -696,7 +696,7 @@ function Syllabus() {
           <div role="tablist" aria-label="שלבי הסילבוס" aria-orientation="vertical" onKeyDown={onKey} className="mt-8 flex flex-wrap gap-2 lg:flex-col">
             {PHASES.map((p, i) => (
               <button key={p.tab} id={`tab-${i}`} role="tab" type="button" aria-selected={tab === i} aria-controls="syllabus-panel" tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)}
-                className={`flex items-center justify-between gap-4 rounded-2xl px-4 py-3 text-start font-display text-lg font-semibold transition-colors duration-300 ${tab === i ? 'bg-ink text-white' : 'bg-white text-ink hover:bg-white/70'}`}>
+                className={`flex items-center justify-between gap-4 rounded-2xl px-4 py-3 text-start font-display text-lg font-semibold transition-colors duration-300 ${tab === i ? 'bg-accent text-white' : 'bg-card text-ink hover:bg-card/70'}`}>
                 {p.tab}<span dir="ltr" className="font-mono text-sm font-normal opacity-70">{p.en}</span>
               </button>
             ))}
@@ -704,8 +704,8 @@ function Syllabus() {
         </div>
         <ol id="syllabus-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} key={tab} className="fade-in grid gap-3 lg:col-span-8">
           {phase.modules.map(([title, text, en], i) => (
-            <li key={title} className="grid grid-cols-[3rem_1fr] gap-x-3 rounded-2xl bg-white p-5 sm:grid-cols-[4rem_1fr]">
-              <span dir="ltr" className="text-right font-display text-2xl font-bold text-[#5E9A0E] sm:text-3xl" aria-hidden="true">{String(offset + i + 1).padStart(2, '0')}</span>
+            <li key={title} className="grid grid-cols-[3rem_1fr] gap-x-3 rounded-2xl bg-card p-5 sm:grid-cols-[4rem_1fr]">
+              <span dir="ltr" className="text-right font-display text-2xl font-bold text-[#B6EB5C] sm:text-3xl" aria-hidden="true">{String(offset + i + 1).padStart(2, '0')}</span>
               <div>
                 <p dir="ltr" className="mb-1 text-right font-mono text-[0.8rem] text-muted">{en}</p>
                 <h3 className="text-lg leading-snug sm:text-xl">{title}</h3>
@@ -722,7 +722,7 @@ function Syllabus() {
 /* ---------------------------------------------------------------- Certificates. Only Elta, the course partner named on the graduate certificate, gets a logo. */
 function Credentials() {
   return (
-    <section id="certificates" className="bg-white">
+    <section id="certificates" className="bg-card">
       <div className="page grid gap-9 py-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-24">
         <div className="media aspect-[4/3] lg:col-span-5">
           <img src={IMG('m-grad')} alt="הסוכן עם כובע סיום, לצידו תעודה מגולגלת עם חותמת זהב" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
@@ -737,7 +737,7 @@ function Credentials() {
                   <h3 className="text-xl leading-snug">{title}</h3>
                   <p className="mt-1 text-muted">{text}</p>
                 </div>
-                {i === 1 && <img src={LOGO('elta')} alt="אלתא מערכות" loading="lazy" className="hidden h-12 w-auto shrink-0 rounded-lg bg-white p-1.5 sm:block" />}
+                {i === 1 && <img src={LOGO('elta')} alt="אלתא מערכות" loading="lazy" className="hidden h-12 w-auto shrink-0 rounded-lg bg-[#fff] p-1.5 sm:block" />}
               </div>
             ))}
           </div>
@@ -751,18 +751,18 @@ function Credentials() {
 function Audience() {
   const Items = ({ items }) => (
     <ul className="mt-6 space-y-3.5">
-      {items.map((t) => <li key={t} className="flex gap-3 text-lg"><Check size={20} weight="bold" className="mt-1 shrink-0 text-[#D6338A]" aria-hidden="true" />{t}</li>)}
+      {items.map((t) => <li key={t} className="flex gap-3 text-lg"><Check size={20} weight="bold" className="mt-1 shrink-0 text-[#FF7EB8]" aria-hidden="true" />{t}</li>)}
     </ul>
   )
   return (
     <section className="tint-pink">
       <div className="page grid gap-5 py-16 md:grid-cols-2 lg:py-24">
-        <div className="rounded-[22px] bg-white p-6 sm:p-8">
+        <div className="rounded-[22px] bg-card p-6 sm:p-8">
           <h2 className="h2">למי הקורס מתאים</h2>
           <p className="mt-4 text-muted">למי שרוצה ידע מקצועי ומעשי בבניית אפליקציות, מערכות אוטומציה וסוכני AI לצרכים עסקיים. בין היתר:</p>
           <Items items={AUDIENCE} />
         </div>
-        <div className="rounded-[22px] bg-white p-6 sm:p-8">
+        <div className="rounded-[22px] bg-card p-6 sm:p-8">
           <h2 className="h2">תנאי קבלה</h2>
           <Items items={ADMISSION} />
         </div>
@@ -774,7 +774,7 @@ function Audience() {
 /* ---------------------------------------------------------------- After the course, with the team clip */
 function Roles() {
   return (
-    <section className="bg-white">
+    <section className="bg-card">
       <div className="page grid gap-9 py-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-24">
         <div className="media aspect-[4/3] lg:col-span-6">
           <Clip name="m-team" position="50% 60%" alt="חמישה סוכנים קטנים וצבעוניים עומדים על במה, לכל אחד אביזר אחר: אוזניות, זכוכית מגדלת, גרף, לוח שנה ומעטפה" />
@@ -793,7 +793,7 @@ function Roles() {
 
 /* ---------------------------------------------------------------- Funding */
 function Funding() {
-  const tint = ['bg-[#EAF8FE] text-[#0E78A8]', 'bg-[#F4FBE6] text-[#4E8A0A]', 'bg-[#FFF1E6] text-[#C45F12]']
+  const tint = ['bg-[#6FD6FF]/15 text-[#6FD6FF]', 'bg-[#B6EB5C]/15 text-[#B6EB5C]', 'bg-[#FFA25C]/15 text-[#FFA25C]']
   return (
     <section id="funding" className="tint-violet">
       <div className="page py-16 lg:py-24">
@@ -801,7 +801,7 @@ function Funding() {
         <p className="mt-4 max-w-xl text-lg text-muted">בשיחת הייעוץ בודקים יחד איזה מסלול מתאים לכם.</p>
         <div className="mt-9 grid gap-3 md:grid-cols-2">
           {TRACKS.map((t, i) => (
-            <div key={t.id} className="rounded-[22px] bg-white p-6">
+            <div key={t.id} className="rounded-[22px] bg-card p-6">
               <p className="font-medium text-muted">{t.name}</p>
               <p className={`mt-3 inline-block rounded-2xl px-3 py-1 font-display text-4xl font-bold ${tint[i % tint.length]}`}>{t.value}</p>
               <p className="mt-3 text-lg">{t.text}</p>
@@ -817,7 +817,7 @@ function Funding() {
 function Faq() {
   const [open, setOpen] = useState(0)
   return (
-    <section id="faq" className="bg-white">
+    <section id="faq" className="bg-card">
       <div className="page grid gap-8 py-16 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <h2 className="h2 lg:col-span-4">שאלות נפוצות</h2>
         <ul className="space-y-2.5 lg:col-span-8">
@@ -839,7 +839,7 @@ function Faq() {
 /* ---------------------------------------------------------------- Closing form, with the agent waving */
 function Contact({ contactRef }) {
   return (
-    <section id="contact" ref={contactRef} className="bg-white">
+    <section id="contact" ref={contactRef} className="bg-card">
       <div className="page pb-12 lg:pb-20">
         <div className="grid gap-8 rounded-[28px] bg-accent p-5 text-white sm:p-9 lg:grid-cols-2 lg:gap-14 lg:p-14">
           <div className="flex flex-col">
@@ -848,7 +848,7 @@ function Contact({ contactRef }) {
             <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-3 self-start font-display text-4xl font-bold"><Phone size={28} weight="fill" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
             <Mascot wave className="mt-auto hidden w-40 self-end pt-8 lg:block" />
           </div>
-          <div className="rounded-[22px] bg-white p-5 text-ink sm:p-8"><LeadForm place="contact" full /></div>
+          <div className="rounded-[22px] bg-card p-5 text-ink sm:p-8"><LeadForm place="contact" full /></div>
         </div>
       </div>
     </section>
@@ -857,7 +857,7 @@ function Contact({ contactRef }) {
 
 function Footer() {
   return (
-    <footer className="border-t border-line bg-white">
+    <footer className="border-t border-line bg-card">
       <div className="page flex flex-wrap items-center justify-between gap-4 pb-28 pt-6 text-[0.94rem] text-muted md:pb-8">
         <span>© היחידה ללימודי חוץ, בשיתוף מפעל הסייבר של אלתא מערכות</span>
         <span className="flex gap-6">
@@ -877,7 +877,7 @@ function StickyBar({ heroRef, contactRef }) {
   useEffect(() => { setReady(true) }, [])
   const show = ready && !heroOn && !contactOn
   return (
-    <div className={`fixed inset-x-0 bottom-0 z-30 flex gap-2 bg-white/95 p-3 shadow-[0_-1px_0_rgb(var(--line))] backdrop-blur transition-transform duration-500 md:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}>
+    <div className={`fixed inset-x-0 bottom-0 z-30 flex gap-2 bg-[#120C26]/95 p-3 shadow-[0_-1px_0_rgb(var(--line))] backdrop-blur transition-transform duration-500 md:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}>
       <a href={`tel:${PHONE}`} className="btn flex-[0.7] ring-1 ring-inset ring-line"><Phone size={18} weight="bold" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
       <a href="#contact" className="btn btn-accent flex-1">{CTA}</a>
     </div>
@@ -890,7 +890,7 @@ export default function App() {
   const [motion, setMotion] = useState(!reduceMotion)
   return (
     <Motion.Provider value={{ motion, setMotion }}>
-      <a href="#about" className="fixed start-4 top-[-80px] z-50 rounded-full bg-ink px-4 py-2 text-white transition-[top] focus:top-4">דילוג לתוכן</a>
+      <a href="#about" className="fixed start-4 top-[-80px] z-50 rounded-full bg-accent px-4 py-2 text-white transition-[top] focus:top-4">דילוג לתוכן</a>
       <Nav />
       <main>
         <Hero heroRef={heroRef} />
