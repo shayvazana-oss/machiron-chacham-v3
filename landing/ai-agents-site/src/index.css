@@ -19,6 +19,8 @@
   --accent: 124 92 255;
   --accent-hi: 201 188 255;
   --accent-ink: 255 255 255;
+  --c: 150 120 255;
+  --c2: 111 214 255;
 }
 /* App screens inside the page (the agent's previews) stay light, like real apps. */
 .light { --bg: 255 255 255; --surface: 245 242 255; --card: 255 255 255; --ink: 27 21 48; --muted: 92 86 116; --line: 230 225 245; --accent-hi: 88 56 230; color: rgb(var(--ink)); }
@@ -36,8 +38,8 @@
 
 @layer components {
   .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
-  .h2 { font-size: 2.1rem; }
-  @media (min-width: 640px) { .h2 { font-size: 3rem; } }
+  .h2 { font-size: 2.2rem; }
+  @media (min-width: 640px) { .h2 { font-size: 3.2rem; } }
   .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-display font-semibold; padding: 0.9rem 1.5rem; font-size: 1.125rem;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s, border-color 0.25s, box-shadow 0.25s; }
   .btn:active { transform: scale(0.97); }
@@ -106,3 +108,50 @@
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
 }
 .light .text-\[\#4ADE80\] { color: #138A4B; }
+
+/* ---------------------------------------------------------------- Scenes: the film carries on down the page.
+   A scene is lit by two soft lights in its agent colour (--c, --c2) that drift slowly, over a faint workflow grid. */
+.scene { position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid rgb(255 255 255 / 0.06); }
+.scene::before { content: ''; position: absolute; inset: -12%; z-index: -1; pointer-events: none;
+  background: radial-gradient(30% 30% at 82% 36%, rgb(var(--c) / 0.34), transparent 72%), radial-gradient(28% 28% at 12% 68%, rgb(var(--c2) / 0.22), transparent 72%);
+  animation: drift 14s ease-in-out infinite alternate; will-change: transform; }
+.scene-flip::before { background: radial-gradient(30% 30% at 16% 36%, rgb(var(--c) / 0.34), transparent 72%), radial-gradient(28% 28% at 88% 68%, rgb(var(--c2) / 0.22), transparent 72%); animation-direction: alternate-reverse; }
+.scene::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1.3px); background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(75% 55% at 50% 0%, #000 0%, transparent 78%); mask-image: radial-gradient(75% 55% at 50% 0%, #000 0%, transparent 78%); }
+@keyframes drift { from { transform: translate3d(-4%, -2%, 0) scale(1); } to { transform: translate3d(5%, 2%, 0) scale(1.1); } }
+
+/* Section opener: a workflow node, fed by a wire from the section above with a packet running down it. */
+.node-chip { --wire: 4rem; position: relative; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0.7rem 0.3rem 0.85rem; border-radius: 999px;
+  font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 0.78rem; color: rgb(var(--c)); border: 1px solid rgb(var(--c) / 0.45); background: rgb(var(--c) / 0.1); }
+@media (min-width: 1024px) { .node-chip { --wire: 6rem; } }
+.node-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: rgb(var(--c)); box-shadow: 0 0 0 4px rgb(var(--c) / 0.2), 0 0 14px rgb(var(--c)); }
+.node-chip::before { content: ''; position: absolute; bottom: 100%; right: calc(0.95rem - 1px); width: 2px; height: var(--wire); background: linear-gradient(to bottom, transparent, rgb(var(--c) / 0.75)); }
+.node-chip::after { content: ''; position: absolute; bottom: 100%; right: calc(0.95rem - 4px); width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--c)); box-shadow: 0 0 12px 2px rgb(var(--c));
+  animation: drop 2.6s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+@keyframes drop { 0% { transform: translateY(calc(var(--wire) * -1)); opacity: 0; } 20% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(2px); opacity: 0; } }
+
+/* Glass card with the scene colour on its rim; .lift raises it and lights it on hover. */
+.glass { border: 1px solid transparent; border-radius: 22px;
+  background: linear-gradient(rgb(var(--card) / 0.82), rgb(var(--card) / 0.82)) padding-box,
+    linear-gradient(140deg, rgb(var(--c) / 0.8), rgb(255 255 255 / 0.1) 34%, rgb(255 255 255 / 0.05) 66%, rgb(var(--c2) / 0.5)) border-box;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 24px 50px -32px rgb(0 0 0 / 0.9); }
+.lift { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s, border-color 0.3s; }
+@media (hover: hover) { .lift:hover { transform: translateY(-6px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 30px 70px -28px rgb(var(--c) / 0.75); } }
+.grad { background-image: linear-gradient(100deg, rgb(var(--c2)), rgb(var(--c))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Arrive on scroll. */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.rv.in { opacity: 1; transform: none; }
+.stagger:not(.in) > * { opacity: 0; }
+.stagger.in > * { animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.stagger.in > *:nth-child(2) { animation-delay: 0.08s; } .stagger.in > *:nth-child(3) { animation-delay: 0.16s; } .stagger.in > *:nth-child(4) { animation-delay: 0.24s; }
+.stagger.in > *:nth-child(5) { animation-delay: 0.32s; } .stagger.in > *:nth-child(6) { animation-delay: 0.4s; } .stagger.in > *:nth-child(7) { animation-delay: 0.48s; } .stagger.in > *:nth-child(8) { animation-delay: 0.56s; }
+@keyframes rise { from { opacity: 0; transform: translateY(30px) scale(0.97); } }
+
+/* Tool belt. */
+.belt { animation: belt 26s linear infinite; }
+@keyframes belt { to { transform: translateX(-50%); } }
+.belt-mask { -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .stagger:not(.in) > * { opacity: 1; } }

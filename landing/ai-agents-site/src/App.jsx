@@ -468,8 +468,7 @@ function Hero({ heroRef }) {
         {/* The pitch */}
         <div className="-mt-36 sm:-mt-28 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
           <div className="max-w-xl">
-            <p dir="ltr" className="text-right font-mono text-sm font-medium text-[#C9BCFF]">AI Agent &amp; Automation Specialist</p>
-            <h1 className="mt-3 text-[2.9rem] leading-[1.02] text-white sm:text-6xl lg:text-[4.6rem]">קורס סוכני AI <span className="block bg-gradient-to-l from-[#B9A8FF] via-[#8EE3FF] to-[#C8F27A] bg-clip-text text-transparent">ואוטומציה</span></h1>
+            <h1 className="text-[2.9rem] leading-[1.02] text-white sm:text-6xl lg:text-[4.6rem]">קורס סוכני AI <span className="block bg-gradient-to-l from-[#B9A8FF] via-[#8EE3FF] to-[#C8F27A] bg-clip-text text-transparent">ואוטומציה</span></h1>
             <p className="mt-5 max-w-md text-lg text-white/85 sm:text-xl">AI כבר עושה את העבודה. השאלה אם אתם בונים אותו, או מחכים שיחליף אתכם. <span className="font-semibold text-white">160 שעות, תעודה ממשלתית.</span></p>
             <p className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-4 py-2 font-display text-lg font-semibold backdrop-blur-md"><CheckCircle size={22} weight="fill" className="shrink-0 text-[#4ADE80]" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
             <div className="mt-7 flex items-center gap-3">
@@ -520,18 +519,75 @@ function Hero({ heroRef }) {
   )
 }
 
-/* ---------------------------------------------------------------- The tools taught in the course */
+/* ---------------------------------------------------------------- Scene pieces shared by the sections under the hero.
+   The film carries on down the page: every section is a scene lit by one agent's colour, opens with a workflow
+   node fed by a wire, and its cards are glass with that colour on the rim. */
+const TONES = {
+  orange: ['255 150 70', '255 126 184'], cyan: ['111 214 255', '150 120 255'], violet: ['150 120 255', '111 214 255'],
+  lime: ['182 235 92', '111 214 255'], gold: ['255 200 90', '255 150 70'], pink: ['255 126 184', '255 150 70'],
+}
+const tone = (name) => ({ '--c': TONES[name][0], '--c2': TONES[name][1] })
+function Scene({ tone: t, flip = false, className = '', children, ref, ...rest }) {
+  return <section ref={ref} className={`scene ${flip ? 'scene-flip' : ''} ${className}`} style={tone(t)} {...rest}>{children}</section>
+}
+function useSeen(ref, options) {
+  const on = useOnScreen(ref, options)
+  const [seen, setSeen] = useState(reduceMotion)
+  useEffect(() => { if (on) setSeen(true) }, [on])
+  return seen
+}
+/* Arrives once, when it first comes on screen. `stagger` brings the children in one after another. */
+function Reveal({ as: Tag = 'div', stagger = false, className = '', children, ...rest }) {
+  const ref = useRef(null)
+  const seen = useSeen(ref, { threshold: 0.1 })
+  return <Tag ref={ref} className={`${stagger ? 'stagger' : 'rv'} ${seen ? 'in' : ''} ${className}`} {...rest}>{children}</Tag>
+}
+const NodeChip = ({ n, en }) => <span dir="ltr" className="node-chip">{n} · {en}<i className="node-dot" /></span>
+function Head({ n, en, sub, children, className = '' }) {
+  return (
+    <Reveal className={className}>
+      <p className="flex" aria-hidden="true"><NodeChip n={n} en={en} /></p>
+      <h2 className="h2 mt-5 max-w-3xl">{children}</h2>
+      {sub && <p className="mt-4 max-w-2xl text-lg text-muted">{sub}</p>}
+    </Reveal>
+  )
+}
+/* Counts up to the number the first time it is seen. */
+function Count({ value }) {
+  const [, num, rest] = value.match(/^(\d+)(.*)$/)
+  const ref = useRef(null)
+  const seen = useSeen(ref, { threshold: 0.6 })
+  const [v, setV] = useState(reduceMotion ? +num : 0)
+  useEffect(() => {
+    if (!seen || reduceMotion) return
+    let raf, t0
+    const run = (ts) => {
+      t0 ??= ts
+      const p = Math.min(1, (ts - t0) / 1400)
+      setV(Math.round(+num * (1 - (1 - p) ** 3)))
+      if (p < 1) raf = requestAnimationFrame(run)
+    }
+    raf = requestAnimationFrame(run)
+    return () => cancelAnimationFrame(raf)
+  }, [seen])
+  return <span ref={ref}>{v}{rest}</span>
+}
+
+/* ---------------------------------------------------------------- The tools taught in the course, on a moving belt */
 const STACK = [{ Icon: OpenAiLogo, name: 'ChatGPT' }, { logo: 'claude', name: 'Claude' }, { logo: 'googlegemini', name: 'Gemini' }, { logo: 'n8n', name: 'n8n' }, { logo: 'make', name: 'Make' }]
 function Stack() {
   return (
-    <section className="border-y border-line bg-card" aria-label="הכלים בקורס">
-      <div className="page flex flex-col items-center gap-5 py-7 lg:flex-row lg:justify-between">
-        <p className="font-medium text-muted">עובדים עם הכלים שהשוק עובד איתם</p>
-        <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-4 sm:gap-x-10">
-          {STACK.map((t) => (
-            <li key={t.name} className="flex items-center gap-2 font-display text-xl font-semibold"><Mark {...t} className="h-6 w-6" />{t.name}</li>
-          ))}
-        </ul>
+    <section className="relative border-y border-white/10 bg-white/[0.03]" aria-label="הכלים בקורס">
+      <div className="page flex flex-col items-center gap-4 py-6 lg:flex-row lg:gap-10">
+        <p className="shrink-0 font-display text-lg font-semibold">עובדים עם הכלים שהשוק עובד איתם</p>
+        <p className="sr-only">{STACK.map((t) => t.name).join(', ')}</p>
+        <div dir="ltr" className="belt-mask w-full min-w-0 flex-1 overflow-hidden" aria-hidden="true">
+          <ul className="belt flex w-max gap-3">
+            {[...STACK, ...STACK, ...STACK, ...STACK].map((t, i) => (
+              <li key={i} className="flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.06] px-5 py-2.5 font-display text-xl font-semibold"><Mark {...t} className="h-6 w-6" />{t.name}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )
@@ -564,11 +620,11 @@ function LiveFeed() {
     const id = setInterval(() => setN((v) => v + 1), 1900)
     return () => clearInterval(id)
   }, [visible, motion])
-  const rows = Array.from({ length: 4 }, (_, k) => ({ i: n - k, ...FEED[(n - k) % FEED.length] }))
+  const rows = Array.from({ length: 3 }, (_, k) => ({ i: n - k, ...FEED[(n - k) % FEED.length] }))
   return (
     <ul ref={box} className="space-y-2.5" aria-label="הדגמה: פעולות שסוכנים מבצעים">
       {rows.map((r, k) => (
-        <li key={r.i} className={`flex items-center gap-3 rounded-2xl bg-card p-3 shadow-sm ${k === 0 ? 'feed-in' : ''}`} style={{ opacity: 1 - k * 0.16 }}>
+        <li key={r.i} className={`flex items-center gap-3 rounded-2xl border border-white/10 bg-[#120C26]/75 p-3 ${k === 0 ? 'feed-in' : ''}`} style={{ opacity: 1 - k * 0.2 }}>
           <Mascot hue={r.hue} className="h-10 w-10 shrink-0" />
           <div className="min-w-0 flex-1">
             <p dir="ltr" className="text-right font-mono text-xs text-accent-hi">{r.agent}</p>
@@ -583,71 +639,93 @@ function LiveFeed() {
 
 function WhyNow() {
   return (
-    <section className="tint-orange">
+    <Scene tone="orange">
       <div className="page py-16 lg:py-24">
-        <h2 className="h2 max-w-3xl">בזמן שאתם עושים את זה ידנית, <span className="text-[#FFA25C]">מישהו אחר כבר בנה סוכן שעושה את זה.</span></h2>
-        <p className="mt-4 max-w-2xl text-lg text-muted">ארגונים כבר מחפשים אנשים שיודעים לבנות סוכני AI ואוטומציות. מי שנכנס עכשיו מוביל את השינוי. מי שמחכה ירדוף אחריו.</p>
-        <div className="mt-10 grid gap-4 lg:grid-cols-2">
-          <div className="rounded-[22px] border-2 border-dashed border-[#FFA25C]/40 bg-white/[0.04] p-5 sm:p-7">
+        <Head n="01" en="Why now" sub="ארגונים כבר מחפשים אנשים שיודעים לבנות סוכני AI ואוטומציות. מי שנכנס עכשיו מוביל את השינוי. מי שמחכה ירדוף אחריו.">
+          בזמן שאתם עושים את זה ידנית, <span className="grad">מישהו אחר כבר בנה סוכן שעושה את זה.</span>
+        </Head>
+        <Reveal stagger className="mt-10 grid gap-5 lg:grid-cols-2">
+          <div className="rounded-[22px] border border-dashed border-white/20 bg-white/[0.025] p-5 sm:p-7">
             <p dir="ltr" className="text-right font-mono text-sm text-muted">Without AI</p>
-            <h3 className="mt-1 text-2xl">היום שלכם בלי סוכנים</h3>
-            <ol className="mt-6 space-y-4">
-              {MANUAL_DAY.map(([time, text], i) => (
-                <li key={time} className={`flex items-baseline gap-4 ${i === MANUAL_DAY.length - 1 ? 'font-semibold text-[#FF8A7A]' : 'text-muted'}`}>
-                  <span dir="ltr" className="w-12 shrink-0 font-mono text-sm">{time}</span>
-                  <span className="text-lg">{text}</span>
-                </li>
-              ))}
+            <h3 className="mt-1 text-2xl text-white/75">היום שלכם בלי סוכנים</h3>
+            <ol className="relative mt-7 space-y-5 before:absolute before:bottom-2 before:right-[5px] before:top-2 before:w-px before:bg-white/15">
+              {MANUAL_DAY.map(([time, text], i) => {
+                const last = i === MANUAL_DAY.length - 1
+                return (
+                  <li key={time} className={`relative flex items-baseline gap-4 pr-7 ${last ? 'font-semibold text-[#FF8A7A]' : 'text-muted'}`}>
+                    <i className={`absolute right-0 top-2 h-[11px] w-[11px] rounded-full border-2 ${last ? 'border-[#FF8A7A] bg-[#FF8A7A] shadow-[0_0_14px_#FF8A7A]' : 'border-white/30 bg-bg'}`} aria-hidden="true" />
+                    <span dir="ltr" className="w-12 shrink-0 font-mono text-sm">{time}</span>
+                    <span className="text-lg">{text}</span>
+                  </li>
+                )
+              })}
             </ol>
           </div>
-          <div className="rounded-[22px] bg-accent p-5 text-white sm:p-7">
-            <p dir="ltr" className="flex items-center justify-end gap-2 text-right font-mono text-sm text-white/80">With AI Agents · live<span className="live-dot" aria-hidden="true" /></p>
-            <h3 className="mt-1 text-2xl">היום שלכם, כשהידע אצלכם</h3>
-            <div className="mt-6 text-ink"><LiveFeed /></div>
-            <p className="mt-6 text-lg">הלידים כבר מסווגים, הדוח כבר במייל, הלקוחות קיבלו מענה. <span className="font-display text-xl font-semibold">ואתם? מתחילים מהקפה.</span></p>
+          <div className="relative overflow-hidden rounded-[22px] border border-white/20 bg-gradient-to-br from-[#7C5CFF] via-[#5B3FE0] to-[#33208F] p-5 shadow-[0_30px_80px_-30px_rgb(124_92_255/0.9)] sm:p-7">
+            <div className="media aspect-[16/8] ring-1 ring-white/20">
+              <Clip name="f-desk" position="50% 60%" alt="סוכנים קטנים וצבעוניים עובדים על שולחן במשרד, ליד מסכים עם גרפים" />
+              <span dir="ltr" className="absolute left-3 top-3 flex items-center gap-2 rounded-full bg-black/55 px-3 py-1 font-mono text-xs text-white backdrop-blur" aria-hidden="true"><span className="live-dot" />With AI Agents · live</span>
+            </div>
+            <h3 className="mt-5 text-2xl">היום שלכם, כשהידע אצלכם</h3>
+            <div className="mt-4"><LiveFeed /></div>
+            <p className="mt-5 text-lg text-white/90">הלידים כבר מסווגים, הדוח כבר במייל, הלקוחות קיבלו מענה. <span className="font-display text-xl font-semibold text-white">ואתם? מתחילים מהקפה.</span></p>
           </div>
-        </div>
+        </Reveal>
         <p className="mt-3 text-sm text-muted">הדגמה להמחשה.</p>
       </div>
-    </section>
+    </Scene>
   )
 }
 
-/* ---------------------------------------------------------------- Give the agent a task, then what you learn to build */
+/* ---------------------------------------------------------------- Give the agent a task, then what you learn to build.
+   Each capability card carries one of the film's agents. */
+const CAP_ART = [['a-support', 'violet'], ['a-leads', 'orange'], ['a-data', 'lime'], ['a-mail', 'pink']]
 function About() {
   return (
-    <section id="about" className="tint-cyan">
+    <Scene tone="cyan" flip id="about">
       <div className="page py-16 lg:py-24">
-        <h2 className="h2 max-w-3xl">תנו משימה לסוכן. <span className="text-[#6FD6FF]">ככה זה מרגיש כשהידע אצלכם.</span></h2>
-        <p className="mt-4 max-w-2xl text-lg text-muted">טריגר מפעיל את הסוכן, מודל שפה מחליט מה לעשות, והכלים מבצעים. בקורס לוקחים אתגר עסקי אמיתי ובונים סוכן שעושה את העבודה.</p>
-        <div className="mt-10"><TaskStudio /></div>
-        <ul className="mt-14 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <Head n="02" en="Try it" sub="טריגר מפעיל את הסוכן, מודל שפה מחליט מה לעשות, והכלים מבצעים. בקורס לוקחים אתגר עסקי אמיתי ובונים סוכן שעושה את העבודה.">
+          תנו משימה לסוכן. <span className="grad">ככה זה מרגיש כשהידע אצלכם.</span>
+        </Head>
+        <Reveal className="mt-10"><TaskStudio /></Reveal>
+        <Reveal as="ul" stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {CAPABILITIES.map((c, i) => (
-            <li key={c.title} className="rounded-2xl bg-card p-5">
-              <Mascot hue={['lime', 'violet', 'orange', 'pink'][i]} className="h-10 w-10" />
-              <p dir="ltr" className="mt-3 text-right font-mono text-[0.8rem] text-accent-hi">{c.en}</p>
-              <h3 className="mt-1 text-lg leading-snug">{c.title}</h3>
-              <p className="mt-2 text-muted">{c.text}</p>
+            <li key={c.title} className="glass lift group overflow-hidden" style={tone(CAP_ART[i][1])}>
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <img src={IMG(CAP_ART[i][0])} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[rgb(var(--card))] to-transparent" />
+              </div>
+              <div className="px-5 pb-6">
+                <p dir="ltr" className="text-right font-mono text-[0.8rem] text-[rgb(var(--c))]">{c.en}</p>
+                <h3 className="mt-1 text-xl leading-snug">{c.title}</h3>
+                <p className="mt-2 text-muted">{c.text}</p>
+              </div>
             </li>
           ))}
-        </ul>
+        </Reveal>
       </div>
-    </section>
+    </Scene>
   )
 }
 
-/* ---------------------------------------------------------------- The course in numbers */
+/* ---------------------------------------------------------------- The course in numbers: the five agents from the film, one number each */
+const STAT_TONE = ['pink', 'cyan', 'lime', 'orange', 'violet']
 function Numbers() {
   return (
-    <section className="bg-accent text-white" aria-label="הקורס במספרים">
-      <dl className="page grid grid-cols-2 gap-y-8 py-12 lg:grid-cols-5 lg:py-14">
+    <section className="relative isolate overflow-hidden border-t border-white/[0.06]" aria-label="הקורס במספרים">
+      <div className="relative h-60 sm:h-80 lg:h-[30rem]" aria-hidden="true">
+        <Clip name="f-team" position="50% 78%" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-bg to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-bg to-transparent" />
+      </div>
+      <Reveal as="dl" stagger className="page relative -mt-20 grid grid-cols-2 gap-3 pb-16 lg:-mt-28 lg:grid-cols-5 lg:gap-4 lg:pb-24">
         {STATS.map(([n, label, pre], i) => (
-          <div key={label} className={`flex flex-col-reverse px-2 ${i === STATS.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`}>
-            <dt className="mt-1.5 leading-snug text-white/85">{label}</dt>
-            <dd dir="ltr" className="text-right font-display text-[3rem] font-bold leading-none lg:text-[3.8rem]">{n}{pre && <span dir="rtl" className="ms-2 text-[1.6rem] font-semibold opacity-85 lg:text-[2rem]">{pre}</span>}</dd>
+          <div key={label} className={`glass lift flex flex-col-reverse justify-end p-4 backdrop-blur-md sm:p-5 ${i === STATS.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`} style={tone(STAT_TONE[i])}>
+            <dt className="mt-2 leading-snug text-white/80">{label}</dt>
+            <dd dir="ltr" className="text-right font-display text-[2.9rem] font-bold leading-none lg:text-[3.6rem]"><span className="grad"><Count value={n} /></span>{pre && <span dir="rtl" className="ms-2 text-[1.4rem] font-semibold text-white/80 lg:text-[1.7rem]">{pre}</span>}</dd>
           </div>
         ))}
-      </dl>
+      </Reveal>
     </section>
   )
 }
@@ -655,28 +733,31 @@ function Numbers() {
 /* ---------------------------------------------------------------- Projects: one agent, one clip, per project. Swipe on a phone, grid on a desktop. */
 function Projects() {
   return (
-    <section id="projects" className="bg-card py-16 lg:py-24">
+    <Scene tone="violet" id="projects" className="py-16 lg:py-24">
       <div className="page">
-        <h2 className="h2">8 פרויקטים. <span className="text-accent">8 סוכנים שעובדים.</span></h2>
-        <p className="mt-4 max-w-xl text-lg text-muted">לאורך הקורס בונים שמונה מערכות עובדות, מאפס.</p>
+        <Head n="03" en="Projects" sub="לאורך הקורס בונים שמונה מערכות עובדות, מאפס.">8 פרויקטים. <span className="grad">8 סוכנים שעובדים.</span></Head>
       </div>
-      <ol className="no-bar mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:px-8 lg:mx-auto lg:grid lg:max-w-page lg:grid-cols-4 lg:gap-x-5 lg:gap-y-11 lg:overflow-visible">
+      <Reveal as="ol" stagger className="no-bar mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 pt-2 sm:px-8 lg:mx-auto lg:grid lg:max-w-page lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
         {PROJECTS.map(([title, text, en], i) => (
-          <li key={title} className="w-[72%] shrink-0 snap-center sm:w-[42%] lg:w-auto">
-            <div className="media aspect-[4/5] shadow-[0_18px_40px_-24px_rgb(60_40_140/0.5)]">
+          <li key={title} className="glass lift group w-[72%] shrink-0 snap-center overflow-hidden sm:w-[42%] lg:w-auto">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#1B1530]">
               <Clip name={`p${i + 1}`} alt={`סוכן בעבודה: ${title}`} />
+              <span dir="ltr" className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-0.5 font-mono text-xs text-white backdrop-blur" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[rgb(var(--card))] to-transparent" />
             </div>
-            <p dir="ltr" className="mt-4 text-right font-mono text-sm text-accent-hi">{String(i + 1).padStart(2, '0')} / {en}</p>
-            <h3 className="mt-1 text-lg leading-snug">{title}</h3>
-            <p className="mt-1 text-muted">{text}</p>
+            <div className="px-4 pb-5">
+              <p dir="ltr" className="text-right font-mono text-[0.8rem] text-accent-hi">{en}</p>
+              <h3 className="mt-1 text-lg leading-snug">{title}</h3>
+              <p className="mt-1 text-muted">{text}</p>
+            </div>
           </li>
         ))}
-      </ol>
-    </section>
+      </Reveal>
+    </Scene>
   )
 }
 
-/* ---------------------------------------------------------------- Syllabus: three stages as tabs */
+/* ---------------------------------------------------------------- Syllabus: three stages as tabs, modules on a wire */
 function Syllabus() {
   const [tab, setTab] = useState(0)
   const phase = PHASES[tab]
@@ -688,24 +769,23 @@ function Syllabus() {
     document.getElementById(`tab-${next}`)?.focus()
   }
   return (
-    <section id="syllabus" className="tint-lime">
+    <Scene tone="lime" flip id="syllabus">
       <div className="page grid gap-10 py-16 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <div className="lg:col-span-4">
-          <h2 className="h2">תוכנית הלימודים</h2>
-          <p className="mt-4 text-lg text-muted">12 מודולים בשלושה שלבים. למידה עיונית, מעשית ופרויקט גמר. לקבלת התעודות נדרשות 80% נוכחות, מטלות שוטפות ועמידה במבחנים.</p>
+          <Head n="04" en="Syllabus" sub="12 מודולים בשלושה שלבים. למידה עיונית, מעשית ופרויקט גמר. לקבלת התעודות נדרשות 80% נוכחות, מטלות שוטפות ועמידה במבחנים.">תוכנית <span className="grad">הלימודים</span></Head>
           <div role="tablist" aria-label="שלבי הסילבוס" aria-orientation="vertical" onKeyDown={onKey} className="mt-8 flex flex-wrap gap-2 lg:flex-col">
             {PHASES.map((p, i) => (
               <button key={p.tab} id={`tab-${i}`} role="tab" type="button" aria-selected={tab === i} aria-controls="syllabus-panel" tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)}
-                className={`flex items-center justify-between gap-4 rounded-2xl px-4 py-3 text-start font-display text-lg font-semibold transition-colors duration-300 ${tab === i ? 'bg-accent text-white' : 'bg-card text-ink hover:bg-card/70'}`}>
+                className={`flex items-center justify-between gap-4 rounded-2xl border px-4 py-3 text-start font-display text-lg font-semibold transition-all duration-300 ${tab === i ? 'border-transparent bg-[rgb(var(--c))] text-[#120C26] shadow-[0_14px_34px_-14px_rgb(var(--c))]' : 'border-white/12 bg-white/[0.05] text-ink hover:border-[rgb(var(--c)/0.5)]'}`}>
                 {p.tab}<span dir="ltr" className="font-mono text-sm font-normal opacity-70">{p.en}</span>
               </button>
             ))}
           </div>
         </div>
-        <ol id="syllabus-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} key={tab} className="fade-in grid gap-3 lg:col-span-8">
+        <Reveal as="ol" stagger id="syllabus-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} key={tab} className="relative grid gap-3 before:absolute before:bottom-8 before:right-[2.7rem] before:top-8 before:w-px before:bg-[rgb(var(--c)/0.45)] sm:before:right-[3.2rem] lg:col-span-8">
           {phase.modules.map(([title, text, en], i) => (
-            <li key={title} className="grid grid-cols-[3rem_1fr] gap-x-3 rounded-2xl bg-card p-5 sm:grid-cols-[4rem_1fr]">
-              <span dir="ltr" className="text-right font-display text-2xl font-bold text-[#B6EB5C] sm:text-3xl" aria-hidden="true">{String(offset + i + 1).padStart(2, '0')}</span>
+            <li key={title} className="glass lift relative grid grid-cols-[3rem_1fr] gap-x-4 p-5 sm:grid-cols-[3.5rem_1fr] sm:p-6">
+              <span dir="ltr" className="grid h-12 w-12 place-items-center rounded-full border border-[rgb(var(--c)/0.55)] bg-[rgb(var(--c)/0.12)] font-display text-xl font-bold text-[rgb(var(--c))] shadow-[0_0_22px_-6px_rgb(var(--c))] sm:h-14 sm:w-14 sm:text-2xl" aria-hidden="true">{String(offset + i + 1).padStart(2, '0')}</span>
               <div>
                 <p dir="ltr" className="mb-1 text-right font-mono text-[0.8rem] text-muted">{en}</p>
                 <h3 className="text-lg leading-snug sm:text-xl">{title}</h3>
@@ -713,26 +793,28 @@ function Syllabus() {
               </div>
             </li>
           ))}
-        </ol>
+        </Reveal>
       </div>
-    </section>
+    </Scene>
   )
 }
 
 /* ---------------------------------------------------------------- Certificates. Only Elta, the course partner named on the graduate certificate, gets a logo. */
 function Credentials() {
   return (
-    <section id="certificates" className="bg-card">
+    <Scene tone="gold" id="certificates">
       <div className="page grid gap-9 py-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-24">
-        <div className="media aspect-[4/3] lg:col-span-5">
-          <img src={IMG('m-grad')} alt="הסוכן עם כובע סיום, לצידו תעודה מגולגלת עם חותמת זהב" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-        </div>
+        <Reveal className="order-last lg:order-none lg:col-span-5">
+          <div className="media aspect-[4/3] shadow-[0_30px_90px_-30px_rgb(var(--c)/0.75)] ring-1 ring-[rgb(var(--c)/0.4)]">
+            <img src={IMG('m-grad')} alt="הסוכן עם כובע סיום, לצידו תעודה מגולגלת עם חותמת זהב" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          </div>
+        </Reveal>
         <div className="lg:col-span-7">
-          <h2 className="h2">מסיימים עם <span className="text-accent">שתי תעודות</span></h2>
-          <div className="mt-7 grid gap-3">
+          <Head n="05" en="Certificates">מסיימים עם <span className="grad">שתי תעודות</span></Head>
+          <Reveal stagger className="mt-7 grid gap-3">
             {CERTS.map(([title, text], i) => (
-              <div key={title} className="flex items-center gap-4 rounded-2xl bg-surface p-5">
-                <Certificate size={32} weight="duotone" className="shrink-0 text-accent" aria-hidden="true" />
+              <div key={title} className="glass lift flex items-center gap-4 p-5">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[rgb(var(--c)/0.14)] text-[rgb(var(--c))]"><Certificate size={30} weight="duotone" aria-hidden="true" /></span>
                 <div className="min-w-0 flex-1">
                   <h3 className="text-xl leading-snug">{title}</h3>
                   <p className="mt-1 text-muted">{text}</p>
@@ -740,10 +822,10 @@ function Credentials() {
                 {i === 1 && <img src={LOGO('elta')} alt="אלתא מערכות" loading="lazy" className="hidden h-12 w-auto shrink-0 rounded-lg bg-[#fff] p-1.5 sm:block" />}
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </div>
-    </section>
+    </Scene>
   )
 }
 
@@ -751,65 +833,74 @@ function Credentials() {
 function Audience() {
   const Items = ({ items }) => (
     <ul className="mt-6 space-y-3.5">
-      {items.map((t) => <li key={t} className="flex gap-3 text-lg"><Check size={20} weight="bold" className="mt-1 shrink-0 text-[#FF7EB8]" aria-hidden="true" />{t}</li>)}
+      {items.map((t) => <li key={t} className="flex gap-3 text-lg"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[rgb(var(--c)/0.16)] text-[rgb(var(--c))]"><Check size={14} weight="bold" aria-hidden="true" /></span>{t}</li>)}
     </ul>
   )
   return (
-    <section className="tint-pink">
-      <div className="page grid gap-5 py-16 md:grid-cols-2 lg:py-24">
-        <div className="rounded-[22px] bg-card p-6 sm:p-8">
-          <h2 className="h2">למי הקורס מתאים</h2>
-          <p className="mt-4 text-muted">למי שרוצה ידע מקצועי ומעשי בבניית אפליקציות, מערכות אוטומציה וסוכני AI לצרכים עסקיים. בין היתר:</p>
-          <Items items={AUDIENCE} />
-        </div>
-        <div className="rounded-[22px] bg-card p-6 sm:p-8">
-          <h2 className="h2">תנאי קבלה</h2>
-          <Items items={ADMISSION} />
-        </div>
+    <Scene tone="pink" flip>
+      <div className="page py-16 lg:py-24">
+        <Reveal><p className="flex" aria-hidden="true"><NodeChip n="06" en="Who it's for" /></p></Reveal>
+        <Reveal stagger className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="glass lift p-6 sm:p-8">
+            <h2 className="h2">למי הקורס <span className="grad">מתאים</span></h2>
+            <p className="mt-4 text-muted">למי שרוצה ידע מקצועי ומעשי בבניית אפליקציות, מערכות אוטומציה וסוכני AI לצרכים עסקיים. בין היתר:</p>
+            <Items items={AUDIENCE} />
+          </div>
+          <div className="glass lift p-6 sm:p-8" style={tone('orange')}>
+            <h2 className="h2">תנאי <span className="grad">קבלה</span></h2>
+            <Items items={ADMISSION} />
+          </div>
+        </Reveal>
       </div>
-    </section>
+    </Scene>
   )
 }
 
 /* ---------------------------------------------------------------- After the course, with the team clip */
 function Roles() {
   return (
-    <section className="bg-card">
+    <Scene tone="violet">
       <div className="page grid gap-9 py-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-24">
-        <div className="media aspect-[4/3] lg:col-span-6">
-          <Clip name="m-team" position="50% 60%" alt="חמישה סוכנים קטנים וצבעוניים עומדים על במה, לכל אחד אביזר אחר: אוזניות, זכוכית מגדלת, גרף, לוח שנה ומעטפה" />
-        </div>
+        <Reveal className="order-last lg:order-none lg:col-span-6">
+          <div className="media aspect-[4/3] shadow-[0_30px_90px_-30px_rgb(var(--c)/0.8)] ring-1 ring-[rgb(var(--c)/0.4)]">
+            <Clip name="m-team" position="50% 60%" alt="חמישה סוכנים קטנים וצבעוניים עומדים על במה, לכל אחד אביזר אחר: אוזניות, זכוכית מגדלת, גרף, לוח שנה ומעטפה" />
+          </div>
+        </Reveal>
         <div className="lg:col-span-6">
-          <h2 className="h2">לאן ממשיכים <span className="text-accent">אחרי הקורס</span></h2>
-          <p className="mt-4 max-w-xl text-lg text-muted">לארגונים בינוניים וגדולים, או לעבודה כעצמאים שמטמיעים AI ואוטומציה אצל לקוחות.</p>
-          <ul className="mt-7 flex flex-wrap gap-2">
-            {ROLES.map(([he, en]) => <li key={he} className="flex items-baseline gap-2 rounded-full bg-surface px-4 py-2"><span className="font-display font-semibold">{he}</span><span dir="ltr" className="font-mono text-xs text-muted">{en}</span></li>)}
-          </ul>
+          <Head n="07" en="Careers" sub="לארגונים בינוניים וגדולים, או לעבודה כעצמאים שמטמיעים AI ואוטומציה אצל לקוחות.">לאן ממשיכים <span className="grad">אחרי הקורס</span></Head>
+          <Reveal as="ul" stagger className="mt-7 flex flex-wrap gap-2.5">
+            {ROLES.map(([he, en], i) => (
+              <li key={he} className="lift flex items-baseline gap-2 rounded-full border border-white/12 bg-white/[0.06] px-4 py-2 hover:border-[rgb(var(--c)/0.6)]" style={tone(STAT_TONE[i % STAT_TONE.length])}>
+                <i className="h-2 w-2 shrink-0 self-center rounded-full bg-[rgb(var(--c))] shadow-[0_0_10px_rgb(var(--c))]" aria-hidden="true" />
+                <span className="font-display font-semibold">{he}</span><span dir="ltr" className="font-mono text-xs text-muted">{en}</span>
+              </li>
+            ))}
+          </Reveal>
         </div>
       </div>
-    </section>
+    </Scene>
   )
 }
 
 /* ---------------------------------------------------------------- Funding */
 function Funding() {
-  const tint = ['bg-[#6FD6FF]/15 text-[#6FD6FF]', 'bg-[#B6EB5C]/15 text-[#B6EB5C]', 'bg-[#FFA25C]/15 text-[#FFA25C]']
+  const tones = ['cyan', 'lime']
   return (
-    <section id="funding" className="tint-violet">
+    <Scene tone="lime" flip id="funding">
       <div className="page py-16 lg:py-24">
-        <h2 className="h2">מסלולי מימון</h2>
-        <p className="mt-4 max-w-xl text-lg text-muted">בשיחת הייעוץ בודקים יחד איזה מסלול מתאים לכם.</p>
-        <div className="mt-9 grid gap-3 md:grid-cols-2">
+        <Head n="08" en="Funding" sub="בשיחת הייעוץ בודקים יחד איזה מסלול מתאים לכם.">מסלולי <span className="grad">מימון</span></Head>
+        <Reveal stagger className="mt-9 grid gap-5 md:grid-cols-2">
           {TRACKS.map((t, i) => (
-            <div key={t.id} className="rounded-[22px] bg-card p-6">
-              <p className="font-medium text-muted">{t.name}</p>
-              <p className={`mt-3 inline-block rounded-2xl px-3 py-1 font-display text-4xl font-bold ${tint[i % tint.length]}`}>{t.value}</p>
-              <p className="mt-3 text-lg">{t.text}</p>
+            <div key={t.id} className="glass lift relative overflow-hidden p-6 sm:p-8" style={tone(tones[i % tones.length])}>
+              <i className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[rgb(var(--c)/0.22)] blur-3xl" aria-hidden="true" />
+              <p className="relative font-medium text-muted">{t.name}</p>
+              <p className="relative mt-2 font-display text-6xl font-bold leading-tight sm:text-7xl"><span className="grad">{t.value}</span></p>
+              <p className="relative mt-3 text-lg">{t.text}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </div>
-    </section>
+    </Scene>
   )
 }
 
@@ -817,47 +908,54 @@ function Funding() {
 function Faq() {
   const [open, setOpen] = useState(0)
   return (
-    <section id="faq" className="bg-card">
+    <Scene tone="cyan" id="faq">
       <div className="page grid gap-8 py-16 lg:grid-cols-12 lg:gap-14 lg:py-24">
-        <h2 className="h2 lg:col-span-4">שאלות נפוצות</h2>
-        <ul className="space-y-2.5 lg:col-span-8">
+        <Head n="09" en="FAQ" className="lg:col-span-4">שאלות <span className="grad">נפוצות</span></Head>
+        <Reveal as="ul" stagger className="space-y-3 lg:col-span-8">
           {FAQS.map(([q, a], i) => (
-            <li key={q} className="rounded-2xl bg-surface px-5">
+            <li key={q} className={`glass px-5 transition-shadow duration-300 ${open === i ? 'shadow-[0_24px_60px_-30px_rgb(var(--c)/0.8)]' : ''}`}>
               <button type="button" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="flex w-full items-center justify-between gap-4 py-4 text-start font-display text-lg font-semibold sm:text-xl">
                 <span>{q}</span>
-                <CaretDown size={18} weight="bold" className={`shrink-0 text-accent transition-transform duration-300 ${open === i ? 'rotate-180' : ''}`} aria-hidden="true" />
+                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[rgb(var(--c)/0.14)] text-[rgb(var(--c))] transition-transform duration-300 ${open === i ? 'rotate-180' : ''}`}><CaretDown size={16} weight="bold" aria-hidden="true" /></span>
               </button>
               {open === i && <p className="fade-in pb-5 text-lg text-muted">{a}</p>}
             </li>
           ))}
-        </ul>
+        </Reveal>
       </div>
-    </section>
+    </Scene>
   )
 }
 
-/* ---------------------------------------------------------------- Closing form, with the agent waving */
+/* ---------------------------------------------------------------- Closing form, with the film's last shot: the work is done */
 function Contact({ contactRef }) {
   return (
-    <section id="contact" ref={contactRef} className="bg-card">
-      <div className="page pb-12 lg:pb-20">
-        <div className="grid gap-8 rounded-[28px] bg-accent p-5 text-white sm:p-9 lg:grid-cols-2 lg:gap-14 lg:p-14">
-          <div className="flex flex-col">
-            <h2 className="h2">למדו לבנות AI, לפני שהשוק יתקדם בלעדיכם</h2>
-            <p className="mt-4 max-w-md text-lg text-white/85">השאירו פרטים לשיחת ייעוץ והכוונה. נבדוק יחד התאמה ומסלול מימון.</p>
-            <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-3 self-start font-display text-4xl font-bold"><Phone size={28} weight="fill" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
-            <Mascot wave className="mt-auto hidden w-40 self-end pt-8 lg:block" />
+    <Scene tone="violet" flip id="contact" ref={contactRef}>
+      <div className="page py-14 lg:py-20">
+        <Reveal className="relative overflow-hidden rounded-[28px] border border-white/15 bg-gradient-to-br from-[#3A22A8] via-[#22155E] to-[#150E33] p-5 shadow-[0_40px_120px_-40px_rgb(124_92_255/0.9)] sm:p-9 lg:p-14">
+          <i className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#7C5CFF]/40 blur-3xl" aria-hidden="true" />
+          <i className="pointer-events-none absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-[#6FD6FF]/20 blur-3xl" aria-hidden="true" />
+          <div className="relative grid gap-8 lg:grid-cols-2 lg:gap-14">
+            <div className="flex flex-col">
+              <h2 className="h2">למדו לבנות AI, <span className="grad">לפני שהשוק יתקדם בלעדיכם</span></h2>
+              <p className="mt-4 max-w-md text-lg text-white/85">השאירו פרטים לשיחת ייעוץ והכוונה. נבדוק יחד התאמה ומסלול מימון.</p>
+              <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-3 self-start font-display text-4xl font-bold"><Phone size={28} weight="fill" className="text-[#C9BCFF]" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
+              <div className="media mt-8 aspect-video ring-1 ring-white/20 lg:mt-auto">
+                <Clip name="f-done" position="50% 40%" alt="אדם יושב עם כוס קפה ליד המחשב, וחמשת הסוכנים עומדים על השולחן לידו" />
+                <span dir="ltr" className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-[#1FBF6A] px-3 py-1 font-mono text-xs font-medium text-white" aria-hidden="true"><CheckCircle size={14} weight="fill" />Task complete</span>
+              </div>
+            </div>
+            <div className="glass p-5 sm:p-8"><LeadForm place="contact" full /></div>
           </div>
-          <div className="rounded-[22px] bg-card p-5 text-ink sm:p-8"><LeadForm place="contact" full /></div>
-        </div>
+        </Reveal>
       </div>
-    </section>
+    </Scene>
   )
 }
 
 function Footer() {
   return (
-    <footer className="border-t border-line bg-card">
+    <footer className="border-t border-white/10">
       <div className="page flex flex-wrap items-center justify-between gap-4 pb-28 pt-6 text-[0.94rem] text-muted md:pb-8">
         <span>© היחידה ללימודי חוץ, בשיתוף מפעל הסייבר של אלתא מערכות</span>
         <span className="flex gap-6">
@@ -892,7 +990,7 @@ export default function App() {
     <Motion.Provider value={{ motion, setMotion }}>
       <a href="#about" className="fixed start-4 top-[-80px] z-50 rounded-full bg-accent px-4 py-2 text-white transition-[top] focus:top-4">דילוג לתוכן</a>
       <Nav />
-      <main>
+      <main className={motion ? '' : 'halt'}>
         <Hero heroRef={heroRef} />
         <Stack />
         <WhyNow />
