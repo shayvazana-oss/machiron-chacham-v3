@@ -336,6 +336,7 @@ function TaskStudio() {
           <div className="b mt-5" style={d(doneAt)}>
             <p className="mb-2 flex items-center gap-2 font-display font-semibold text-ok"><Sparkle size={18} weight="fill" />מוכן. זה מה שהסוכן הכין:</p>
             <TaskResult id={task.id} />
+            <a href="#contact" className="mt-4 inline-flex items-center gap-2 font-semibold text-accent-hi underline-offset-4 hover:underline">רוצים ללמוד לבנות סוכן כזה? השאירו פרטים<Arrow /></a>
           </div>
         </div>
       </div>
@@ -825,6 +826,10 @@ function WhyNow() {
           </div>
         </Reveal>
         <p className="mt-3 text-sm text-muted">הדגמה להמחשה.</p>
+        <Reveal className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
+          <a href="#contact" className="btn btn-accent w-full sm:w-auto">אני רוצה שהיום שלי ייראה ככה<Arrow /></a>
+          <p className="text-muted">משאירים פרטים, ויועץ לימודים חוזר אליכם.</p>
+        </Reveal>
       </div>
     </Scene>
   )
@@ -931,6 +936,7 @@ function Syllabus() {
               </button>
             ))}
           </div>
+          <a href="#contact" className="btn btn-accent mt-7 w-full sm:w-auto">לפרטים מלאים על התוכנית<Arrow /></a>
         </div>
         <Reveal as="ol" stagger id="syllabus-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} key={tab} className="relative grid gap-3 before:absolute before:bottom-8 before:right-[2.7rem] before:top-8 before:w-0.5 before:bg-[rgb(var(--c)/0.6)] sm:before:right-[3.2rem] lg:col-span-8">
           {phase.modules.map(([title, text, en], i) => (
@@ -981,9 +987,10 @@ function Credentials() {
 
 /* ---------------------------------------------------------------- Who it is for, and admission terms */
 function Audience() {
-  const Items = ({ items }) => (
+  const Items = ({ items, last }) => (
     <ul className="mt-6 space-y-3.5">
       {items.map((t) => <li key={t} className="flex gap-3 text-lg"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[rgb(var(--c)/0.2)] text-[rgb(var(--ct))]"><Check size={14} weight="bold" aria-hidden="true" /></span>{t}</li>)}
+      {last && <li className="flex gap-3 text-lg font-semibold"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[rgb(var(--c))] text-white"><Lightning size={14} weight="fill" aria-hidden="true" /></span>{last}</li>}
     </ul>
   )
   return (
@@ -993,7 +1000,8 @@ function Audience() {
           <div className="glass lift p-6 sm:p-8">
             <h2 className="h2">למי הקורס <span className="grad">מתאים</span></h2>
             <p className="mt-4 text-muted">למי שרוצה ידע מקצועי ומעשי בבניית אפליקציות, מערכות אוטומציה וסוכני AI לצרכים עסקיים. בין היתר:</p>
-            <Items items={AUDIENCE} />
+            <Items items={AUDIENCE} last="וכל מי שלא רוצה להישאר מאחור" />
+            <a href="#contact" className="btn btn-accent mt-7 w-full sm:w-auto">בדקו אם הקורס מתאים לכם<Arrow /></a>
           </div>
           <div className="glass lift p-6 sm:p-8" style={tone('orange')}>
             <h2 className="h2">תנאי <span className="grad">קבלה</span></h2>
@@ -1047,6 +1055,13 @@ function Funding() {
             </div>
           ))}
         </Reveal>
+        <Reveal className="glass mt-4 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h3 className="text-2xl">לא בטוחים לאיזה מסלול אתם זכאים?</h3>
+            <p className="mt-1 text-lg text-muted">משאירים פרטים, ובשיחת הייעוץ בודקים את זה יחד.</p>
+          </div>
+          <a href="#contact" className="btn btn-accent w-full shrink-0 sm:w-auto">בדקו את הזכאות שלכם<Arrow /></a>
+        </Reveal>
       </div>
     </Scene>
   )
@@ -1069,6 +1084,39 @@ function Faq() {
               {open === i && <p className="fade-in pb-5 text-lg text-muted">{a}</p>}
             </li>
           ))}
+          <li className="flex flex-col items-start gap-3 px-1 pt-3 sm:flex-row sm:items-center sm:gap-5">
+            <p className="text-lg font-semibold">יש לכם שאלה אחרת?</p>
+            <a href="#contact" className="btn btn-accent w-full sm:w-auto">דברו עם יועץ לימודים<Arrow /></a>
+            <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 text-lg font-semibold"><Phone size={18} weight="fill" className="text-accent" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
+          </li>
+        </Reveal>
+      </div>
+    </Scene>
+  )
+}
+
+/* ---------------------------------------------------------------- Mid-page offer: a short form, right after the projects */
+const OFFER_FACTS = ['160 שעות אקדמיות, 12 מודולים, 8 פרויקטים', 'תעודת הסמכה ממשלתית', 'לזכאים: עד 90% מימון בתוכנית השוברים']
+const NEXT_STEPS = ['משאירים פרטים', 'יועץ לימודים חוזר אליכם', 'בודקים יחד התאמה ומסלול מימון']
+function Offer({ offerRef }) {
+  const [sent, setSent] = useState(false)
+  return (
+    <Scene tone="violet" ref={offerRef} className="dark !bg-[#17141F] text-white" aria-label="השארת פרטים">
+      <div className="page grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-20">
+        <Reveal>
+          <h2 className="h2">רוצים לבנות את הסוכנים האלה בעצמכם?</h2>
+          <p className="mt-4 max-w-md text-lg text-white/80">השאירו פרטים, ויועץ לימודים יחזור אליכם עם כל הפרטים על הקורס ועל המימון.</p>
+          <ul className="mt-6 space-y-3">
+            {OFFER_FACTS.map((t) => <li key={t} className="flex items-center gap-3 text-lg"><CheckCircle size={22} weight="fill" className="shrink-0 text-ok" aria-hidden="true" />{t}</li>)}
+          </ul>
+        </Reveal>
+        <Reveal className="relative mt-12 lg:mt-14">
+          <div className="absolute inset-x-6 -top-[4.4rem] flex items-end justify-between sm:inset-x-10">
+            <Bot hue="violet" mood={sent ? 'happy' : ''} className="w-24" />
+            <Bot hue="cyan" mood={sent ? 'happy' : ''} className="w-20" />
+            <Bot hue="orange" mood={sent ? 'happy' : ''} className="w-24" />
+          </div>
+          <div className="light relative rounded-[22px] bg-card p-5 sm:p-8"><LeadForm place="offer" onSent={() => setSent(true)} /></div>
         </Reveal>
       </div>
     </Scene>
@@ -1085,6 +1133,11 @@ function Contact({ contactRef }) {
           <h2 className="h2">למדו לבנות AI, לפני שהשוק יתקדם בלעדיכם</h2>
           <p className="mt-4 max-w-md text-lg text-white/85">השאירו פרטים לשיחת ייעוץ והכוונה. נבדוק יחד התאמה ומסלול מימון.</p>
           <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-3 self-start font-display text-4xl font-bold"><Phone size={28} weight="fill" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
+          <ol className="mt-7 space-y-3">
+            {NEXT_STEPS.map((t, i) => (
+              <li key={t} className="flex items-center gap-3 text-lg"><span dir="ltr" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 font-semibold">{i + 1}</span>{t}</li>
+            ))}
+          </ol>
           <div className="media mt-8 aspect-video lg:mt-auto">
             <Clip name="f-done" position="50% 40%" alt="אדם יושב עם כוס קפה ליד המחשב, וחמשת הסוכנים עומדים על השולחן לידו" />
             <span dir="ltr" className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-[#1FBF6A] px-3 py-1 font-mono text-xs font-medium text-white" aria-hidden="true"><CheckCircle size={14} weight="fill" />Task complete</span>
@@ -1181,12 +1234,13 @@ function Footer() {
 }
 
 /* Mobile action bar: appears once the hero is gone and steps aside at the closing form. */
-function StickyBar({ heroRef, contactRef }) {
+function StickyBar({ heroRef, contactRef, offerRef }) {
   const heroOn = useOnScreen(heroRef)
   const contactOn = useOnScreen(contactRef, { threshold: 0.15 })
+  const offerOn = useOnScreen(offerRef, { threshold: 0.3 }) // a form is already in front of the visitor
   const [ready, setReady] = useState(false)
   useEffect(() => { setReady(true) }, [])
-  const show = ready && !heroOn && !contactOn
+  const show = ready && !heroOn && !contactOn && !offerOn
   return (
     <div className={`fixed inset-x-0 bottom-0 z-30 flex gap-2 bg-[#fff]/95 p-3 shadow-[0_-1px_0_rgb(var(--line))] backdrop-blur transition-transform duration-500 md:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}>
       <a href={`tel:${PHONE}`} className="btn flex-[0.7] ring-1 ring-inset ring-line"><Phone size={18} weight="bold" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
@@ -1198,6 +1252,7 @@ function StickyBar({ heroRef, contactRef }) {
 export default function App() {
   const heroRef = useRef(null)
   const contactRef = useRef(null)
+  const offerRef = useRef(null)
   const [motion, setMotion] = useState(!reduceMotion)
   return (
     <Motion.Provider value={{ motion, setMotion }}>
@@ -1212,6 +1267,7 @@ export default function App() {
         <About />
         <Numbers />
         <Projects />
+        <Offer offerRef={offerRef} />
         <Syllabus />
         <Credentials />
         <Audience />
@@ -1223,7 +1279,7 @@ export default function App() {
         </div>
       </main>
       <Footer />
-      <StickyBar heroRef={heroRef} contactRef={contactRef} />
+      <StickyBar heroRef={heroRef} contactRef={contactRef} offerRef={offerRef} />
     </Motion.Provider>
   )
 }
