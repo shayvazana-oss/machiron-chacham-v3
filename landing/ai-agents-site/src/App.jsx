@@ -452,7 +452,8 @@ function Nav() {
   const [solid, setSolid] = useState(false)
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
   useEffect(() => {
-    const f = () => setSolid(window.scrollY > 40)
+    // wide screens: the film stays pinned until the page has slid over it; phones: as soon as the page moves
+    const f = () => setSolid(window.scrollY > (window.matchMedia('(min-width: 1024px)').matches && !reduceMotion ? (document.getElementById('home')?.offsetHeight || 600) - 70 : 40))
     f()
     window.addEventListener('scroll', f, { passive: true })
     return () => window.removeEventListener('scroll', f)
@@ -512,6 +513,14 @@ function Hero({ heroRef }) {
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
   }, [live, film])
+  useEffect(() => { // how far the page has slid over the film, 0 → 1
+    if (reduceMotion) return
+    const el = heroRef.current
+    let raf = 0
+    const f = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; el.style.setProperty('--out', Math.min(1, window.scrollY / window.innerHeight).toFixed(3)) }) }
+    window.addEventListener('scroll', f, { passive: true })
+    return () => window.removeEventListener('scroll', f)
+  }, [])
   const cs = film.chapters
   let ci = 0
   cs.forEach((c, i) => { if (t >= c.t) ci = i })
@@ -621,17 +630,22 @@ function Reveal({ as: Tag = 'div', stagger = false, className = '', children, ..
   const seen = useSeen(ref, { threshold: 0.1 })
   return <Tag ref={ref} className={`${stagger ? 'stagger' : 'rv'} ${seen ? 'in' : ''} ${className}`} {...rest}>{children}</Tag>
 }
+/* A heading whose words rise into place one after another. */
+const flat = (c) => (Array.isArray(c) ? c.map(flat).join('') : c?.props ? flat(c.props.children) : c == null ? '' : String(c))
+function Words({ children }) {
+  return flat(children).trim().split(/\s+/).map((w, i) => <span key={i}><span className="word" style={{ '--i': i }}><span>{w}</span></span>{' '}</span>)
+}
 function Head({ sub, split = false, children, className = '' }) {
   if (split && sub) return (
-    <Reveal className={`grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-14 ${className}`}>
-      <h2 className="h2 lg:col-span-7">{children}</h2>
-      <p className="text-lg text-muted lg:col-span-5 lg:pb-1.5">{sub}</p>
+    <Reveal className={`heads grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-14 ${className}`}>
+      <h2 className="h2 lg:col-span-7"><Words>{children}</Words></h2>
+      <p className="sub text-lg text-muted lg:col-span-5 lg:pb-1.5">{sub}</p>
     </Reveal>
   )
   return (
-    <Reveal className={className}>
-      <h2 className="h2 max-w-3xl">{children}</h2>
-      {sub && <p className="mt-4 max-w-2xl text-lg text-muted">{sub}</p>}
+    <Reveal className={`heads ${className}`}>
+      <h2 className="h2 max-w-3xl"><Words>{children}</Words></h2>
+      {sub && <p className="sub mt-4 max-w-2xl text-lg text-muted">{sub}</p>}
     </Reveal>
   )
 }
@@ -684,39 +698,97 @@ const MANUAL_DAY = [
   ['17:45', 'מגלים ליד חם ששכחתם לחזור אליו'],
   ['21:10', 'עוד לא סיימתם'],
 ]
-const FEED = [
-  { agent: 'Lead Agent', hue: 'lime', text: 'סיווג ליד חדש ורשם אותו ב־CRM' },
-  { agent: 'Support Agent', hue: 'cyan', text: 'ענה ללקוח בוואטסאפ, תוך שניות' },
-  { agent: 'Sales Agent', hue: 'orange', text: 'שלח הצעת מחיר ללקוח חם' },
-  { agent: 'Finance Agent', hue: 'violet', text: 'הפיק את הדוח החודשי' },
-  { agent: 'Scheduler Agent', hue: 'pink', text: 'קבע פגישה ביומן שלכם' },
-  { agent: 'CX Agent', hue: 'cyan', text: 'זיהה לקוח לא מרוצה והעביר אליכם' },
-  { agent: 'Report Agent', hue: 'lime', text: 'שלח למנהל סיכום בוקר' },
+/* ---------------------------------------------------------------- Agent workspace: a short, scripted conversation with one agent.
+   Messages arrive one after another, the agent moves through working states before it answers, the reply is typed
+   into the composer and sent, and the thread scrolls itself. Illustrative; loops while on screen. */
+const CHAT_AGENTS = [
+  { hue: 'lime', name: 'Lead Agent', last: '14 לידים חדשים סווגו' },
+  { hue: 'cyan', name: 'Support Agent', last: 'עניתי ל־12 פניות בוואטסאפ' },
+  { hue: 'violet', name: 'Data Agent', last: 'הדוח השבועי מוכן' },
+  { hue: 'pink', name: 'Mail Agent', last: '3 מיילים מחכים לאישור' },
 ]
-function LiveFeed() {
+const CHAT = [
+  { who: 'agent', text: 'בוקר טוב. 14 לידים חדשים נכנסו הלילה. סיווגתי אותם: 5 חמים, 6 פושרים ו־3 קרים.' },
+  { who: 'card', meta: 'מחכה לאישור שלכם', title: 'הודעת וואטסאפ ל־5 הלידים החמים', yes: 'שלח', no: 'ערוך קודם' },
+  { who: 'me', text: 'נראה טוב, שלח' },
+  { who: 'status', steps: ['שולח'] },
+  { who: 'agent', text: 'נשלח. שניים כבר ענו, וקבעתי להם שיחה למחר ב־10:00.' },
+  { who: 'me', text: 'מעולה. מה עם הדוח השבועי?' },
+  { who: 'status', steps: ['בודק נתונים', 'חושב', 'מנסח'] },
+  { who: 'agent', text: 'הדוח מוכן. רוב הלידים החמים הגיעו מהקמפיין בפייסבוק. לשלוח למנהל?' },
+  { who: 'me', text: 'כן, שלח לי קודם' },
+  { who: 'agent', text: 'אצלכם במייל תוך דקה.' },
+]
+function AgentChat() {
   const { motion } = useContext(Motion)
   const box = useRef(null)
   const visible = useOnScreen(box, { threshold: 0.3 })
-  const [n, setN] = useState(3)
+  const run = visible && motion && !reduceMotion
+  const [n, setN] = useState(reduceMotion ? CHAT.length : 0) // items already in the thread
+  const [typed, setTyped] = useState('') // text in the composer
+  const [status, setStatus] = useState('') // the agent's working state
   useEffect(() => {
-    if (!visible || !motion || reduceMotion) return
-    const id = setInterval(() => setN((v) => v + 1), 1900)
-    return () => clearInterval(id)
-  }, [visible, motion])
-  const rows = Array.from({ length: 4 }, (_, k) => ({ i: n - k, ...FEED[(n - k) % FEED.length] }))
+    if (!run) return
+    const item = CHAT[n]
+    let id
+    if (!item) id = setTimeout(() => { setN(0) }, 4200) // pause on the last answer, then start over
+    else if (item.who === 'me') {
+      if (typed.length < item.text.length) id = setTimeout(() => setTyped(item.text.slice(0, typed.length + 1)), typed ? 42 : 700)
+      else id = setTimeout(() => { setTyped(''); setN(n + 1) }, 420)
+    } else if (item.who === 'status') {
+      const i = item.steps.indexOf(status)
+      if (i < item.steps.length - 1) id = setTimeout(() => setStatus(item.steps[i + 1]), i < 0 ? 350 : 950)
+      else id = setTimeout(() => { setStatus(''); setN(n + 1) }, 950)
+    } else id = setTimeout(() => setN(n + 1), n === 0 ? 500 : 1000)
+    return () => clearTimeout(id)
+  }, [run, n, typed, status])
+  const shown = CHAT.slice(0, n).filter((m) => m.who !== 'status')
   return (
-    <ul ref={box} className="space-y-2.5" aria-label="הדגמה: פעולות שסוכנים מבצעים">
-      {rows.map((r, k) => (
-        <li key={r.i} className={`flex items-center gap-3 rounded-2xl bg-surface p-3 ${k === 0 ? 'feed-in' : ''}`} style={{ opacity: 1 - k * 0.17 }}>
-          <Bot hue={r.hue} still className="w-10 shrink-0" />
-          <div className="min-w-0 flex-1">
-            <p dir="ltr" className="text-right font-mono text-xs text-muted">{r.agent}</p>
-            <p className="font-semibold leading-snug">{r.text}</p>
+    <div ref={box} className={`overflow-hidden rounded-[18px] border border-line bg-card ${run || reduceMotion ? '' : 'halt'}`} aria-label="הדגמה: שיחה עם סוכן שמטפל בלידים">
+      <div className="flex items-center gap-2 border-b border-line px-3 py-2.5" aria-hidden="true">
+        <span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" /><i className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28C840]" /></span>
+        <span className="mx-auto flex items-center gap-2 rounded-full bg-surface px-3 py-1 text-sm font-medium"><Bot hue="lime" still className="w-5" /><span dir="ltr">Lead Agent</span></span>
+        <span className="live-dot" />
+      </div>
+      <div className="grid sm:grid-cols-[13rem_1fr]">
+        <ul className="hidden space-y-1 border-e border-line p-2.5 sm:block" aria-hidden="true">
+          {CHAT_AGENTS.map((a, i) => (
+            <li key={a.name} className={`flex items-center gap-2.5 rounded-xl p-2 ${i === 0 ? 'bg-surface' : ''}`}>
+              <Bot hue={a.hue} className="w-9 shrink-0" />
+              <span className="min-w-0"><span dir="ltr" className="block text-right text-sm font-semibold">{a.name}</span><span className="block truncate text-xs text-muted">{a.last}</span></span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex h-[25rem] flex-col">
+          <ol className="flex min-h-0 flex-1 flex-col justify-end overflow-hidden px-3.5 pb-1 pt-3" aria-live="off">
+            {shown.map((m, i) => (
+              <li key={i} className={`msg ${m.who === 'me' ? 'self-end' : 'self-start'}`}>
+                <div>
+                  {m.who === 'card' ? (
+                    <div className="mb-2.5 max-w-[17rem] rounded-2xl border border-line bg-card p-3 shadow-[0_8px_20px_-14px_rgb(23_20_31/0.5)]">
+                      <p className="text-xs text-muted">{m.meta}</p>
+                      <p className="mt-0.5 text-[0.95rem] font-semibold leading-snug">{m.title}</p>
+                      <p className="mt-2.5 flex gap-2 text-sm font-medium"><span className={`rounded-full px-3 py-1 transition-colors duration-500 ${n > 3 ? 'bg-ok text-white' : 'bg-ink text-bg'}`}>{n > 3 ? 'נשלח' : m.yes}</span><span className="rounded-full border border-line px-3 py-1">{m.no}</span></p>
+                    </div>
+                  ) : (
+                    <p className={`mb-2.5 max-w-[19rem] rounded-2xl px-3.5 py-2 text-[0.95rem] leading-snug ${m.who === 'me' ? 'rounded-bl-md bg-ink text-bg' : 'rounded-br-md bg-surface'}`}>{m.text}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+            {status && (
+              <li className="msg self-start">
+                <div><p className="mb-2.5 flex items-center gap-2 text-sm text-muted"><Bot hue="lime" mood="think" still className="w-6" /><span key={status} className="fade-in">{status}…</span></p></div>
+              </li>
+            )}
+          </ol>
+          <div className="m-3 mt-1 flex items-center gap-2 rounded-full border border-line py-1.5 pe-1.5 ps-4" aria-hidden="true">
+            <span className={`min-w-0 flex-1 truncate text-[0.95rem] ${typed ? '' : 'text-muted'}`}>{typed || 'כתבו הודעה לסוכן'}{typed && <span className="caret" />}</span>
+            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-all duration-300 ${typed ? 'scale-110 bg-accent text-white' : 'bg-ink text-bg'}`}><PaperPlaneRight size={15} weight="fill" className="-scale-x-100" /></span>
           </div>
-          <span className="flex shrink-0 items-center gap-1.5 font-mono text-xs text-muted"><CheckCircle size={16} weight="fill" className="text-ok" />{k === 0 ? 'now' : `${k * 2}m`}</span>
-        </li>
-      ))}
-    </ul>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -725,11 +797,11 @@ function WhyNow() {
     <Scene tone="orange">
       <div className="page py-14 lg:py-24">
         <Head split sub="ארגונים כבר מחפשים אנשים שיודעים לבנות סוכני AI ואוטומציות. מי שנכנס עכשיו מוביל את השינוי. מי שמחכה ירדוף אחריו.">
-          בזמן שאתם עושים את זה ידנית, <span className="grad">מישהו אחר כבר בנה סוכן שעושה את זה.</span>
+          בזמן שאתם עושים את זה ידנית, מישהו אחר כבר בנה סוכן שעושה את זה.
         </Head>
-        <Reveal stagger className="mt-10 grid gap-4 lg:grid-cols-2">
-          <div className="relative overflow-hidden rounded-[22px] border-2 border-dashed border-ink/15 p-5 pb-24 sm:p-7 sm:pb-24">
-            <p dir="ltr" className="text-right font-mono text-sm text-muted">Without AI</p>
+        <Reveal stagger className="mt-10 grid gap-4 lg:grid-cols-12">
+          <div className="relative overflow-hidden rounded-[22px] border-2 border-dashed border-ink/15 p-5 pb-24 sm:p-7 sm:pb-24 lg:col-span-5">
+            <p dir="ltr" className="text-right text-sm text-muted">Without AI</p>
             <h3 className="mt-1 text-2xl text-ink/70">היום שלכם בלי סוכנים</h3>
             <ol className="relative mt-7 space-y-5 before:absolute before:bottom-2 before:right-[5px] before:top-2 before:w-px before:bg-ink/15">
               {MANUAL_DAY.map(([time, text], i) => {
@@ -737,7 +809,7 @@ function WhyNow() {
                 return (
                   <li key={time} className={`relative flex items-baseline gap-4 pr-7 ${last ? 'font-semibold text-bad' : 'text-muted'}`}>
                     <i className={`absolute right-0 top-2 h-[11px] w-[11px] rounded-full border-2 ${last ? 'border-bad bg-bad' : 'border-ink/25 bg-surface'}`} aria-hidden="true" />
-                    <span dir="ltr" className="w-12 shrink-0 font-mono text-sm">{time}</span>
+                    <span dir="ltr" className="w-12 shrink-0 text-sm tabular-nums">{time}</span>
                     <span className="text-lg">{text}</span>
                   </li>
                 )
@@ -745,16 +817,11 @@ function WhyNow() {
             </ol>
             <Bot hue="gray" mood="sleepy" still className="absolute -bottom-8 left-6 w-24 sm:w-28" />
           </div>
-          <div className="glass relative overflow-hidden p-5 pb-28 sm:p-7 sm:pb-7 sm:pl-44">
-            <p dir="ltr" className="flex items-center justify-end gap-2 font-mono text-sm text-[rgb(var(--ct))]">With AI Agents · live<span className="live-dot" aria-hidden="true" /></p>
+          <div className="glass p-4 sm:p-6 lg:col-span-7">
+            <p dir="ltr" className="text-right text-sm text-[rgb(var(--ct))]">With AI Agents</p>
             <h3 className="mt-1 text-2xl">היום שלכם, כשהידע אצלכם</h3>
-            <div className="mt-5"><LiveFeed /></div>
-            <p className="mt-5 text-lg">הלידים כבר מסווגים, הדוח כבר במייל, הלקוחות קיבלו מענה. <span className="font-display text-xl font-semibold">ואתם? מתחילים מהקפה.</span></p>
-            <div className="absolute inset-x-0 -bottom-9 flex items-end justify-around sm:inset-x-auto sm:-left-16 sm:bottom-0 sm:top-0 sm:w-56 sm:flex-col sm:items-start sm:justify-center sm:gap-5">
-              <Bot hue="cyan" className="w-24 sm:w-44" />
-              <Bot hue="violet" className="w-16 sm:ml-28 sm:w-20" />
-              <Bot hue="orange" className="w-24 sm:-ml-6 sm:w-44" />
-            </div>
+            <div className="mt-4"><AgentChat /></div>
+            <p className="mt-4 text-lg">הלידים כבר מסווגים, הדוח כבר במייל, הלקוחות קיבלו מענה. <span className="font-semibold">ואתם? מתחילים מהקפה.</span></p>
           </div>
         </Reveal>
         <p className="mt-3 text-sm text-muted">הדגמה להמחשה.</p>
@@ -798,8 +865,8 @@ const STAT_TONE = ['pink', 'cyan', 'lime', 'orange', 'violet']
 function Numbers() {
   return (
     <Scene tone="violet" aria-label="הקורס במספרים">
-      <div className="relative h-56 sm:h-80 lg:h-[28rem]" aria-hidden="true">
-        <Clip name="f-team" position="50% 78%" />
+      <div className="relative h-56 overflow-hidden sm:h-80 lg:h-[28rem]" aria-hidden="true">
+        <div className="band absolute inset-0"><Clip name="f-team" position="50% 78%" /></div>
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-surface to-transparent" />
       </div>
       <Reveal as="dl" stagger className="page relative -mt-14 grid grid-cols-2 gap-3 pb-12 lg:-mt-24 lg:grid-cols-5 lg:gap-4 lg:pb-16">
@@ -887,7 +954,7 @@ function Credentials() {
   return (
     <Scene tone="gold" id="certificates" peek={[['violet', 'left-6 lg:left-24']]}>
       <div className="page grid gap-9 py-14 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-24">
-        <Reveal className="order-last lg:order-none lg:col-span-5">
+        <Reveal className="wipe order-last lg:order-none lg:col-span-5">
           <div className="media aspect-[4/3]">
             <img src={IMG('m-grad')} alt="הסוכן עם כובע סיום, לצידו תעודה מגולגלת עם חותמת זהב" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
           </div>
@@ -943,7 +1010,7 @@ function Roles() {
   return (
     <Scene tone="violet" peek={[['orange', 'right-6 lg:right-24']]}>
       <div className="page grid gap-9 py-14 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-24">
-        <Reveal className="order-last lg:order-none lg:col-span-6">
+        <Reveal className="wipe order-last lg:order-none lg:col-span-6">
           <div className="media aspect-[4/3]">
             <Clip name="m-team" position="50% 60%" alt="חמישה סוכנים קטנים וצבעוניים עומדים על במה, לכל אחד אביזר אחר: אוזניות, זכוכית מגדלת, גרף, לוח שנה ומעטפה" />
           </div>
@@ -1050,8 +1117,10 @@ function Thread({ children }) {
   useEffect(() => {
     const el = box.current
     let ys = []
+    let scenes = []
     const measure = () => {
-      const list = [...el.querySelectorAll(':scope > .scene')].map((s) => ({ y: s.offsetTop + 64, c: getComputedStyle(s).getPropertyValue('--c') }))
+      scenes = [...el.querySelectorAll(':scope > .scene')]
+      const list = scenes.map((s) => ({ y: s.offsetTop + 64, c: getComputedStyle(s).getPropertyValue('--c') }))
       ys = list.map((n) => n.y)
       setNodes(list)
       update()
@@ -1063,6 +1132,10 @@ function Thread({ children }) {
       if (fill.current) fill.current.style.transform = `scaleY(${p})`
       if (rider.current) rider.current.style.transform = `translate(50%, ${y}px)`
       if (bar.current) bar.current.style.setProperty('--p', p.toFixed(4))
+      if (!reduceMotion) scenes.forEach((s) => { // 0 → 1 while the panel rises into the viewport
+        const top = r.top + s.offsetTop
+        s.style.setProperty('--in', Math.max(0, Math.min(1, (window.innerHeight - top) / (window.innerHeight * 0.6))).toFixed(3))
+      })
       setReached(ys.filter((v) => v <= y).length - 1)
       setOn(y > 0 && y < r.height)
     }
@@ -1131,7 +1204,8 @@ export default function App() {
       <a href="#about" className="fixed start-4 top-[-80px] z-50 rounded-full bg-accent px-4 py-2 text-white transition-[top] focus:top-4">דילוג לתוכן</a>
       <Nav />
       <main className={motion ? '' : 'halt'}>
-        <Hero heroRef={heroRef} />
+        <div className="hero-pin"><Hero heroRef={heroRef} /></div>
+        <div className="sheet">
         <Stack />
         <Thread>
         <WhyNow />
@@ -1146,6 +1220,7 @@ export default function App() {
         <Faq />
         <Contact contactRef={contactRef} />
         </Thread>
+        </div>
       </main>
       <Footer />
       <StickyBar heroRef={heroRef} contactRef={contactRef} />
