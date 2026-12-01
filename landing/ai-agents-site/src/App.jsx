@@ -551,9 +551,9 @@ function Hero({ heroRef }) {
       <div className="page relative flex flex-col lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-0 lg:pb-7 lg:pt-28">
         {/* The pitch */}
         <div className="-mt-36 sm:-mt-28 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
-          <div className="max-w-xl">
-            <h1 className="text-[2.9rem] leading-[1.02] text-white sm:text-6xl lg:text-[4.6rem]">קורס סוכני AI <span className="block text-[#C9BCFF]">ואוטומציה</span></h1>
-            <p className="mt-5 max-w-md text-lg text-white/85 sm:text-xl">AI כבר עושה את העבודה. השאלה אם אתם בונים אותו, או מחכים שיחליף אתכם. <span className="font-semibold text-white">160 שעות, תעודה ממשלתית.</span></p>
+          <div className="max-w-2xl">
+            <h1 className="text-[2.2rem] leading-[1.08] text-white min-[400px]:text-[2.45rem] sm:text-6xl lg:text-[4rem]"><span className="block whitespace-nowrap">כולם משתמשים ב־AI.</span><span className="block text-[#C9BCFF]">אתם תבנו אותו.</span></h1>
+            <p className="mt-5 max-w-md text-lg text-white/85 sm:text-xl">קורס סוכני AI ואוטומציה: לומדים לבנות סוכנים שעושים את העבודה, לפני שמישהו אחר יבנה אותם במקומכם. <span className="font-semibold text-white">160 שעות, 8 פרויקטים, תעודת הסמכה ממשלתית.</span></p>
             <p className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-4 py-2 font-display text-lg font-semibold backdrop-blur-md"><CheckCircle size={22} weight="fill" className="shrink-0 text-ok" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
             <div className="mt-7 flex items-center gap-3">
               <a href="#contact" className="btn btn-accent min-w-0 flex-1 !px-3 sm:flex-none sm:!px-6">{CTA}<Arrow /></a>
