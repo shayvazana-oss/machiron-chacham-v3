@@ -321,8 +321,8 @@ function TaskResult({ id }) {
   )
   return (
     <div className="space-y-2 rounded-xl border border-line bg-[#EFEAE2] p-3 text-[0.88rem]">
-      <p className="max-w-[80%] rounded-xl rounded-tr-sm bg-white px-3 py-2">היי, מתי מתחיל המחזור הבא?</p>
-      <p className="ms-auto max-w-[85%] rounded-xl rounded-tl-sm bg-[#D9FDD3] px-3 py-2">היי! אשמח לבדוק בשבילך. השאר/י שם, ונציג יחזור אלייך עוד היום.</p>
+      <p className="max-w-[80%] rounded-xl rounded-tr-sm bg-white px-3 py-2">היי, הקורס מתאים גם למי שלא בא מהייטק?</p>
+      <p className="ms-auto max-w-[85%] rounded-xl rounded-tl-sm bg-[#D9FDD3] px-3 py-2">היי! הקורס בנוי גם למי שמגיע משיווק, מכירות או עסק עצמאי. השאר/י שם, ויועץ לימודים יחזור אלייך.</p>
     </div>
   )
 }
@@ -895,7 +895,7 @@ function Contact({ contactRef }) {
         <div className="grid gap-8 rounded-[28px] bg-accent p-5 text-white sm:p-9 lg:grid-cols-2 lg:gap-14 lg:p-14">
           <div className="flex flex-col">
             <h2 className="h2">למדו לבנות AI, לפני שהשוק יתקדם בלעדיכם</h2>
-            <p className="mt-4 max-w-md text-lg text-white/85">השאירו פרטים לשיחת ייעוץ והכוונה. נבדוק יחד התאמה, מסלול מימון ומועדי פתיחה.</p>
+            <p className="mt-4 max-w-md text-lg text-white/85">השאירו פרטים לשיחת ייעוץ והכוונה. נבדוק יחד התאמה ומסלול מימון.</p>
             <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-3 self-start font-display text-4xl font-bold"><Phone size={28} weight="fill" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
             <Mascot wave className="mt-auto hidden w-40 self-end pt-8 lg:block" />
           </div>
