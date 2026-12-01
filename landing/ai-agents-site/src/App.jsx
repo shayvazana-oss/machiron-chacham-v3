@@ -79,53 +79,6 @@ function MotionSwitch({ className = '' }) {
 }
 
 /* Types `text` out while `run` is true; shows it whole under reduced motion. */
-function useTyped(text, run, speed = 42) {
-  const [n, setN] = useState(reduceMotion ? text.length : 0)
-  useEffect(() => { setN(reduceMotion ? text.length : 0) }, [text])
-  useEffect(() => {
-    if (!run || reduceMotion || n >= text.length) return
-    const id = setTimeout(() => setN((v) => v + 1), speed)
-    return () => clearTimeout(id)
-  }, [run, n, text, speed])
-  return [text.slice(0, n), n >= text.length]
-}
-
-/* ---------------------------------------------------------------- Hero demo: the computer.
-   Someone types a task to an AI model; on the right of the screen the workflow is built in n8n,
-   and the agents jump out of the screen to do their part. Three tasks take turns. */
-const HERO_RUNS = [
-  {
-    model: { logo: 'claude', name: 'Claude' },
-    prompt: 'תבנה לי סוכן שמטפל בלידים מהאתר',
-    reply: 'בונה לכם Lead Agent: מחבר את הטופס, ה־CRM והוואטסאפ.',
-    trigger: { Icon: Lightning, text: 'ליד חדש מהטופס' },
-    agent: { name: 'Lead Agent', hue: 'lime' },
-    tools: [{ logo: 'hubspot', text: 'CRM' }, { logo: 'whatsapp', text: 'WhatsApp' }, { logo: 'googlesheets', text: 'Sheets' }],
-    pops: [{ hue: 'lime', en: 'Lead Agent', he: 'סיווג ליד חם' }, { hue: 'cyan', en: 'Support Agent', he: 'ענה בוואטסאפ' }, { hue: 'orange', en: 'Report Agent', he: 'עדכן את הדוח' }],
-    done: 'הסוכן באוויר. הלידים מטופלים לבד.',
-  },
-  {
-    model: { Icon: OpenAiLogo, name: 'ChatGPT' },
-    prompt: 'תרים לי קמפיין למבצע החדש',
-    reply: 'בונה Campaign Agent: מודעות, דף נחיתה ומייל ללקוחות.',
-    trigger: { Icon: Megaphone, text: 'בריף למבצע' },
-    agent: { name: 'Campaign Agent', hue: 'orange' },
-    tools: [{ logo: 'meta', text: 'Meta Ads' }, { logo: 'gmail', text: 'Gmail' }, { Icon: Globe, text: 'Landing' }],
-    pops: [{ hue: 'orange', en: 'Ads Agent', he: 'כתב 3 מודעות' }, { hue: 'pink', en: 'Web Agent', he: 'העלה דף נחיתה' }, { hue: 'violet', en: 'Mail Agent', he: 'שלח ללקוחות' }],
-    done: 'הקמפיין עלה. אתם בפגישה הבאה.',
-  },
-  {
-    model: { logo: 'googlegemini', name: 'Gemini' },
-    prompt: 'תשלח לי כל בוקר דוח מכירות',
-    reply: 'בונה Report Agent: שולף נתונים, מחפש חריגות ושולח סיכום.',
-    trigger: { Icon: Clock, text: 'כל בוקר ב־08:00' },
-    agent: { name: 'Report Agent', hue: 'cyan' },
-    tools: [{ logo: 'googlesheets', text: 'Sheets' }, { logo: 'gmail', text: 'Gmail' }, { logo: 'whatsapp', text: 'WhatsApp' }],
-    pops: [{ hue: 'cyan', en: 'Data Agent', he: 'ניתח את המכירות' }, { hue: 'violet', en: 'Alert Agent', he: 'מצא חריגה אחת' }, { hue: 'lime', en: 'Report Agent', he: 'שלח סיכום בוקר' }],
-    done: 'הדוח במייל לפני הקפה.',
-  },
-]
-const HERO_T = { reply: 0.25, trigger: 0.7, agent: 1.15, tools: 1.6, pops: 2.5, done: 3.6, film: 4.3, fallback: 16 }
 function useMedia(q) {
   const [on, setOn] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
   useEffect(() => {
@@ -137,131 +90,114 @@ function useMedia(q) {
   return on
 }
 
-function HeroDemo() {
+/* ---------------------------------------------------------------- Hero film: someone at a computer gives the agents a task,
+   the agents jump out of the screen and each one does a different job. Under the film, the agent bar lights up
+   whoever is on screen, so the story reads even without sound. Chapter times match the cuts in the two edits. */
+const AGENTS = [
+  { id: 'support', hue: 'violet', en: 'Support Agent', he: 'עונה ללקוחות' },
+  { id: 'leads', hue: 'orange', en: 'Lead Agent', he: 'מסנן לידים' },
+  { id: 'data', hue: 'lime', en: 'Data Agent', he: 'מנתח נתונים' },
+  { id: 'schedule', hue: 'cyan', en: 'Schedule Agent', he: 'קובע פגישות' },
+  { id: 'mail', hue: 'pink', en: 'Mail Agent', he: 'שולח מיילים' },
+]
+const FILMS = {
+  wide: {
+    name: 'hero-wide', len: 15.04,
+    chapters: [
+      { t: 0, en: 'Prompt', he: 'נותנים לסוכנים משימה' },
+      { t: 4.08, en: 'Agents deployed', he: 'הסוכנים יוצאים מהמסך', deploy: true },
+      { t: 7.65, en: 'Support · Leads', he: 'אחד עונה ללקוחות, אחד מסנן לידים', work: ['support', 'leads'] },
+      { t: 10.54, en: 'Data · Schedule · Mail', he: 'נתונים, פגישות ומיילים. במקביל.', work: ['data', 'schedule', 'mail'] },
+      { t: 12.7, en: 'Task complete', he: 'העבודה נעשתה. אתם על הקפה.', done: true },
+    ],
+  },
+  tall: {
+    name: 'hero-tall', len: 10.04,
+    chapters: [
+      { t: 0, en: 'Prompt', he: 'נותנים לסוכנים משימה' },
+      { t: 2.875, en: 'Agents deployed', he: 'הסוכנים יוצאים מהמסך', deploy: true },
+      { t: 4.375, en: 'Support Agent', he: 'עונה ללקוחות בוואטסאפ', work: ['support'] },
+      { t: 5.8, en: 'Lead Agent', he: 'מסנן את הלידים החמים', work: ['leads'] },
+      { t: 6.6, en: 'Data Agent', he: 'מנתח את הנתונים', work: ['data'] },
+      { t: 7.2, en: 'Schedule Agent', he: 'קובע פגישות ביומן', work: ['schedule'] },
+      { t: 7.95, en: 'Mail Agent', he: 'שולח את המיילים', work: ['mail'] },
+      { t: 8.75, en: 'Task complete', he: 'העבודה נעשתה. אתם על הקפה.', done: true },
+    ],
+  },
+}
+function agentState(film, id, t) {
+  const cs = film.chapters
+  const deployT = cs.find((c) => c.deploy).t
+  const i = cs.findIndex((c) => c.work?.includes(id))
+  const start = cs[i].t
+  const end = cs[i + 1] ? cs[i + 1].t : film.len
+  if (t < deployT) return 'idle'
+  if (t < start) return 'ready'
+  if (t < end) return 'working'
+  return 'done'
+}
+
+function HeroFilm() {
   const { motion } = useContext(Motion)
   const box = useRef(null)
-  const visible = useOnScreen(box, { threshold: 0.2 })
-  const [k, setK] = useState(0)
-  const run = HERO_RUNS[k]
-  const live = motion && visible
-  const [typed, typedDone] = useTyped(run.prompt, live)
-  const [phase, setPhase] = useState(reduceMotion) // false while typing, true once the build has started
-  useEffect(() => { setPhase(reduceMotion) }, [k])
-  useEffect(() => { if (typedDone) setPhase(true) }, [typedDone])
-  // Once the workflow is built, the screen cuts to the film of the agents at work; when it ends, the next task starts.
-  const wide = useMedia('(min-width: 640px)')
-  const filmName = wide ? 'agents-wide' : 'agents-tall'
   const vid = useRef(null)
-  const [film, setFilm] = useState(false)
-  const next = () => setK((v) => (v + 1) % HERO_RUNS.length)
-  useEffect(() => { setFilm(false) }, [k])
-  useEffect(() => {
-    if (!phase || !live || reduceMotion || film) return
-    const id = setTimeout(() => setFilm(true), HERO_T.film * 1000)
-    return () => clearTimeout(id)
-  }, [phase, live, k, film])
+  const visible = useOnScreen(box, { threshold: 0.2 })
+  const live = motion && visible && !reduceMotion
+  const film = FILMS[useMedia('(min-width: 640px)') ? 'wide' : 'tall']
+  const [t, setT] = useState(reduceMotion ? film.len : 0)
   useEffect(() => {
     const v = vid.current
-    if (!v) return
-    if (film && live) v.play().catch(() => {})
+    if (!v || reduceMotion) return
+    if (live) v.play().catch(() => {})
     else v.pause()
-  }, [film, live, filmName])
+  }, [live, film])
   useEffect(() => {
     const v = vid.current
-    if (v && film) v.currentTime = 0
-    if (!film || !live) return
-    const id = setTimeout(next, HERO_T.fallback * 1000) // in case the video never reports its end
-    return () => clearTimeout(id)
-  }, [film])
-  const halted = !live && !reduceMotion
-  const popPlace = ['left-[-8%] top-[-14%]', 'left-[-15%] bottom-[16%]', 'bottom-[-21%] left-[36%]']
-  const popFrom = ['translate(60%, 60%)', 'translate(80%, -20%)', 'translate(0, -80%)']
+    if (!v || reduceMotion || !live) return
+    let raf
+    const tick = () => { setT(v.currentTime); raf = requestAnimationFrame(tick) }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [live, film])
+  let ci = 0
+  film.chapters.forEach((c, i) => { if (t >= c.t) ci = i })
+  const ch = film.chapters[ci]
   return (
-    <div ref={box} className={`stage relative ${halted ? 'halt' : ''}`}>
-      <p className="sr-only">הדגמה: מבקשים מכלי AI לבנות סוכן, ה־Workflow נבנה ב־n8n, והסוכנים יוצאים לעבודה. {HERO_RUNS.map((r) => `${r.prompt}. ${r.done}`).join(' ')}</p>
+    <div ref={box} className={`stage relative ${!live && !reduceMotion ? 'halt' : ''}`}>
+      <p className="sr-only">סרטון: אדם נותן משימה לסוכני AI במחשב. חמישה סוכנים יוצאים מהמסך, וכל אחד עושה עבודה אחרת: {AGENTS.map((a) => a.he).join(', ')}. בסוף העבודה נעשתה והוא שותה קפה.</p>
       <div className="relative overflow-hidden rounded-[22px] border border-line bg-white shadow-[0_30px_80px_-30px_rgb(60_40_140/0.45)]">
         <div className="flex items-center gap-2 border-b border-line bg-surface/70 px-3 py-2">
           {!reduceMotion && <MotionSwitch className="h-8 w-8" />}
           <span className="flex gap-2" aria-hidden="true"><span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" /><span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" /><span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" /></span>
-          <span dir="ltr" aria-hidden="true" className="ms-auto flex items-center gap-1.5 font-mono text-[0.72rem] text-muted"><Mark {...run.model} className="h-3.5 w-3.5" />{run.model.name}<span className="opacity-40">+</span><img src={TOOL('n8n')} alt="" className="h-3.5 w-3.5" />n8n</span>
-        </div>
-        <div className="relative">
-        <div key={k} aria-hidden="true" className="grid min-h-[22rem] grid-rows-[auto_1fr] sm:min-h-[25rem] sm:grid-cols-[1fr_1.1fr] sm:grid-rows-1">
-          <div className="flex flex-col gap-3 border-b border-line p-4 sm:border-b-0 sm:border-e sm:p-5">
-            <div className="max-w-[92%] self-start rounded-2xl rounded-tr-md bg-accent px-3.5 py-2.5 text-[0.95rem] font-medium leading-snug text-white sm:text-base">
-              {typed}{!typedDone && <span className="caret" />}
-            </div>
-            {phase && (
-              <div className="b flex max-w-[95%] items-start gap-2 self-end rounded-2xl rounded-tl-md bg-surface px-3.5 py-2.5 text-[0.92rem] leading-snug sm:text-[0.95rem]" style={d(HERO_T.reply)}>
-                <Mark {...run.model} className="mt-0.5 h-4 w-4 shrink-0" />{run.reply}
-              </div>
-            )}
-            {phase && (
-              <p className="b mt-auto hidden items-center gap-2 font-display text-lg font-semibold text-[#138A4B] sm:flex" style={d(HERO_T.done)}>
-                <CheckCircle size={22} weight="fill" className="shrink-0" />{run.done}
-              </p>
-            )}
-          </div>
-          <div className="wf relative flex flex-col items-center justify-center gap-0 p-4 sm:p-5">
-            {phase && (
-              <>
-                <div className="b node-l flex items-center gap-2" style={d(HERO_T.trigger)}>
-                  <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#FFF1E6] text-[#E2761B]"><run.trigger.Icon size={16} weight="fill" /></span>
-                  <span className="text-[0.9rem] font-semibold">{run.trigger.text}</span>
-                </div>
-                <span className="wire-v grow-y" style={d(HERO_T.trigger + 0.25)}><i className="packet" style={d(HERO_T.trigger + 0.3)} /></span>
-                <div className="b node-l node-agent flex items-center gap-2.5" style={d(HERO_T.agent)}>
-                  <Mascot hue={run.agent.hue} className="bob h-10 w-10 shrink-0" />
-                  <div className="text-start">
-                    <p dir="ltr" className="text-right font-mono text-[0.68rem] text-accent-hi">ai agent</p>
-                    <p className="font-display text-[1rem] font-semibold leading-tight">{run.agent.name}</p>
-                  </div>
-                </div>
-                <span className="wire-v grow-y" style={d(HERO_T.tools - 0.15)}><i className="packet" style={d(HERO_T.tools - 0.1)} /></span>
-                <span className="wire-h grow-x" style={d(HERO_T.tools - 0.05)} />
-                <div className="flex w-full justify-between gap-2">
-                  {run.tools.map((t, i) => (
-                    <div key={t.text} className="b node-l flex flex-1 flex-col items-center gap-1 !px-1.5 !py-2" style={d(HERO_T.tools + i * 0.12)}>
-                      <Mark {...t} className="h-5 w-5" />
-                      <span dir="ltr" className="text-center font-mono text-[0.7rem]">{t.text}</span>
-                      <CheckCircle size={14} weight="fill" className="b text-[#138A4B]" style={d(HERO_T.pops + i * 0.15)} />
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-        {!reduceMotion && (
-          <div className={`absolute inset-0 overflow-hidden bg-[#1B1530] transition-opacity duration-700 ${film ? 'opacity-100' : 'pointer-events-none opacity-0'}`} aria-hidden="true">
-            <video ref={vid} key={filmName} src={VID(filmName)} poster={IMG(filmName)} muted playsInline preload="auto" onEnded={next} className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute right-3 top-3 flex flex-col items-end gap-2">
-              <span dir="ltr" className="flex items-center gap-2 rounded-full bg-black/55 px-3 py-1 font-mono text-xs text-white backdrop-blur"><span className="live-dot" />Agents running</span>
-              <p className="hidden items-center gap-2 rounded-2xl bg-white/95 px-3.5 py-2 font-display text-base font-semibold text-ink shadow-lg sm:flex"><CheckCircle size={20} weight="fill" className="shrink-0 text-[#138A4B]" />{run.done}</p>
-            </div>
-          </div>
-        )}
-        </div>
-      </div>
-      {phase && run.pops.map((p, i) => (
-        <div key={`${k}-${i}`} className={`pop pointer-events-none absolute z-10 hidden flex-col items-center sm:flex ${popPlace[i]}`} style={{ ...d(HERO_T.pops + i * 0.22), '--from': popFrom[i] }} aria-hidden="true">
-          <Mascot hue={p.hue} wave={i === 1} className="bob h-24 w-24 drop-shadow-[0_10px_14px_rgb(40_20_90/0.25)]" />
-          <span className="-mt-1 flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white px-3 py-1 text-[0.8rem] font-semibold shadow-md">
-            <span dir="ltr" className="font-mono text-accent-hi">{p.en}</span><span>{p.he}</span>
+          <span dir="ltr" aria-hidden="true" className="ms-auto flex items-center gap-1.5 font-mono text-[0.72rem] text-muted">
+            {ch.done ? <CheckCircle size={14} weight="fill" className="text-[#138A4B]" /> : <span className="live-dot" />}
+            {ch.done ? '5/5 tasks done' : `${AGENTS.length} agents running`}
           </span>
         </div>
-      ))}
-      <div className="relative z-10 -mt-8 flex justify-around sm:hidden" aria-hidden="true">
-        {phase && run.pops.map((p, i) => (
-          <div key={`${k}-m${i}`} className="pop flex flex-col items-center" style={{ ...d(HERO_T.pops + i * 0.22), '--from': 'translate(0, -70%)' }}>
-            <Mascot hue={p.hue} wave={i === 1} className="bob h-14 w-14 drop-shadow-[0_8px_10px_rgb(40_20_90/0.25)]" />
-            <span className="-mt-0.5 whitespace-nowrap rounded-full border border-line bg-white px-2.5 py-0.5 text-[0.75rem] font-semibold shadow">{p.he}</span>
-          </div>
-        ))}
+        <div className="relative aspect-[4/5] bg-[#1B1530] sm:aspect-video" aria-hidden="true">
+          <video ref={vid} key={film.name} src={VID(film.name)} poster={IMG(film.name)} muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
+          <p key={`${film.name}-${ci}`} className="fade-in absolute bottom-4 right-4 left-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-white sm:bottom-5 sm:right-5">
+            <span dir="ltr" className={`rounded-full px-2.5 py-0.5 font-mono text-[0.72rem] font-medium ${ch.done ? 'bg-[#1FBF6A]' : 'bg-accent'}`}>{ch.en}</span>
+            <span className="font-display text-lg font-semibold leading-tight drop-shadow sm:text-2xl">{ch.he}</span>
+          </p>
+          <span className="absolute bottom-0 right-0 h-1 bg-accent transition-[width] duration-200 ease-linear" style={{ width: `${Math.min(100, (t / film.len) * 100)}%` }} />
+        </div>
       </div>
-      <p className="mt-4 flex min-h-[1.5rem] items-center justify-center gap-2 font-display text-base font-semibold text-[#138A4B] sm:hidden" aria-hidden="true">
-        {phase && <span key={k} className="b flex items-center gap-2" style={d(HERO_T.done)}><CheckCircle size={20} weight="fill" />{run.done}</span>}
-      </p>
+      <ul className="mt-4 grid grid-cols-5 gap-1.5 sm:gap-2.5" aria-label="הסוכנים בסרטון">
+        {AGENTS.map((a) => {
+          const s = agentState(film, a.id, t)
+          return (
+            <li key={a.id} className={`relative flex flex-col items-center rounded-2xl border bg-white px-1 pb-2 pt-1.5 text-center transition-all duration-300 sm:px-2 ${s === 'working' ? '-translate-y-1.5 border-accent shadow-[0_12px_28px_-12px_rgb(108_76_255/0.6)]' : 'border-line'} ${s === 'idle' ? 'opacity-45' : ''}`}>
+              <Mascot hue={a.hue} wave={s === 'working'} className={`h-10 w-10 sm:h-14 sm:w-14 ${s === 'working' ? 'bob' : ''}`} />
+              <span dir="ltr" className="hidden font-mono text-[0.66rem] text-accent-hi sm:block">{a.en}</span>
+              <span className="text-[0.7rem] font-semibold leading-tight sm:text-[0.8rem]">{a.he}</span>
+              {s === 'done' && <CheckCircle size={18} weight="fill" className="pop absolute -top-1.5 left-1 text-[#138A4B]" style={{ '--from': 'scale(0.4)' }} aria-hidden="true" />}
+              {s === 'working' && <span className="spin-loop absolute -top-1.5 left-1 h-4 w-4 rounded-full border-2 border-accent/25 border-t-accent" aria-hidden="true" />}
+            </li>
+          )
+        })}
+      </ul>
     </div>
   )
 }
@@ -540,19 +476,23 @@ function Nav() {
 function Hero({ heroRef }) {
   return (
     <section id="home" ref={heroRef} className="hero-bg relative overflow-hidden">
-      <div className="page grid gap-12 pb-20 pt-24 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24 lg:pt-32">
-        <div className="lg:col-span-5">
+      <div className="page flex flex-col gap-7 pb-20 pt-24 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24 lg:pt-32">
+        <div className="contents lg:col-span-5 lg:block">
+          <div className="order-1">
           <p dir="ltr" className="text-right font-mono text-sm font-medium text-accent-hi">AI Agent &amp; Automation Specialist</p>
           <h1 className="mt-3 text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.3rem]">קורס סוכני AI <span className="block text-accent">ואוטומציה</span></h1>
           <p className="mt-5 max-w-md text-lg sm:text-xl">AI כבר עושה את העבודה. השאלה אם אתם בונים אותו, או מחכים שיחליף אתכם. <span className="font-semibold">160 שעות, תעודה ממשלתית.</span></p>
-          <p className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2 font-display text-lg font-semibold shadow-[0_6px_18px_-10px_rgb(60_40_140/0.5)]"><CheckCircle size={22} weight="fill" className="shrink-0 text-[#138A4B]" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
+          </div>
+          <div className="order-3">
+          <p className="inline-flex lg:mt-4 items-center gap-2 rounded-2xl bg-white px-4 py-2 font-display text-lg font-semibold shadow-[0_6px_18px_-10px_rgb(60_40_140/0.5)]"><CheckCircle size={22} weight="fill" className="shrink-0 text-[#138A4B]" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
           <div className="mt-7 flex items-center gap-3">
             <a href="#contact" className="btn btn-accent min-w-0 flex-1 !px-3 sm:flex-none sm:!px-6">{CTA}<Arrow /></a>
             <a href="#about" className="btn min-w-0 flex-1 border-2 border-ink/10 bg-white !px-3 transition-colors hover:border-accent sm:flex-none sm:!px-6">תנו משימה לסוכן</a>
           </div>
+          </div>
         </div>
-        <div className="px-3 sm:px-8 lg:col-span-7 lg:px-6">
-          <HeroDemo />
+        <div className="order-2 sm:px-8 lg:col-span-7 lg:px-6">
+          <HeroFilm />
         </div>
       </div>
     </section>

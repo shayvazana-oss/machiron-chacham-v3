@@ -84,6 +84,7 @@
 @keyframes leave { to { opacity: 0; transform: scale(0.6); } }
 .spin { animation: spin 0.8s linear infinite, leave 0.25s ease forwards; animation-delay: 0s, var(--d, 0s); }
 @keyframes spin { to { transform: rotate(360deg); } }
+.spin-loop { animation: spin 0.8s linear infinite; }
 .bob { animation: bob 1.6s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-5px) rotate(-3deg); } }
 .fade-in { animation: fade-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
