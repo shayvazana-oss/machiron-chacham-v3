@@ -904,9 +904,9 @@ function Numbers() {
       </div>
       <Reveal as="dl" stagger className="page relative -mt-14 grid grid-cols-2 gap-3 pb-12 lg:-mt-24 lg:grid-cols-5 lg:gap-4 lg:pb-16">
         {STATS.map(([n, label, pre], i) => (
-          <div key={label} className={`glass lift flex flex-col-reverse justify-end p-4 sm:p-5 ${i === STATS.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`} style={tone(STAT_TONE[i])}>
-            <dt className="mt-2 leading-snug text-muted">{label}</dt>
-            <dd dir="ltr" className="text-right font-display text-[2.9rem] font-bold leading-none lg:text-[3.6rem]"><span className="grad"><Count value={n} /></span>{pre && <span dir="rtl" className="ms-2 text-[1.4rem] font-semibold text-ink/70 lg:text-[1.7rem]">{pre}</span>}</dd>
+          <div key={label} className={`glass lift flex flex-col-reverse items-center justify-center px-3 py-6 text-center sm:px-5 ${i === STATS.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`} style={tone(STAT_TONE[i])}>
+            <dt className="mt-2.5 max-w-[16rem] text-balance leading-snug text-muted">{label}</dt>
+            <dd className="flex items-baseline justify-center gap-1.5 font-display text-[2.9rem] font-bold leading-none lg:text-[3.6rem]">{pre && <span className="text-[1.4rem] font-semibold text-ink/70 lg:text-[1.7rem]">{pre}</span>}<span dir="ltr" className="grad"><Count value={n} /></span></dd>
           </div>
         ))}
       </Reveal>
