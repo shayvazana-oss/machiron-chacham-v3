@@ -893,11 +893,12 @@ function Numbers() {
         <div className="band absolute inset-0"><Clip name="f-team" position="50% 78%" /></div>
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-accent to-transparent" />
       </div>
-      <Reveal as="dl" stagger className="page grid grid-cols-2 gap-x-4 gap-y-9 pb-14 pt-4 lg:grid-cols-5 lg:pb-20">
+      <Reveal as="dl" stagger className="page grid grid-cols-2 items-start gap-x-4 gap-y-10 pb-14 pt-6 lg:grid-cols-5 lg:pb-16">
         {STATS.map(([n, label, pre], i) => (
-          <div key={label} className={`flex flex-col-reverse items-center text-center ${i === STATS.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`}>
-            <dt className="mt-2 max-w-[15rem] text-balance leading-snug text-white/75">{label}</dt>
-            <dd className="flex items-baseline justify-center gap-1.5 font-display text-[3.4rem] font-bold leading-none sm:text-[4rem] lg:text-[4.4rem]">{pre && <span className="text-[1.5rem] font-semibold text-white/75 lg:text-[1.8rem]">{pre}</span>}<span dir="ltr"><Count value={n} /></span></dd>
+          <div key={label} className={`flex flex-col-reverse items-center justify-end text-center ${i === STATS.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`}>
+            <dt className="mt-3 max-w-[15rem] text-balance leading-snug text-white/75">{label}</dt>
+            {/* The number is centred on its own; "up to" hangs beside it without pushing it off centre */}
+            <dd className="font-display text-[3.4rem] font-bold leading-none sm:text-[4rem] lg:text-[4.4rem]"><span className="relative inline-block">{pre && <span className="absolute bottom-[0.12em] left-full whitespace-nowrap ps-0 pl-2 text-[1.4rem] font-semibold text-white/75 lg:text-[1.7rem]">{pre}</span>}<span dir="ltr"><Count value={n} /></span></span></dd>
           </div>
         ))}
       </Reveal>
