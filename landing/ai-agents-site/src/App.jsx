@@ -131,7 +131,7 @@ const FILMS = {
       { t: 4.08, tag: 'הפעלה', he: 'מפעילים חמישה סוכנים', deploy: true },
       { t: 7.65, tag: 'שירות · לידים', he: 'אחד עונה ללקוחות, אחד מסנן לידים', work: ['support', 'leads'] },
       { t: 10.54, tag: 'נתונים · יומן · שיווק', he: 'אחרים מנתחים נתונים, קובעים פגישות ושולחים מיילים', work: ['data', 'schedule', 'mail'] },
-      { t: 12.7, tag: 'הושלם', he: 'הכול רץ לבד. אתם מתפנים לעיקר.', done: true },
+      { t: 12.7, tag: 'הושלם', he: 'הכול רץ לבד. אתם מתפנים לעיקר', done: true },
     ],
   },
   tall: {
@@ -144,7 +144,7 @@ const FILMS = {
       { t: 6.6, tag: 'סוכן נתונים', he: 'מנתח את הנתונים', work: ['data'] },
       { t: 7.2, tag: 'סוכן יומן', he: 'קובע פגישות ביומן', work: ['schedule'] },
       { t: 7.95, tag: 'סוכן שיווק', he: 'שולח את המיילים', work: ['mail'] },
-      { t: 8.75, tag: 'הושלם', he: 'הכול רץ לבד. אתם מתפנים לעיקר.', done: true },
+      { t: 8.75, tag: 'הושלם', he: 'הכול רץ לבד. אתם מתפנים לעיקר', done: true },
     ],
   },
 }
@@ -254,7 +254,7 @@ function TaskResult({ id }) {
       <div className="grid grid-cols-5 items-center gap-3 p-3">
         <div className="col-span-3">
           <p className="font-display text-lg font-semibold leading-tight">המבצע של החודש</p>
-          <p className="mt-1 text-[0.8rem] text-muted">השאירו פרטים וקבלו הצעה אישית.</p>
+          <p className="mt-1 text-[0.8rem] text-muted">השאירו פרטים וקבלו הצעה אישית</p>
           <span className="mt-2 inline-block rounded-full bg-accent px-3 py-1 text-[0.75rem] font-semibold text-white">להרשמה</span>
         </div>
         <div className="col-span-2 aspect-square overflow-hidden rounded-lg"><img src={IMG('p2')} alt="" className="h-full w-full object-cover" /></div>
@@ -281,7 +281,7 @@ function TaskResult({ id }) {
   return (
     <div className="space-y-2 rounded-xl border border-line bg-[#EFEAE2] p-3 text-[0.88rem]">
       <p className="max-w-[80%] rounded-xl rounded-tr-sm bg-card px-3 py-2">היי, הקורס מתאים גם למי שלא בא מהייטק?</p>
-      <p className="ms-auto max-w-[85%] rounded-xl rounded-tl-sm bg-[#D9FDD3] px-3 py-2">היי! הקורס בנוי גם למי שמגיע משיווק, מכירות או עסק עצמאי. השאר/י שם, ויועץ לימודים יחזור אלייך.</p>
+      <p className="ms-auto max-w-[85%] rounded-xl rounded-tl-sm bg-[#D9FDD3] px-3 py-2">היי! הקורס בנוי גם למי שמגיע משיווק, מכירות או עסק עצמאי. השאר/י שם, ויועץ לימודים יחזור אלייך</p>
     </div>
   )
 }
@@ -330,7 +330,7 @@ function TaskStudio() {
           <input id="task-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="או כתבו משימה משלכם..." className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-muted" />
           <button type="submit" aria-label="שליחת המשימה לסוכן" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent text-white transition-transform active:scale-95"><PaperPlaneRight size={20} weight="fill" className="-scale-x-100" /></button>
         </form>
-        <p className="mt-3 text-sm text-muted">הדגמה להמחשה. בקורס בונים סוכנים כאלה באמת, עם n8n, Make ומודלי שפה.</p>
+        <p className="mt-3 text-sm text-muted">הדגמה להמחשה. בקורס בונים סוכנים כאלה באמת, עם n8n, Make ומודלי שפה</p>
       </div>
 
       <div className={`stage lg:col-span-7 ${halted ? 'halt' : ''}`} aria-live="polite">
@@ -421,9 +421,9 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
     const val = (n) => (el.namedItem(n)?.value || '').trim()
     const mobile = val('mobile').replace(/\D/g, '')
     const errs = {}
-    if (val('name').length < 2) errs.name = 'נא למלא שם מלא.'
-    if (!/^0\d{8,9}$/.test(mobile)) errs.mobile = 'נא למלא מספר נייד תקין.'
-    if (!el.namedItem('consent_terms').checked) errs.terms = 'יש לאשר את מדיניות הפרטיות והתקנון.'
+    if (val('name').length < 2) errs.name = 'נא למלא שם מלא'
+    if (!/^0\d{8,9}$/.test(mobile)) errs.mobile = 'נא למלא מספר נייד תקין'
+    if (!el.namedItem('consent_terms').checked) errs.terms = 'יש לאשר את מדיניות הפרטיות והתקנון'
     setErrors(errs)
     if (Object.keys(errs).length) return
     setStatus('sending')
@@ -445,7 +445,7 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
       done()
     } catch {
       setStatus('idle')
-      setErrors({ form: `השליחה לא הצליחה. נסו שוב, או חייגו ${PHONE}.` })
+      setErrors({ form: `השליחה לא הצליחה. נסו שוב, או חייגו ${PHONE}` })
     }
   }
   if (status === 'sent') {
@@ -453,7 +453,7 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
       <div className="flex min-h-[16rem] flex-col items-center justify-center text-center" role="status">
         <CheckCircle size={56} weight="fill" className="text-ok" aria-hidden="true" />
         <h3 className="mt-4 text-2xl">קיבלנו את הפרטים</h3>
-        <p className="mt-1.5 text-lg text-muted">יועץ לימודים יחזור אליכם בהקדם.</p>
+        <p className="mt-1.5 text-lg text-muted">יועץ לימודים יחזור אליכם בהקדם</p>
       </div>
     )
   }
@@ -564,7 +564,7 @@ function Hero({ heroRef }) {
   )
   return (
     <section id="home" ref={heroRef} className={`relative overflow-hidden bg-bg pt-16 lg:h-[100svh] lg:max-h-[1000px] lg:min-h-[740px] lg:pt-0 ${!live && !reduceMotion ? 'halt' : ''}`}>
-      <p className="sr-only">סרטון: אדם בונה מערכת סוכני AI במחשב ומפעיל חמישה סוכנים, וכל אחד עושה עבודה אחרת: {AGENTS.map((a) => `${AGENT_NAMES[a.hue]} ${a.he}`).join(', ')}. בסוף הכול רץ לבד והוא מתפנה לעיקר.</p>
+      <p className="sr-only">סרטון: אדם בונה מערכת סוכני AI במחשב ומפעיל חמישה סוכנים, וכל אחד עושה עבודה אחרת: {AGENTS.map((a) => `${AGENT_NAMES[a.hue]} ${a.he}`).join(', ')}. בסוף הכול רץ לבד והוא מתפנה לעיקר</p>
 
       {/* The film, fading into the warm page on the side and bottom where the text sits */}
       <div className="relative aspect-[3/4] w-full sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto">
@@ -588,8 +588,8 @@ function Hero({ heroRef }) {
         {/* The pitch */}
         <div className="-mt-24 sm:-mt-20 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
           <div className="max-w-2xl">
-            <h1 className="text-[2.35rem] leading-[1.08] text-ink min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[4.2rem]"><span className="block">תגרמו ל־AI לעבוד בשבילכם.</span><span className="block text-[rgb(3_105_161)]">לא במקומכם.</span></h1>
-            <p className="mt-5 max-w-md text-lg text-muted sm:text-xl">קורס סוכני AI ואוטומציה. לומדים לבנות סוכנים שעונים ללקוחות, מסננים לידים ומפיקים דוחות, גם בלי רקע בתכנות. <span className="font-semibold text-ink">תעודת הסמכה ממשלתית.</span></p>
+            <h1 className="text-[2.35rem] leading-[1.08] text-ink min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[4.2rem]"><span className="block">תגרמו ל־AI לעבוד בשבילכם</span><span className="block text-[rgb(3_105_161)]">לא במקומכם</span></h1>
+            <p className="mt-5 max-w-md text-lg text-muted sm:text-xl">קורס סוכני AI ואוטומציה. לומדים לבנות סוכנים שעונים ללקוחות, מסננים לידים ומפיקים דוחות, גם בלי רקע בתכנות. <span className="font-semibold text-ink">תעודת הסמכה ממשלתית</span></p>
             <p className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-line bg-card px-4 py-2 font-display text-lg font-semibold"><CheckCircle size={22} weight="fill" className="shrink-0 text-ok" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
             <div className="mt-7 flex items-center gap-3">
               <a href="#quiz" className="btn btn-accent min-w-0 flex-1 !px-3 sm:flex-none sm:!px-6"><span className="sm:hidden">בדקו התאמה</span><span className="hidden sm:inline">בדקו התאמה ב־30 שניות</span><Arrow /></a>
@@ -745,16 +745,16 @@ const CHAT_AGENTS = [
   { hue: 'pink', name: AGENT_NAMES.pink, last: '3 מיילים מחכים לאישור' },
 ]
 const CHAT = [
-  { who: 'agent', text: 'בוקר טוב. 14 לידים חדשים נכנסו הלילה. סיווגתי אותם: 5 חמים, 6 פושרים ו־3 קרים.' },
+  { who: 'agent', text: 'בוקר טוב. 14 לידים חדשים נכנסו הלילה. סיווגתי אותם: 5 חמים, 6 פושרים ו־3 קרים' },
   { who: 'card', meta: 'מחכה לאישור שלכם', title: 'הודעת וואטסאפ ל־5 הלידים החמים', yes: 'שלח', no: 'ערוך קודם' },
   { who: 'me', text: 'נראה טוב, שלח' },
   { who: 'status', steps: ['שולח'] },
-  { who: 'agent', text: 'נשלח. שניים כבר ענו, וקבעתי להם שיחה למחר ב־10:00.' },
+  { who: 'agent', text: 'נשלח. שניים כבר ענו, וקבעתי להם שיחה למחר ב־10:00' },
   { who: 'me', text: 'מעולה. מה עם הדוח השבועי?' },
   { who: 'status', steps: ['בודק נתונים', 'חושב', 'מנסח'] },
   { who: 'agent', text: 'הדוח מוכן. רוב הלידים החמים הגיעו מהקמפיין בפייסבוק. לשלוח למנהל?' },
   { who: 'me', text: 'כן, שלח לי קודם' },
-  { who: 'agent', text: 'אצלכם במייל תוך דקה.' },
+  { who: 'agent', text: 'אצלכם במייל תוך דקה' },
 ]
 function AgentChat() {
   const { motion } = useContext(Motion)
@@ -833,8 +833,8 @@ function WhyNow() {
   return (
     <Scene tone="orange">
       <div className="page py-14 lg:py-24">
-        <Head split sub="ארגונים כבר מחפשים אנשים שיודעים לבנות סוכני AI ואוטומציות. מי שנכנס עכשיו מוביל את השינוי. מי שמחכה ירדוף אחריו.">
-          בזמן שאתם עושים את זה ידנית, מישהו אחר כבר בנה סוכן שעושה את זה.
+        <Head split sub="ארגונים כבר מחפשים אנשים שיודעים לבנות סוכני AI ואוטומציות. מי שנכנס עכשיו מוביל את השינוי. מי שמחכה ירדוף אחריו">
+          בזמן שאתם עושים את זה ידנית, מישהו אחר כבר בנה סוכן שעושה את זה
         </Head>
         <Reveal stagger className="mt-10 grid gap-4 lg:grid-cols-12">
           <div className="relative overflow-hidden rounded-[22px] border-2 border-dashed border-ink/15 p-5 pb-24 sm:p-7 sm:pb-24 lg:col-span-5">
@@ -858,13 +858,13 @@ function WhyNow() {
             <p className="text-sm font-semibold text-[rgb(var(--ct))]">עם סוכני AI</p>
             <h3 className="mt-1 text-2xl">היום שלכם, כשהידע אצלכם</h3>
             <div className="mt-4"><AgentChat /></div>
-            <p className="mt-4 text-lg">הלידים כבר מסווגים, הדוח כבר במייל, הלקוחות קיבלו מענה. <span className="font-semibold">ואתם? מתחילים מהקפה.</span></p>
+            <p className="mt-4 text-lg">הלידים כבר מסווגים, הדוח כבר במייל, הלקוחות קיבלו מענה. <span className="font-semibold">ואתם? מתחילים מהקפה</span></p>
           </div>
         </Reveal>
-        <p className="mt-3 text-sm text-muted">הדגמה להמחשה.</p>
+        <p className="mt-3 text-sm text-muted">הדגמה להמחשה</p>
         <Reveal className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
           <a href="#quiz" className="btn btn-accent w-full sm:w-auto">אני רוצה שהיום שלי ייראה ככה<Arrow /></a>
-          <p className="text-muted">משאירים פרטים, ויועץ לימודים חוזר אליכם.</p>
+          <p className="text-muted">משאירים פרטים, ויועץ לימודים חוזר אליכם</p>
         </Reveal>
       </div>
     </Scene>
@@ -876,8 +876,8 @@ function About() {
   return (
     <Scene tone="pink" id="about" peek={[['pink', 'left-6 lg:left-24']]}>
       <div className="page py-14 lg:py-24">
-        <Head split sub="משהו קורה, הסוכן מחליט מה לעשות, והכלים מבצעים. בקורס לוקחים בעיה אמיתית מעסק ובונים סוכן שפותר אותה.">
-          תנו משימה לסוכן. <span className="grad">ככה זה מרגיש כשהידע אצלכם.</span>
+        <Head split sub="משהו קורה, הסוכן מחליט מה לעשות, והכלים מבצעים. בקורס לוקחים בעיה אמיתית מעסק ובונים סוכן שפותר אותה">
+          תנו משימה לסוכן, <span className="grad">ככה זה מרגיש כשהידע אצלכם</span>
         </Head>
         <Reveal className="mt-10"><TaskStudio /></Reveal>
       </div>
@@ -911,7 +911,7 @@ function Projects() {
   return (
     <Scene tone="lime" id="projects" className="py-14 lg:py-24">
       <div className="page">
-        <Head split sub="לאורך הקורס בונים מערכות שעובדות באמת, מאפס, ויוצאים עם תיק עבודות.">פרויקטים אמיתיים. סוכנים שעובדים.</Head>
+        <Head split sub="לאורך הקורס בונים מערכות שעובדות באמת, מאפס, ויוצאים עם תיק עבודות">פרויקטים אמיתיים, סוכנים שעובדים</Head>
       </div>
       <Reveal as="ol" stagger className="no-bar mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 pt-2 sm:px-8 lg:mx-auto lg:grid lg:max-w-page lg:grid-cols-4 lg:overflow-visible">
         {PROJECTS.map(([title, text, en], i) => (
@@ -947,7 +947,7 @@ function Syllabus() {
     <Scene tone="orange" id="syllabus">
       <div className="page grid gap-10 py-14 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <div className="lg:col-span-4">
-          <Head sub="12 מודולים בשלושה שלבים: לימוד עיוני, תרגול מעשי ופרויקט גמר. כדי לקבל את התעודות צריך 80% נוכחות, להגיש מטלות ולעבור את המבחנים.">תוכנית <span className="grad">הלימודים</span></Head>
+          <Head sub="12 מודולים בשלושה שלבים: לימוד עיוני, תרגול מעשי ופרויקט גמר. כדי לקבל את התעודות צריך 80% נוכחות, להגיש מטלות ולעבור את המבחנים">תוכנית <span className="grad">הלימודים</span></Head>
           <div role="tablist" aria-label="שלבי הסילבוס" aria-orientation="vertical" onKeyDown={onKey} className="mt-8 flex flex-wrap gap-2 lg:flex-col">
             {PHASES.map((p, i) => (
               <button key={p.tab} id={`tab-${i}`} role="tab" type="button" aria-selected={tab === i} aria-controls="syllabus-panel" tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)}
@@ -1033,20 +1033,20 @@ function Faq() {
 const NEXT_STEPS = ['משאירים פרטים', 'יועץ לימודים חוזר אליכם', 'בודקים יחד התאמה ומסלול מימון']
 /* ---------------------------------------------------------------- What you get: everything in the course, as one stack */
 const VALUE = [
-  { Icon: Certificate, title: 'תעודת הסמכה ממשלתית', text: 'פיתוח פתרונות דיגיטליים לפרויקטים עסקיים, No-Code & AI.' },
-  { Icon: Certificate, title: 'תעודת בוגר Agents and Automation', text: 'מטעם היחידה ללימודי חוץ ומפעל הסייבר של אלתא מערכות.', logo: 'elta' },
-  { Icon: Briefcase, title: 'תיק עבודות של מערכות שעובדות', text: 'פרויקטים מעשיים ופרויקט גמר שאפשר להציג בראיון עבודה או ללקוח.' },
-  { Icon: UsersThree, title: 'חממת התעסוקה של היחידה', text: '80%+ השמה בחממת התעסוקה שמובילה היחידה.' },
-  { Icon: Wrench, title: 'הכלים שהשוק עובד איתם', text: 'ChatGPT, Claude, Gemini, Make ו-n8n, בעבודה על משימות אמיתיות.' },
-  { Icon: Laptop, title: 'לומדים אונליין, מכל מקום', text: 'לימודים בפיקוח, מכל מקום בארץ.' },
-  { Icon: ChatsCircle, title: 'שיחת ייעוץ והכוונה', text: 'לפני שמתחילים בודקים יחד התאמה ומסלול מימון.' },
+  { Icon: Certificate, title: 'תעודת הסמכה ממשלתית', text: 'פיתוח פתרונות דיגיטליים לפרויקטים עסקיים, No-Code & AI' },
+  { Icon: Certificate, title: 'תעודת בוגר Agents and Automation', text: 'מטעם היחידה ללימודי חוץ ומפעל הסייבר של אלתא מערכות', logo: 'elta' },
+  { Icon: Briefcase, title: 'תיק עבודות של מערכות שעובדות', text: 'פרויקטים מעשיים ופרויקט גמר שאפשר להציג בראיון עבודה או ללקוח' },
+  { Icon: UsersThree, title: 'חממת התעסוקה של היחידה', text: '80%+ השמה בחממת התעסוקה שמובילה היחידה' },
+  { Icon: Wrench, title: 'הכלים שהשוק עובד איתם', text: 'ChatGPT, Claude, Gemini, Make ו-n8n, בעבודה על משימות אמיתיות' },
+  { Icon: Laptop, title: 'לומדים אונליין, מכל מקום', text: 'לימודים בפיקוח, מכל מקום בארץ' },
+  { Icon: ChatsCircle, title: 'שיחת ייעוץ והכוונה', text: 'לפני שמתחילים בודקים יחד התאמה ומסלול מימון' },
 ]
 function Value() {
   return (
     <Scene tone="cyan" id="value">
       <div className="page grid gap-10 py-14 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <div className="lg:col-span-5">
-          <Head sub="לא רק שיעורים. כל מה שצריך כדי לצאת מהקורס עם מקצוע ביד.">מה מקבלים בקורס</Head>
+          <Head sub="לא רק שיעורים. כל מה שצריך כדי לצאת מהקורס עם מקצוע ביד">מה מקבלים בקורס</Head>
           <Reveal className="wipe mt-8 hidden lg:block">
             <div className="media aspect-[4/3]">
               <img src={IMG('m-grad')} alt="הסוכן עם כובע סיום, לצידו תעודה מגולגלת עם חותמת זהב" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
@@ -1068,7 +1068,7 @@ function Value() {
             ))}
           </Reveal>
           <Reveal className="mt-4 flex flex-col items-start gap-4 rounded-[22px] bg-accent/10 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <p className="text-xl font-semibold leading-snug">וכל זה, לזכאים, עם מימון של עד 90%.</p>
+            <p className="text-xl font-semibold leading-snug">וכל זה, לזכאים, עם מימון של עד 90%</p>
             <a href="#quiz" className="btn btn-accent w-full shrink-0 sm:w-auto">בדקו התאמה ומימון<Arrow /></a>
           </Reveal>
         </div>
@@ -1085,9 +1085,9 @@ const QUIZ = [
   { key: 'track', q: 'איזה מסלול מימון לבדוק?', options: ['פיקדון חיילים משוחררים', 'תוכנית השוברים', 'מילואימניקים', 'לא יודעים, תבדקו לי'] },
 ]
 const FIT = {
-  'שיווק או מכירות': 'אנשי שיווק ומכירות הם בדיוק הקהל שהקורס נבנה בשבילו.',
-  'פרילנס או ייעוץ': 'פרילנסרים ויועצים שרוצים להטמיע AI אצל לקוחות הם בדיוק הקהל שהקורס נבנה בשבילו.',
-  'יש לי עסק': 'בעלי עסקים הם בדיוק הקהל שהקורס נבנה בשבילו.',
+  'שיווק או מכירות': 'אנשי שיווק ומכירות הם בדיוק הקהל שהקורס נבנה בשבילו',
+  'פרילנס או ייעוץ': 'פרילנסרים ויועצים שרוצים להטמיע AI אצל לקוחות הם בדיוק הקהל שהקורס נבנה בשבילו',
+  'יש לי עסק': 'בעלי עסקים הם בדיוק הקהל שהקורס נבנה בשבילו',
 }
 function Quiz({ quizRef, id = 'quiz', place = 'quiz', closing = false }) {
   const [a, setA] = useState({})
@@ -1106,7 +1106,7 @@ function Quiz({ quizRef, id = 'quiz', place = 'quiz', closing = false }) {
       <div className="page grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-20">
         <Reveal className="flex flex-col">
           <h2 className="h2">{closing ? 'למדו לבנות AI, לפני שהשוק יתקדם בלעדיכם' : 'הקורס מתאים לכם? בדקו ב־30 שניות'}</h2>
-          <p className="mt-4 max-w-md text-lg text-muted">שלוש שאלות קצרות. יועץ לימודים יחזור אליכם עם תשובה מסודרת על התאמה ומימון.</p>
+          <p className="mt-4 max-w-md text-lg text-muted">שלוש שאלות קצרות. יועץ לימודים יחזור אליכם עם תשובה מסודרת על התאמה ומימון</p>
           <ol className="mt-7 flex max-w-md gap-2" aria-hidden="true">
             {[...QUIZ, { key: 'form' }].map((s, i) => <li key={s.key} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= step ? 'bg-accent' : 'bg-ink/10'}`} />)}
           </ol>
@@ -1158,8 +1158,8 @@ function Quiz({ quizRef, id = 'quiz', place = 'quiz', closing = false }) {
               <div className="fade-in">
                 {!sent && (
                   <div className="mb-5 rounded-2xl bg-surface p-4">
-                    <p className="font-semibold">{FIT[a.role] || 'הקורס פתוח לכל מי שעומד בתנאי הקבלה: יכולת בסיסית בעבודת מחשב ואנגלית ברמה בסיסית.'}</p>
-                    <p className="mt-1 text-muted">{route ? `השאירו פרטים, ויועץ לימודים יבדוק איתכם את ${route === 'מילואימניקים' ? 'המימון למילואימניקים' : route}.` : 'השאירו פרטים, ויועץ לימודים יבדוק איתכם איזה מסלול מימון מתאים לכם.'}</p>
+                    <p className="font-semibold">{FIT[a.role] || 'הקורס פתוח לכל מי שעומד בתנאי הקבלה: יכולת בסיסית בעבודת מחשב ואנגלית ברמה בסיסית'}</p>
+                    <p className="mt-1 text-muted">{route ? `השאירו פרטים, ויועץ לימודים יבדוק איתכם את ${route === 'מילואימניקים' ? 'המימון למילואימניקים' : route}` : 'השאירו פרטים, ויועץ לימודים יבדוק איתכם איזה מסלול מימון מתאים לכם'}</p>
                   </div>
                 )}
                 <LeadForm place={place} initialTrack={route} extra={{ role: a.role || '', goal: a.goal || '' }} onSent={() => setSent(true)} />
