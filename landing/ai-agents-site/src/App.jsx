@@ -182,7 +182,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pointermove', seen, { passive: true })
   window.addEventListener('pointerdown', seen, { passive: true })
 }
-function Bot({ hue = 'violet', mood = '', still = false, className = '' }) {
+function Bot({ hue = 'violet', mood = '', still = false, gear = '', className = '' }) {
   const { motion } = useContext(Motion)
   const ref = useRef(null)
   const visible = useOnScreen(ref, { rootMargin: '80px' })
@@ -210,15 +210,37 @@ function Bot({ hue = 'violet', mood = '', still = false, className = '' }) {
   const c = BOT[hue]
   return (
     <span className={`bot-wrap ${className}`} aria-hidden="true">
-      <svg ref={ref} viewBox="0 0 100 100" className={`bot ${mood ? `bot-${mood}` : ''}`} style={{ '--blink': `-${seed.toFixed(2)}s` }}>
+      <svg ref={ref} viewBox="0 0 100 100" overflow="visible" className={`bot ${mood ? `bot-${mood}` : ''}`} style={{ '--blink': `-${seed.toFixed(2)}s` }}>
         <g className="bot-body">
           <circle cx="27" cy="19" r="8" fill={c} /><circle cx="73" cy="19" r="8" fill={c} />
-          <ellipse cx="9" cy="60" rx="7" ry="10" fill={c} /><ellipse cx="91" cy="60" rx="7" ry="10" fill={c} />
+          {gear === 'voucher' && (
+            /* a voucher ticket held up in the right hand */
+            <g className="bot-ticket"><g transform="translate(4 -28) rotate(-10 95 37)">
+              <path d="M78 22 h30 a4 4 0 0 1 4 4 v6 a5 5 0 0 0 0 10 v6 a4 4 0 0 1 -4 4 h-30 a4 4 0 0 1 -4 -4 v-6 a5 5 0 0 0 0 -10 v-6 a4 4 0 0 1 4 -4z" fill="#fff" />
+              <path d="M85 25 v30" stroke="#1E2945" strokeWidth="1.6" strokeDasharray="3 3" opacity=".45" />
+              <text x="98.5" y="44" textAnchor="middle" fontSize="17" fontWeight="800" fill="#1E2945" fontFamily="Heebo, sans-serif">%</text>
+            </g></g>
+          )}
+          {gear !== 'beret' && <ellipse cx="9" cy="60" rx="7" ry="10" fill={c} />}
+          {gear === 'voucher'
+            ? <ellipse cx="93" cy="32" rx="7" ry="13" fill={c} transform="rotate(20 93 32)" />
+            : <ellipse cx="91" cy="60" rx="7" ry="10" fill={c} />}
           <rect x="10" y="14" width="80" height="80" rx="28" fill={c} />
           <g className="bot-eyes">
             <g className="bot-open" fill="#17141F"><rect className="bot-eye" x="33" y="40" width="10" height="22" rx="5" /><rect className="bot-eye" x="57" y="40" width="10" height="22" rx="5" /></g>
             <g className="bot-smile" fill="none" stroke="#17141F" strokeWidth="6.5" strokeLinecap="round"><path d="M31 57 q7 -13 14 0" /><path d="M55 57 q7 -13 14 0" /></g>
           </g>
+          {gear === 'beret' && (
+            /* soldier's beret, tilted, with a gold badge */
+            <g className="bot-beret">
+              <path d="M13 30 C8 14 30 1 58 1 C86 1 104 12 102 28 C101 37 93 41 88 35 C86 31 84 28 80 27 L20 31 C16 32 14 31.5 13 30z" fill="#55622F" />
+              <path d="M30 6 C46 1 70 2 86 10" fill="none" stroke="#6B7A3C" strokeWidth="3" strokeLinecap="round" opacity=".7" />
+              <path d="M13 30 C30 27 60 25 82 26 L82 30.5 C60 29.5 30 31 13.5 34z" fill="#3A4420" />
+              <circle cx="28" cy="20" r="5.6" fill="#E2B54A" stroke="#A97B1F" strokeWidth="1.4" />
+              <path d="M28 16.4 l1 2.3 2.4.2 -1.8 1.6.6 2.4 -2.2-1.3 -2.2 1.3.6-2.4 -1.8-1.6 2.4-.2z" fill="#7A5512" />
+            </g>
+          )}
+          {gear === 'beret' && <ellipse className="bot-salute" cx="9" cy="60" rx="7" ry="10" fill={c} stroke="#17141F" strokeOpacity=".18" strokeWidth="1.5" />}
         </g>
       </svg>
     </span>
@@ -1142,11 +1164,18 @@ function Quiz({ quizRef, id = 'quiz', place = 'quiz', closing = false }) {
                   <span dir="ltr" className="mt-1 self-start font-display text-[3.4rem] font-bold leading-none text-[#B6F06A] sm:text-[4.2rem]"><Count value="90%" /></span>
                   <span className="mt-2 text-lg font-bold leading-tight sm:text-xl">מימון בתוכנית השוברים</span>
                   <span className="mt-1 text-sm text-white/70">כולל מילואימניקים</span>
-                  <span className="mt-auto block pt-3.5" aria-hidden="true"><span className="relative block h-2 overflow-hidden rounded-full bg-white/15"><span className="meter-fill absolute inset-y-0 right-0 w-full rounded-full bg-[#B6F06A]" /></span></span>
+                  {/* the voucher agent rides the bar as it fills to 90%, sparks when it gets there */}
+                  <span className="relative mt-auto block pt-14" aria-hidden="true">
+                    <span className="meter-rider absolute bottom-2 w-12">
+                      <Bot hue="lime" mood="happy" gear="voucher" still className="w-full" />
+                      <span className="rider-spark absolute -top-1 left-0 h-2.5 w-2.5" /><span className="rider-spark absolute top-3 -left-2 h-2 w-2 [animation-delay:.15s]" /><span className="rider-spark absolute -top-3 left-6 h-1.5 w-1.5 [animation-delay:.3s]" />
+                    </span>
+                    <span className="relative block h-2 overflow-hidden rounded-full bg-white/15"><span className="meter-fill absolute inset-y-0 right-0 w-full rounded-full bg-[#B6F06A]" /></span>
+                  </span>
                 </div>
                 <div className="relative flex flex-col overflow-hidden rounded-[22px] bg-card p-4 shadow-[inset_0_0_0_2px_rgb(var(--c))] sm:p-5">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[rgb(var(--c)/0.14)] text-[rgb(var(--ct))]"><Certificate size={26} weight="duotone" aria-hidden="true" /></span>
-                  <span className="mt-3 font-display text-[2.1rem] font-bold leading-none text-[rgb(var(--ct))] sm:text-[2.6rem]">פיקדון</span>
+                  <Bot hue="violet" mood="happy" gear="beret" className="-mt-1 w-[4.6rem] sm:w-20" />
+                  <span className="mt-2 font-display text-[2.1rem] font-bold leading-none text-[rgb(var(--ct))] sm:text-[2.6rem]">פיקדון</span>
                   <span className="mt-2 text-lg font-bold leading-tight sm:text-xl">חיילים משוחררים</span>
                   <span className="mt-1 text-sm text-muted">הקורס מוכר לשימוש בכספי הפיקדון</span>
                 </div>
