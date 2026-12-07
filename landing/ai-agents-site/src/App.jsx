@@ -6,7 +6,7 @@ import {
 import { isLive, track } from './track.js'
 import {
   IMG, VID, LOGO, PHONE, PRIVACY_URL, TERMS_URL, NAV_LINKS, STATS, AUDIENCE, ADMISSION, CAPABILITIES,
-  PROJECTS, PHASES, ROLES, CERTS, TRACKS, FORM_TRACKS, FAQS,
+  PROJECTS, PHASES, ROLES, CERTS, FORM_TRACKS, FAQS,
 } from './data.js'
 
 const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1134,14 +1134,25 @@ function Quiz({ quizRef, id = 'quiz', place = 'quiz', closing = false }) {
               </div>
             </>
           ) : (
-            <ul className="mt-7 grid max-w-md gap-2.5">
-              {TRACKS.map((t) => (
-                <li key={t.id} className="flex items-center gap-3 rounded-2xl bg-card px-4 py-3">
-                  <span className="shrink-0 text-xl font-bold text-[rgb(var(--ct))]">{t.value}</span>
-                  <span className="text-muted">{t.name}</span>
-                </li>
-              ))}
-            </ul>
+            <>
+              {/* Two funding routes, shown as two strong cards: vouchers (dark, the big number) and the discharged soldiers' deposit */}
+              <div className="mt-7 grid max-w-md grid-cols-2 gap-3">
+                <div className="relative flex flex-col overflow-hidden rounded-[22px] bg-accent p-4 text-white sm:p-5">
+                  <span className="text-sm font-semibold text-white/75 sm:text-base">לזכאים, עד</span>
+                  <span dir="ltr" className="mt-1 self-start font-display text-[3.4rem] font-bold leading-none text-[#B6F06A] sm:text-[4.2rem]"><Count value="90%" /></span>
+                  <span className="mt-2 text-lg font-bold leading-tight sm:text-xl">מימון בתוכנית השוברים</span>
+                  <span className="mt-1 text-sm text-white/70">כולל מילואימניקים</span>
+                  <span className="mt-auto block pt-3.5" aria-hidden="true"><span className="relative block h-2 overflow-hidden rounded-full bg-white/15"><span className="meter-fill absolute inset-y-0 right-0 w-full rounded-full bg-[#B6F06A]" /></span></span>
+                </div>
+                <div className="relative flex flex-col overflow-hidden rounded-[22px] bg-card p-4 shadow-[inset_0_0_0_2px_rgb(var(--c))] sm:p-5">
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[rgb(var(--c)/0.14)] text-[rgb(var(--ct))]"><Certificate size={26} weight="duotone" aria-hidden="true" /></span>
+                  <span className="mt-3 font-display text-[2.1rem] font-bold leading-none text-[rgb(var(--ct))] sm:text-[2.6rem]">פיקדון</span>
+                  <span className="mt-2 text-lg font-bold leading-tight sm:text-xl">חיילים משוחררים</span>
+                  <span className="mt-1 text-sm text-muted">הקורס מוכר לשימוש בכספי הפיקדון</span>
+                </div>
+              </div>
+              <p className="mt-2.5 max-w-md text-sm text-muted">בכפוף לתנאי התוכניות, ואת המסלול המתאים בודקים יחד בשיחת הייעוץ</p>
+            </>
           )}
         </Reveal>
         <Reveal className="relative mt-12 lg:mt-14">
