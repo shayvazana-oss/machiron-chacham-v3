@@ -161,3 +161,8 @@
 @keyframes msg-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
 
 @media (prefers-reduced-motion: reduce) { .word > span, .heads .sub { transform: none; opacity: 1; transition: none; } .rv.wipe { clip-path: none; } .wipe .media > * { transform: none; } }
+
+/* Funding meter: fills to 90% from the right when the card comes on screen */
+.meter-fill { transform: scaleX(0); transform-origin: right; transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s; }
+.in .meter-fill { transform: scaleX(0.9); }
+@media (prefers-reduced-motion: reduce) { .meter-fill { transform: scaleX(0.9); transition: none; } }

@@ -1066,9 +1066,21 @@ function Value() {
               </li>
             ))}
           </Reveal>
-          <Reveal className="mt-4 flex flex-col items-start gap-4 rounded-[22px] bg-accent/10 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <p className="text-xl font-semibold leading-snug">וכל זה, לזכאים, עם מימון של עד 90%</p>
-            <a href="#quiz" className="btn btn-accent w-full shrink-0 sm:w-auto">בדקו התאמה ומימון<Arrow /></a>
+          {/* Funding, the strongest line on the page: a big counting number and a meter that fills to 90% */}
+          <Reveal className="relative mt-4 overflow-hidden rounded-[22px] bg-accent p-6 text-white sm:p-8">
+            <Bot hue="lime" mood="happy" still className="absolute -bottom-5 left-8 hidden w-24 sm:block" />
+            <p className="text-lg font-semibold text-white/80">וכל זה, לזכאים, כולל מילואימניקים</p>
+            <p className="mt-2 flex items-baseline gap-3 font-display leading-none">
+              <span className="text-2xl font-semibold text-white/80 sm:text-3xl">עד</span>
+              <span dir="ltr" className="text-[5.5rem] font-bold text-[#B6F06A] sm:text-[7rem]"><Count value="90%" /></span>
+              <span className="text-2xl font-semibold sm:text-3xl">מימון</span>
+            </p>
+            <div className="mt-5 max-w-md" aria-hidden="true">
+              <span className="relative block h-3 overflow-hidden rounded-full bg-white/15"><span className="meter-fill absolute inset-y-0 right-0 w-full rounded-full bg-[#B6F06A]" /></span>
+              <span className="mt-1.5 flex justify-between text-xs text-white/60"><span>0%</span><span>100%</span></span>
+            </div>
+            <p className="mt-3 text-white/70">בתוכנית השוברים, בכפוף לתנאי התוכנית</p>
+            <a href="#quiz" className="btn mt-6 w-full bg-white text-accent shadow-[0_10px_24px_-12px_rgb(0_0_0/0.5)] transition-transform hover:-translate-y-0.5 sm:w-auto">בדקו התאמה ומימון<Arrow /></a>
           </Reveal>
         </div>
       </div>
