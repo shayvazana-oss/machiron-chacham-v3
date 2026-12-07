@@ -109,17 +109,29 @@ img.seal{display:block;height:auto}
 .ov .peek{position:absolute;left:12mm;bottom:114mm;width:31mm;z-index:3}
 
 /* ================= STAGES (shared header) ================= */
-.stage .band{position:relative;height:90mm;background:var(--c);color:var(--on);padding:15mm 16mm 0}
-.stage .band .net{inset:0;width:210mm;height:90mm}
-.stage .band .k{position:relative;font-size:9pt;font-weight:700;display:flex;gap:3mm;align-items:center}
-.stage .band .k .pill{background:rgba(255,255,255,.22);padding:.8mm 3mm;border-radius:10mm}
-.stage .band.dark .k .pill{background:rgba(30,41,69,.12)}
-.stage .band h2{position:relative;font-size:40pt;font-weight:900;margin-top:5mm;line-height:1}
-.stage .band .en{position:relative;font-size:13pt;font-weight:500;opacity:.8;margin-top:2.5mm;text-align:right}
-.stage .band .meta{position:absolute;bottom:9mm;right:16mm;font-size:9.5pt;font-weight:700}
-.stage .band .num{position:absolute;left:12mm;top:2mm;font-size:130pt;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:.6mm rgba(255,255,255,.42)}
-.stage .band.dark .num{-webkit-text-stroke-color:rgba(30,41,69,.25)}
-.stage .band .bot{position:absolute;left:66mm;bottom:-13mm;width:38mm;filter:drop-shadow(0 2mm 2mm rgba(0,0,0,.2));z-index:3}
+.stage .band{position:relative;height:90mm;color:#fff;padding:13mm 16mm 0;background:
+  radial-gradient(110mm 80mm at 40% 115%,color-mix(in srgb,var(--g) 72%,transparent),transparent 70%),
+  radial-gradient(70mm 50mm at 100% -10%,color-mix(in srgb,var(--g) 20%,transparent),transparent 70%),
+  var(--deep)}
+.stage .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.8mm;background:linear-gradient(to left,transparent,var(--g) 25%,var(--g) 75%,transparent)}
+.stage .band .orb{position:absolute;inset:0;width:210mm;height:90mm}
+.stage .band .num{position:absolute;left:11mm;top:0;font-size:150pt;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--g);text-shadow:0 0 14mm color-mix(in srgb,var(--g) 50%,transparent)}
+.steps{position:relative;list-style:none;display:flex;align-items:center;font-size:7.6pt;font-weight:700;color:rgba(255,255,255,.5)}
+.steps li{position:relative;display:flex;align-items:center;gap:1.5mm;padding:.9mm 3.2mm;border-radius:10mm;border:.3mm solid rgba(255,255,255,.22);white-space:nowrap}
+.steps li + li{margin-inline-start:5mm}
+.steps li + li::before{content:"";position:absolute;left:100%;top:50%;width:5mm;height:.3mm;background:rgba(255,255,255,.25)}
+.steps li i{font-style:normal;font-weight:900}
+.steps li.done{color:#fff;border-color:color-mix(in srgb,var(--g) 65%,transparent)}
+.steps li.done + li::before{background:var(--g)}
+.steps li.on{background:var(--g);border-color:var(--g);color:var(--deep);box-shadow:0 0 6mm color-mix(in srgb,var(--g) 60%,transparent)}
+.stage .band h2{position:relative;font-size:46pt;font-weight:900;margin-top:8mm;line-height:.98;letter-spacing:-.015em}
+.stage .band .en{position:relative;font-size:9.5pt;font-weight:700;letter-spacing:.18em;color:var(--g);margin-top:3.5mm;text-align:right}
+.stage .band .en::before{content:"";display:inline-block;width:11mm;height:.45mm;background:var(--g);vertical-align:middle;margin-right:3mm}
+.stage .band .meta{position:absolute;bottom:8.5mm;right:16mm;display:flex;align-items:center;gap:3.5mm;font-size:9.5pt;font-weight:700;color:rgba(255,255,255,.85)}
+.stage .band .meta b{font-size:15pt;font-weight:900;color:var(--g);margin-inline-end:-1.5mm}
+.stage .band .meta .mm{display:flex;gap:1.2mm;direction:ltr}
+.stage .band .meta .mm i{font-style:normal;font-size:7.5pt;font-weight:800;width:6.6mm;height:6.6mm;border-radius:2mm;border:.3mm solid color-mix(in srgb,var(--g) 65%,transparent);color:var(--g);display:grid;place-items:center}
+.stage .band .bot{position:absolute;left:66mm;bottom:-13mm;width:38mm;filter:drop-shadow(0 0 6mm color-mix(in srgb,var(--g) 65%,transparent));z-index:3}
 .ui{position:absolute;left:12mm;bottom:-16mm;width:56mm;background:#fff;color:var(--ink);border-radius:4mm;box-shadow:0 3mm 8mm rgba(20,25,45,.22),0 0 0 .3mm rgba(0,0,0,.05);padding:3.2mm 3.5mm;z-index:4;font-size:7.8pt;line-height:1.4}
 .ui .hd{display:flex;align-items:center;gap:1.6mm;font-weight:800;font-size:7.5pt;color:var(--muted);margin-bottom:2mm}
 .ui .hd .spark{color:var(--cd)}
@@ -387,13 +399,13 @@ img.seal{display:block;height:auto}
 
 <!-- ============ 3. STAGE 1: a chat ============ -->
 <section class="page stage" style="--c:var(--violet);--cd:var(--violet-d);--on:#fff">
-  <div class="band">
-    <svg class="net" data-net="band" viewBox="0 0 210 90"></svg>
+  <div class="band" style="--g:#9B7DFF">
+    <svg class="orb" data-orb="1" viewBox="0 0 210 90"></svg>
     <div class="num ltr">01</div>
-    <div class="k"><span class="pill">שלב 1 מתוך 3</span></div>
+    <ol class="steps"><li class="on"><i>01</i>יסודות</li><li><i>02</i>דאטה ואוטומציה</li><li><i>03</i>הטמעה וגמר</li></ol>
     <h2>יסודות</h2>
-    <div class="en ltr">Foundations</div>
-    <div class="meta">4 מודולים · 01–04</div>
+    <div class="en ltr">FOUNDATIONS</div>
+    <div class="meta"><b>4</b>מודולים<span class="mm"><i>01</i><i>02</i><i>03</i><i>04</i></span></div>
     <img class="bot" src="assets/wave-violet.png" alt="">
     <div class="ui">
       <div class="hd"><span class="spark"></span>פרומפט</div>
@@ -414,13 +426,13 @@ img.seal{display:block;height:auto}
 
 <!-- ============ 4. STAGE 2: a workflow ============ -->
 <section class="page stage" style="--c:var(--cyan-d);--cd:var(--cyan-d);--on:#fff">
-  <div class="band">
-    <svg class="net" data-net="band" viewBox="0 0 210 90"></svg>
+  <div class="band" style="--g:#38BDF8">
+    <svg class="orb" data-orb="2" viewBox="0 0 210 90"></svg>
     <div class="num ltr">02</div>
-    <div class="k"><span class="pill">שלב 2 מתוך 3</span></div>
+    <ol class="steps"><li class="done"><i>01</i>יסודות</li><li class="on"><i>02</i>דאטה ואוטומציה</li><li><i>03</i>הטמעה וגמר</li></ol>
     <h2>דאטה ואוטומציה</h2>
-    <div class="en ltr">Data &amp; Automation</div>
-    <div class="meta">5 מודולים · 05–09</div>
+    <div class="en ltr">DATA &amp; AUTOMATION</div>
+    <div class="meta"><b>5</b>מודולים<span class="mm"><i>05</i><i>06</i><i>07</i><i>08</i><i>09</i></span></div>
     <img class="bot" src="assets/bot-cyan.png" alt="">
     <div class="ui">
       <div class="hd"><span class="spark"></span>תרחיש אוטומציה<span class="live">רץ</span></div>
@@ -441,13 +453,13 @@ img.seal{display:block;height:auto}
 
 <!-- ============ 5. STAGE 3: a launch ============ -->
 <section class="page stage" style="--c:var(--lime);--cd:var(--lime-d);--on:var(--navy)">
-  <div class="band dark">
-    <svg class="net" data-net="band" data-dark="1" viewBox="0 0 210 90"></svg>
+  <div class="band" style="--g:#B6F06A">
+    <svg class="orb" data-orb="3" viewBox="0 0 210 90"></svg>
     <div class="num ltr">03</div>
-    <div class="k"><span class="pill">שלב 3 מתוך 3</span></div>
+    <ol class="steps"><li class="done"><i>01</i>יסודות</li><li class="done"><i>02</i>דאטה ואוטומציה</li><li class="on"><i>03</i>הטמעה וגמר</li></ol>
     <h2>הטמעה<br>ופרויקט גמר</h2>
-    <div class="en ltr">Deploy &amp; Capstone</div>
-    <div class="meta">3 מודולים · 10–12</div>
+    <div class="en ltr">DEPLOY &amp; CAPSTONE</div>
+    <div class="meta"><b>3</b>מודולים<span class="mm"><i>10</i><i>11</i><i>12</i></span></div>
     <img class="bot" src="assets/wave-lime.png" alt="">
     <div class="ui">
       <div class="hd"><span class="spark"></span>בדיקות לפני עלייה<span class="live">באוויר</span></div>
@@ -616,6 +628,19 @@ document.querySelectorAll('svg[data-links]').forEach(svg=>{
   svg.innerHTML=s;
 });
 
+/* stage headers: orbits around the stage's agent */
+document.querySelectorAll('svg[data-orb]').forEach(svg=>{
+  const g=getComputedStyle(svg).getPropertyValue('--g').trim(), cx=85, cy=84, k=+svg.dataset.orb;
+  const P=(r,a)=>[cx+r*Math.cos(a*Math.PI/180), cy+r*Math.sin(a*Math.PI/180)];
+  const arc=(r,a,b)=>{const [x1,y1]=P(r,a),[x2,y2]=P(r,b);return `M${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 0 1 ${x2.toFixed(2)},${y2.toFixed(2)}`};
+  let s='';
+  [[27,.55,''],[42,.4,'1.2 1.6'],[58,.28,''],[76,.16,'.6 2']].forEach(([r,o,d])=>{s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${g}" stroke-opacity="${o}" stroke-width=".3"${d?` stroke-dasharray="${d}"`:''}/>`});
+  s+=`<path d="${arc(58,192,226)}" stroke="${g}" stroke-width="1" stroke-linecap="round" fill="none"/>`;
+  s+=`<path d="${arc(27,285,330)}" stroke="#fff" stroke-opacity=".8" stroke-width=".7" stroke-linecap="round" fill="none"/>`;
+  const dots=[[27,208,'#fff'],[42,196,g],[42,335,'#fff'],[58,345,g],[76,200,'#fff']];
+  dots.forEach(([r,a,c])=>{const [x,y]=P(r,a);s+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.6" fill="${c}" opacity=".22"/><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1" fill="${c}"/>`});
+  svg.innerHTML=s;
+});
 </script>
 </body>
 </html>
