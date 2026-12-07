@@ -1034,11 +1034,11 @@ const NEXT_STEPS = ['משאירים פרטים', 'יועץ לימודים חוז
 /* ---------------------------------------------------------------- What you get: everything in the course, as one stack */
 const VALUE = [
   { Icon: Certificate, title: 'תעודת הסמכה ממשלתית', text: 'פיתוח פתרונות דיגיטליים לפרויקטים עסקיים, No-Code & AI' },
-  { Icon: Certificate, title: 'תעודת בוגר Agents and Automation', text: 'מטעם היחידה ללימודי חוץ ומפעל הסייבר של אלתא מערכות', logo: 'elta' },
+  { Icon: Certificate, title: 'תעודת בוגר Agents and Automation', text: 'מטעם היחידה ללימודי חוץ' },
   { Icon: Briefcase, title: 'תיק עבודות של מערכות שעובדות', text: 'פרויקטים מעשיים ופרויקט גמר שאפשר להציג בראיון עבודה או ללקוח' },
   { Icon: UsersThree, title: 'חממת התעסוקה של היחידה', text: '80%+ השמה בחממת התעסוקה שמובילה היחידה' },
   { Icon: Wrench, title: 'הכלים שהשוק עובד איתם', text: 'ChatGPT, Claude, Gemini, Make ו-n8n, בעבודה על משימות אמיתיות' },
-  { Icon: Laptop, title: 'לומדים אונליין, מכל מקום', text: 'לימודים בפיקוח, מכל מקום בארץ' },
+  { Icon: Laptop, title: 'לומדים אונליין, מכל מקום', text: 'לימודים מכל מקום בארץ' },
   { Icon: ChatsCircle, title: 'שיחת ייעוץ והכוונה', text: 'לפני שמתחילים בודקים יחד התאמה ומסלול מימון' },
 ]
 function Value() {
@@ -1062,7 +1062,6 @@ function Value() {
                   <h3 className="text-lg leading-snug sm:text-xl">{v.title}</h3>
                   <p className="mt-0.5 text-muted">{v.text}</p>
                 </div>
-                {v.logo && <img src={LOGO(v.logo)} alt="אלתא מערכות" loading="lazy" className="hidden h-10 w-auto shrink-0 sm:block" />}
                 <CheckCircle size={24} weight="fill" className="shrink-0 text-ok" aria-hidden="true" />
               </li>
             ))}
@@ -1218,7 +1217,7 @@ function Footer() {
   return (
     <footer>
       <div className="page flex flex-wrap items-center justify-between gap-4 pb-28 pt-6 text-[0.94rem] text-muted md:pb-8">
-        <span>© היחידה ללימודי חוץ, בשיתוף מפעל הסייבר של אלתא מערכות</span>
+        <span>© היחידה ללימודי חוץ</span>
         <span className="flex gap-6">
           <a className="transition-colors hover:text-ink" href={PRIVACY_URL} target="_blank" rel="noopener">מדיניות פרטיות</a>
           <a className="transition-colors hover:text-ink" href={TERMS_URL} target="_blank" rel="noopener">תקנון</a>
