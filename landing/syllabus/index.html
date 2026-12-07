@@ -1,0 +1,303 @@
+<title>סילבוס סוכני AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a course syllabus that leads read and advisors send
+   IDEA a transit map of the course: twelve modules are stations on one line, each stage a coloured segment run by one agent
+   PICTURE the route across the navy cover band: three coloured segments, twelve numbered stations, an agent at each stage
+   COLOUR warm off-white ground, white panels, navy #1E2945 for the cover and actions, violet / sky / orange for the three stages, lime for funding
+   TYPE Heebo 800 for display, Heebo 400–600 for text (the site's face)
+   LAYOUT laptop: navy cover with title and facts above the full-width route, then stage panels in three columns; phone: everything stacks, the route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#F5F4F1,#12141c);--card:light-dark(#fff,#1b1e29);--ink:light-dark(#1C1B22,#eceaf3);--muted:light-dark(#62606a,#a8a6b4);--line:light-dark(#E5E2DC,#2c3040);--navy:#1E2945;--v:#7C5CF5;--s:#0EA5E9;--o:#F97316;--lime:#B6F06A;--ok:light-dark(#138A4B,#4ADE80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Heebo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.cover{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(36px,5vw,64px))}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:600;color:#cfd6ea}
+.brand b{color:#fff;font-weight:800;font-size:19px}
+.top{display:grid;gap:28px;margin-top:clamp(28px,4vw,48px);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}
+h1{font-size:clamp(40px,6.4vw,76px);font-weight:800}
+.en{margin-top:10px;color:#b9c3dd;font-weight:500;direction:ltr;text-align:right}
+.lead{margin-top:18px;font-size:clamp(18px,1.8vw,21px);color:#e3e7f3;max-width:34ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fact{background:rgb(255 255 255/.08);border-radius:16px;padding:14px 16px}
+.fact b{display:block;font-size:clamp(28px,3.2vw,38px);font-weight:800;line-height:1}
+.fact span{color:#cfd6ea;font-size:15px}
+.fact.wide{grid-column:span 2;display:flex;align-items:center;gap:12px}
+.fact.wide b{font-size:20px;line-height:1.3}
+/* the route */
+.route{margin-top:clamp(36px,5vw,56px);padding-top:70px}
+.track{display:flex;gap:6px}
+.seg{position:relative;flex:var(--n) 1 0}
+.seg .bar{height:10px;border-radius:99px;background:var(--c)}
+.seg .stage{position:absolute;bottom:calc(100% + 26px);right:0;display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;white-space:nowrap}
+.seg .stage small{display:block;font-weight:500;font-size:13px;color:#b9c3dd;direction:ltr;text-align:right}
+.seg .bot{width:46px;flex:none}
+.stops{position:absolute;inset:-12px 0 auto 0;display:flex;justify-content:space-around}
+.stop{display:grid;justify-items:center;gap:8px}
+.stop i{width:34px;height:34px;border-radius:50%;background:var(--navy);border:4px solid var(--c);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.stop span{font-size:13px;color:#cfd6ea;text-align:center;max-width:11ch;line-height:1.3}
+.goal{display:flex;justify-content:flex-start;margin-top:64px;color:#cfd6ea;font-size:15px}
+/* sections */
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+.intro{margin-top:10px;color:var(--muted);font-size:18px;max-width:60ch}
+.grid{display:grid;gap:14px;margin-top:28px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;break-inside:avoid}
+.card h3{font-size:20px;font-weight:600}
+.card p{color:var(--muted);margin-top:6px}
+.tag{direction:ltr;text-align:right;font-size:13px;font-weight:600;color:var(--c,var(--navy))}
+:root .tag{color:color-mix(in srgb,var(--c,#1E2945) 80%,var(--ink))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:inset 0 6px 0 var(--c)}
+.phead{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.phead .bot{width:52px;flex:none}
+.phead h3{font-size:24px;font-weight:800}
+.phead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-size:13px;font-weight:500}
+.mods{list-style:none;margin:0;padding:0}
+.mod{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.mod:last-child{border-bottom:0;padding-bottom:0}
+.num{width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
+.mod h4{margin:0;font-size:18px;line-height:1.3}
+.mod p{color:var(--muted);margin-top:4px;font-size:15.5px}
+.proj{display:flex;flex-direction:column;gap:6px}
+.proj .n{font-weight:800;font-size:15px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:600}
+.chip.ltr{direction:ltr}
+.check{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.check li{display:flex;gap:12px;align-items:flex-start}
+.check li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.fund{background:var(--navy);color:#fff;border-radius:26px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.big{display:flex;align-items:baseline;gap:12px;margin-top:6px;font-weight:800;line-height:1}
+.big b{font-size:clamp(76px,10vw,124px);color:var(--lime);direction:ltr}
+.big span{font-size:clamp(22px,2.6vw,30px);color:#dfe4f2}
+.meter{margin-top:18px;height:12px;border-radius:99px;background:rgb(255 255 255/.15);overflow:hidden;max-width:420px}
+.meter i{display:block;height:100%;width:90%;margin-inline-start:0;background:var(--lime);border-radius:99px}
+.fund .opt{background:rgb(255 255 255/.08);border-radius:18px;padding:18px}
+.fund .opt+.opt{margin-top:12px}
+.fund .opt b{font-size:22px}
+.fund .opt p{color:#cfd6ea;margin-top:4px}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.phone{direction:ltr;font-size:clamp(34px,4.4vw,52px);font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .phone{color:#fff}}
+:root[data-theme=dark] .phone{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:18px;border-radius:16px;padding:15px 24px}
+.note{margin-top:28px;color:var(--muted);font-size:14px}
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ .route{padding-top:0}
+ .track{flex-direction:column;gap:22px}
+ .seg{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:18px}
+ .seg .bar{width:10px;height:auto;grid-row:1/3}
+ .seg .stage{position:static;grid-column:2;margin-bottom:8px}
+ .stops{position:static;grid-column:2;flex-direction:column;gap:10px}
+ .stop{grid-template-columns:34px minmax(0,1fr);justify-items:start;align-items:center;gap:12px}
+ .stop i{margin-inline-start:-40px}
+ .stop span{max-width:none;text-align:start;font-size:15px}
+ .goal{margin-top:20px}
+ .fund{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){.g4,.g2{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+ @page{margin:36px 40px}
+ body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .band{padding-block:22px}
+ .cover{border-radius:20px;padding:32px 36px}
+ .panel,.card,.fund,.mod{break-inside:avoid}
+ #path,#projects{break-before:page}
+}</style>
+
+<header class="band cover">
+  <div class="wrap">
+    <div class="brand"><b>היחידה ללימודי חוץ</b><span>סילבוס הקורס</span></div>
+    <div class="top">
+      <div>
+        <h1>סוכני AI ואוטומציה</h1>
+        <p class="en">AI Agent &amp; Automation Specialist</p>
+        <p class="lead">תוכנית מעשית לבניית סוכני AI ואוטומציות עסקיות, מהיסודות ועד פרויקט גמר שעובד באמת</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>160</b><span>שעות אקדמיות</span></div>
+        <div class="fact"><b>12</b><span>מודולים</span></div>
+        <div class="fact"><b>8</b><span>פרויקטים מעשיים</span></div>
+        <div class="fact"><b>80%+</b><span>השמה בחממת התעסוקה של היחידה</span></div>
+        <div class="fact wide"><b>תעודת הסמכה ממשלתית · לימודים אונליין מכל מקום בארץ</b></div>
+      </div>
+    </div>
+    <div class="route" id="route" aria-label="מסלול הלימודים: 12 מודולים בשלושה שלבים"></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>מה תדעו לבנות בסוף הקורס</h2>
+    <p class="intro">לא עוד היכרות עם כלים. בונים מערכות שעובדות לבד, מחוברות לעסק ואפשר לסמוך עליהן</p>
+    <div class="grid g4" id="caps"></div>
+  </div>
+</section>
+
+<section class="band" id="path">
+  <div class="wrap">
+    <h2>תוכנית הלימודים</h2>
+    <p class="intro">12 מודולים בשלושה שלבים: לימוד עיוני, תרגול מעשי ופרויקט גמר</p>
+    <div class="grid g3" id="phases"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>8 פרויקטים מעשיים</h2>
+    <p class="intro">לאורך הקורס בונים מערכות שעובדות באמת, מאפס, ויוצאים עם תיק עבודות</p>
+    <div class="grid g4" id="projs"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>הכלים שעובדים איתם</h2>
+    <div class="chips">
+      <span class="chip ltr">ChatGPT</span><span class="chip ltr">Claude</span><span class="chip ltr">Gemini</span><span class="chip ltr">Make</span><span class="chip ltr">n8n</span><span class="chip">API ו-JSON</span><span class="chip">CRM ומערכות דיוור</span><span class="chip">כלי BI ולוחות בקרה</span><span class="chip ltr">Vibe Coding</span>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid g2" style="margin-top:0">
+    <div class="card">
+      <h2 style="font-size:clamp(26px,3vw,34px)">מסיימים עם שתי תעודות</h2>
+      <ul class="check">
+        <li><span><b>תעודת הסמכה ממשלתית</b><br><span style="color:var(--muted)">פיתוח פתרונות דיגיטליים לפרויקטים עסקיים, No-Code &amp; AI</span></span></li>
+        <li><span><b>תעודת בוגר Agents and Automation</b><br><span style="color:var(--muted)">מטעם היחידה ללימודי חוץ</span></span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 style="font-size:clamp(26px,3vw,34px)">מה נדרש כדי לקבל אותן</h2>
+      <ul class="check">
+        <li>נוכחות של 80% מהשיעורים לפחות</li>
+        <li>הגשת התרגולים והמטלות השוטפות</li>
+        <li>מעבר המבחנים ופרויקטי הסיום</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 style="font-size:clamp(26px,3vw,34px)">למי הקורס מתאים</h2>
+      <ul class="check">
+        <li>אנשי שיווק ומכירות</li>
+        <li>פרילנסרים שרוצים להתמחות בהטמעת AI בארגונים</li>
+        <li>יועצים עסקיים</li>
+        <li>בעלי עסקים</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 style="font-size:clamp(26px,3vw,34px)">תנאי קבלה</h2>
+      <ul class="check">
+        <li>ראיון אישי או ייעוץ להכוונה מקצועית</li>
+        <li>יכולת בסיסית בעבודת מחשב</li>
+        <li>היכרות עם אנגלית ברמה בסיסית</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>לאן ממשיכים אחרי הקורס</h2>
+    <p class="intro">לתפקיד בארגון בינוני או גדול, או לעבודה עצמאית: להטמיע AI ואוטומציה אצל לקוחות</p>
+    <div class="chips" id="roles"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap fund">
+    <div>
+      <p style="font-size:19px;font-weight:600;color:#dfe4f2">לזכאים, כולל מילואימניקים</p>
+      <p class="big"><span>עד</span><b>90%</b><span>מימון</span></p>
+      <div class="meter" aria-hidden="true"><i></i></div>
+      <p style="margin-top:12px;color:#cfd6ea">בתוכנית השוברים, בכפוף לתנאי התוכנית</p>
+    </div>
+    <div>
+      <div class="opt"><b>תוכנית השוברים</b><p>לזכאים, כולל משרתי מילואים, מימון של עד 90%</p></div>
+      <div class="opt"><b>פיקדון חיילים משוחררים</b><p>הקורס מוכר לשימוש בכספי הפיקדון</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="end">
+      <div>
+        <h2>רוצים לבדוק התאמה ומימון?</h2>
+        <p class="intro">יועץ לימודים יעבור איתכם על התוכנית ויבדוק את מסלול המימון המתאים לכם</p>
+      </div>
+      <div style="display:grid;gap:12px;justify-items:start">
+        <span class="phone">*3068</span>
+        <a class="btn" href="https://ai-agent-specialist-preview.netlify.app/#quiz">לבדיקת התאמה ←</a>
+      </div>
+    </div>
+    <p class="note">החלוקה לשלושה שלבים נועדה לנוחות הקריאה. היחידה ללימודי חוץ</p>
+  </div>
+</footer>
+
+<script>
+{
+const BOT = (c) => `<svg class="bot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="27" cy="19" r="8" fill="${c}"/><circle cx="73" cy="19" r="8" fill="${c}"/><ellipse cx="9" cy="60" rx="7" ry="10" fill="${c}"/><ellipse cx="91" cy="60" rx="7" ry="10" fill="${c}"/><rect x="10" y="14" width="80" height="80" rx="28" fill="${c}"/><rect x="33" y="40" width="10" height="22" rx="5" fill="#17141F"/><rect x="57" y="40" width="10" height="22" rx="5" fill="#17141F"/></svg>`
+const PHASES = [
+  { name: 'יסודות', en: 'Foundations', c: '#7C5CF5', mods: [
+    ['מבוא לעולם הפתרונות הדיגיטליים ו-NoCode', 'מה זה בכלל פתרון דיגיטלי, למה עסקים רצים לאוטומציה, ואיך בונים מערכת חכמה בלי לכתוב קוד כבד', 'No-Code Fundamentals', 'מבוא ו-NoCode'],
+    ['אפיון תהליכים ופתרונות דיגיטליים', 'מבינים מה העסק באמת צריך, והופכים תהליך מבולגן לתוכנית עבודה שאפשר לבנות ממנה', 'Process Design', 'אפיון תהליכים'],
+    ['הנדסת פרומפטים ועבודה עם מודלי שפה גדולים', 'איך מבקשים מ-Gemini, מ-ChatGPT ומ-Claude בדיוק את מה שצריך, ומקבלים תוצאה טובה שוב ושוב', 'Prompt Engineering · LLMs', 'הנדסת פרומפטים'],
+    ['בניית יישומים ודפי נחיתה', 'מרעיון לדף נחיתה, לממשק או לאפליקציה שנראים מקצועי ועובדים', 'Apps & Landing Pages', 'יישומים ודפי נחיתה'],
+  ]},
+  { name: 'דאטה ואוטומציה', en: 'Data & Automation', c: '#0EA5E9', mods: [
+    ['יצירת תוכן ומחקר נתונים באמצעות AI', 'כותבים תוכן שיווקי ותפעולי, חוקרים נתונים ובונים דוחות BI ולוחות בקרה', 'AI Content & Research', 'תוכן ומחקר'],
+    ['מחקר וניתוח נתונים באמצעות כלי AI', 'מנתחים נתונים, מזהים דפוסים ומוציאים מסקנות שאפשר לפעול לפיהן', 'AI Data Analysis · BI', 'ניתוח נתונים'],
+    ['בניית תרחישי אוטומציה ב-Make וב-n8n', 'מחברים כלים וטריגרים לתהליכים שרצים לבד ברקע, בלי שמישהו נוגע בהם', 'Workflows · Make · n8n', 'אוטומציה ב-Make ו-n8n'],
+    ["שילוב סוכן AI או צ'אטבוט בתהליך אוטומטי", 'משלבים סוכן שמגיב, מנתח ומחליט, ומעבירים מידע בין מערכות עם API ו-JSON', 'AI Agents · API · JSON', 'סוכן AI בתהליך'],
+    ['חיבור מערכות עסקיות חיצוניות', 'ה-CRM, הדיוור, הטפסים והניהול מדברים זה עם זה. בלי כפילויות ובלי להקליד פעמיים', 'CRM & Integrations', 'חיבור מערכות'],
+  ]},
+  { name: 'הטמעה ופרויקט גמר', en: 'Deploy & Capstone', c: '#F97316', mods: [
+    ['Data Validation ואבטחת מידע בסיסית', 'שומרים על נתונים תקינים ומאובטחים: פרטיות, הרשאות, בדיקות קלט ועבודה נכונה עם מידע', 'Data Validation · Security', 'אבטחת מידע'],
+    ['היכרות עם פלטפורמות מתקדמות, Vibe Coding', 'סביבות פיתוח מהירות: מנסים רעיון, בונים מהר ומשפרים תוך כדי עבודה', 'Vibe Coding', 'Vibe Coding'],
+    ['פרויקט גמר', 'בונים מוצר אמיתי שמחבר אפיון, תוכן, דאטה, אוטומציה וממשק, ומציגים אותו בדמו', 'Capstone Project', 'פרויקט גמר'],
+  ]},
+]
+const CAPS = [
+  ['סוכנים שעובדים לבד', 'AI Agents', 'בונים סוכן שמקבל משימה, אוסף את המידע, מפעיל את הכלים הנכונים ומחליט מה לעשות. בלי שתעמדו לו מעל הראש', '#7C5CF5'],
+  ['סוכן שמכיר את העסק', 'RAG · Knowledge Base', 'מחברים את הסוכן למסמכים ולנתונים של הארגון, כדי שיענה לפי מה שכתוב אצלכם ולא ינחש', '#0EA5E9'],
+  ['סוכן שאפשר לסמוך עליו', 'Evals & Monitoring', 'בודקים שהתשובות נכונות, תופסים טעויות והמצאות בזמן, ושומרים על המידע של הארגון', '#84CC16'],
+  ['הכול מחובר', 'End-to-End Integrations', 'ה-CRM, הדיוור, הטפסים והתפעול עובדים יחד כמערכת אחת. עם ChatGPT, Claude, Gemini, Make ו-n8n', '#F97316'],
+]
+const PROJS = [
+  ["צ'אטבוט ו-AI Agent לשירות לקוחות ושיווק", 'עונה ללקוחות, מחליט מה דחוף ושולף תשובות מהידע של העסק', 'שירות לקוחות'],
+  ['מערכת לניהול לידים ושיווק דיגיטלי', 'מסווגת כל ליד, משלימה עליו פרטים ומעדכנת את ה-CRM', 'ניהול לידים'],
+  ['אוטומציה לתהליכי מכירה ושירות', 'מנתחת את הנתונים ומציעה מה הצעד הבא מול כל לקוח', 'אוטומציית מכירות'],
+  ['אוטומציה לניהול משאבי אנוש', 'קולטת עובד חדש, עונה לפניות שלו ומלווה אותו בימים הראשונים', 'קליטת עובדים'],
+  ['אוטומציה לדוחות וניתוח נתונים פיננסיים', 'מסכמת את המספרים, מסמנת חריגות ומגישה למנהלים את השורה התחתונה', 'דוחות פיננסיים'],
+  ['מערכת לניהול ותזמון משימות פנים-ארגוניות', 'סוכנים ו-Workflows שמחלקים משימות, מתזמנים אותן ומבצעים', 'תזמון משימות'],
+  ['אוטומציה לשיפור חווית לקוח', 'קוראת את המשובים של הלקוחות ומצביעה על מה שכדאי לתקן', 'חוויית לקוח'],
+  ['פרויקט גמר', 'לוקחים בעיה אמיתית מעסק, מתכננים לה פתרון, בונים אותו ומציגים דמו', 'פרויקט גמר'],
+]
+const ROLES = ['מומחה אוטומציה ו-AI', 'אדריכל יישומים דיגיטליים', 'מנהל פרויקטים טכנולוגיים', 'מומחה אינטגרציה', 'יועץ עצמאי ל-AI ואוטומציה', 'מוביל חדשנות AI', 'מומחה הדרכה והטמעה']
+const pad = (n) => String(n).padStart(2, '0')
+let k = 0
+document.getElementById('route').innerHTML = '<div class="track">' + PHASES.map((p) => `
+  <div class="seg" style="--n:${p.mods.length};--c:${p.c}">
+    <div class="stage">${BOT(p.c)}<span>${p.name}<small>${p.en}</small></span></div>
+    <div class="bar"></div>
+    <div class="stops">${p.mods.map((m) => `<div class="stop"><i>${pad(++k)}</i><span>${m[3]}</span></div>`).join('')}</div>
+  </div>`).join('') + '</div><p class="goal">160 שעות אקדמיות, מהמודול הראשון ועד הצגת פרויקט הגמר</p>'
+k = 0
+document.getElementById('phases').innerHTML = PHASES.map((p) => `
+  <article class="panel" style="--c:${p.c}">
+    <div class="phead">${BOT(p.c)}<div><h3>${p.name}</h3><small>${p.en} · ${p.mods.length} מודולים</small></div></div>
+    <ol class="mods">${p.mods.map((m) => `<li class="mod"><span class="num">${pad(++k)}</span><div><span class="tag">${m[2]}</span><h4>${m[0]}</h4><p>${m[1]}</p></div></li>`).join('')}</ol>
+  </article>`).join('')
+document.getElementById('caps').innerHTML = CAPS.map((c) => `<div class="card" style="--c:${c[3]};box-shadow:inset 0 5px 0 ${c[3]}"><span class="tag">${c[1]}</span><h3>${c[0]}</h3><p>${c[2]}</p></div>`).join('')
+document.getElementById('projs').innerHTML = PROJS.map((p, i) => `<div class="card proj"><span class="n">פרויקט ${i + 1}</span><span class="tag" style="direction:rtl">${p[2]}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')
+document.getElementById('roles').innerHTML = ROLES.map((r) => `<span class="chip">${r}</span>`).join('')
+}
+</script>
