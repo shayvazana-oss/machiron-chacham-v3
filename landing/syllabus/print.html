@@ -321,6 +321,48 @@ img.seal{display:block;height:auto}
 .back .crew img:nth-child(2n){width:17mm}
 .back .end{position:absolute;bottom:11mm;right:16mm;display:flex;flex-direction:column;align-items:flex-start;gap:2mm;font-size:8pt;color:rgba(255,255,255,.6)}
 .back .end img{height:9mm}
+
+/* ================= SYMMETRY PASS: centred cover and back, equal columns, centred stat rows ================= */
+.cover .top{justify-content:center}
+.cover .kicker{position:absolute;top:27.5mm;left:0;right:0;text-align:center;z-index:3}
+.cover .kicker span{display:inline-block;font-size:8.5pt;font-weight:700;color:var(--hi);border:.35mm solid rgba(182,240,106,.5);padding:.8mm 3.8mm;border-radius:10mm}
+.cover .title{left:0;right:0;top:38mm;text-align:center}
+.cover .en{text-align:center;text-indent:.2em}
+.cover .medal{left:50%;top:130mm;width:37mm;transform:translateX(-50%)}
+.prompt{top:109mm}
+.prompt small{right:0;left:0;text-align:center}
+.pipe{margin-top:20mm}
+.launch{margin-top:9mm}
+.cover .facts{grid-template-columns:repeat(4,1fr)}
+.cover .facts div{text-align:center;padding-inline-start:0}
+.figs div{text-align:center;padding-inline-start:0}
+.figs span{margin-inline:auto}
+.line{grid-template-columns:repeat(3,1fr)}
+.line .rail{right:27.67mm;left:27.67mm}
+.line .st::before{right:50%;transform:translateX(50%)}
+.line h3{justify-content:center}
+.pipe .rail{right:27.67mm;left:27.67mm}
+.pipe .s{text-align:center}
+.pipe .s .dot{right:50%;transform:translateX(50%)}
+.pipe .tg{text-align:center}
+.launch{grid-template-columns:1fr 1fr}
+.toolrow{justify-content:space-between}
+.toolrow span{flex:1 1 auto;justify-content:center;padding:0 1.5mm}
+.how div{text-align:center;padding-inline-start:0}
+.who > div + div{padding-left:0}
+.who img{left:50%;transform:translateX(-50%);bottom:-18mm;width:22mm}
+.back{background:
+  radial-gradient(130mm 100mm at 50% 104%,rgba(182,240,106,.3),transparent 70%),
+  radial-gradient(130mm 100mm at 88% 0%,rgba(42,55,88,.9),transparent 70%),
+  var(--deep)}
+.back .rings{position:absolute;inset:0;width:210mm;height:297mm}
+.roles div.all{grid-column:1/-1}
+.place{justify-content:center}
+.fund{grid-template-columns:1fr 1fr}
+.fund .big .v b{font-size:54pt}
+.back .crew{left:0;right:0;justify-content:center}
+.back .crew img:first-child{margin-inline-start:0}
+.back .end{left:0;right:0;bottom:27mm;align-items:center}
 </style>
 </head>
 <body>
@@ -328,12 +370,13 @@ img.seal{display:block;height:auto}
 <!-- ============ 1. COVER ============ -->
 <section class="page cover">
   <svg class="rings" data-rings="1" viewBox="0 0 210 297"></svg>
-  <div class="top"><img src="assets/logo-white.png" alt="היחידה ללימודי חוץ"><span>סילבוס הקורס</span></div>
+  <div class="top"><img src="assets/logo-white.png" alt="היחידה ללימודי חוץ"></div>
+  <div class="kicker"><span>סילבוס הקורס</span></div>
   <div class="title">
     <h1>סוכני <span class="ai">AI</span><br>ואוטומציה</h1>
     <div class="en ltr">AI AGENT &amp; AUTOMATION SPECIALIST</div>
   </div>
-  <img class="medal seal" src="assets/seal-gov-ribbon.png" alt="תעודת הסמכה ממשלתית">
+  <img class="medal seal" src="assets/seal-gov.png" alt="תעודת הסמכה ממשלתית">
   <div class="prompt">
     <small>מה תדעו לבנות בסוף הקורס</small>
     <span class="spark"></span>
@@ -344,7 +387,7 @@ img.seal{display:block;height:auto}
   <div class="team">
     <div class="agent" style="--w:43mm"><span class="sh"></span><img src="assets/bot-violet.png" alt=""></div>
     <div class="agent" style="--w:50mm;z-index:2"><span class="sh"></span><img src="assets/bot-orange.png" alt=""></div>
-    <div class="agent" style="--w:68mm;z-index:3"><span class="sh"></span><img src="assets/wave-lime.png" alt=""></div>
+    <div class="agent" style="--w:66mm;z-index:3"><span class="sh"></span><img src="assets/bot-lime.png" alt=""></div>
     <div class="agent" style="--w:50mm;z-index:2"><span class="sh"></span><img src="assets/bot-cyan.png" alt=""></div>
     <div class="agent" style="--w:43mm"><span class="sh"></span><img src="assets/bot-pink.png" alt=""></div>
   </div>
@@ -537,7 +580,7 @@ img.seal{display:block;height:auto}
 
 <!-- ============ 8. BACK ============ -->
 <section class="page back">
-  <svg class="net" data-net="back" viewBox="0 0 210 297"></svg>
+  <svg class="rings" data-rings="back" viewBox="0 0 210 297"></svg>
   <div class="top">
     <h2 class="h2">לאן ממשיכים מכאן</h2>
     <div class="roles">
@@ -547,8 +590,7 @@ img.seal{display:block;height:auto}
       <div><b><span class="spark"></span>מומחה אינטגרציה</b><span>Integration Specialist</span></div>
       <div><b><span class="spark"></span>יועץ עצמאי ל-AI ואוטומציה</b><span>Freelance AI Consultant</span></div>
       <div><b><span class="spark"></span>מוביל חדשנות AI</b><span>AI Innovation Lead</span></div>
-      <div><b><span class="spark"></span>מומחה הדרכה והטמעה</b><span>AI Enablement Trainer</span></div>
-      <div></div>
+      <div class="all"><b><span class="spark"></span>מומחה הדרכה והטמעה</b><span>AI Enablement Trainer</span></div>
     </div>
     <div class="place"><b>80%+</b><span>השמה בחממת התעסוקה שמובילה היחידה</span></div>
   </div>
@@ -574,7 +616,7 @@ img.seal{display:block;height:auto}
     <div class="qr"><img src="assets/qr.png" alt=""><span>סורקים ובודקים התאמה</span></div>
   </div>
   <div class="end"><img src="assets/logo-white.png" alt="היחידה ללימודי חוץ"><span>לימודים אונליין, מכל מקום בארץ</span></div>
-  <div class="crew"><img src="assets/bot-pink.png" alt=""><img src="assets/bot-cyan.png" alt=""><img src="assets/wave-lime.png" alt=""><img src="assets/bot-orange.png" alt=""><img src="assets/bot-violet.png" alt=""></div>
+  <div class="crew"><img src="assets/bot-pink.png" alt=""><img src="assets/bot-cyan.png" alt=""><img src="assets/bot-lime.png" alt=""><img src="assets/bot-orange.png" alt=""><img src="assets/bot-violet.png" alt=""></div>
 </section>
 
 <script>
@@ -636,14 +678,12 @@ document.querySelectorAll('svg[data-orb]').forEach(svg=>{
   dots.forEach(([r,a,c])=>{const [x,y]=P(r,a);s+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.6" fill="${c}" opacity=".22"/><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1" fill="${c}"/>`});
   svg.innerHTML=s;
 });
-/* cover: calm rings around the lead agent */
+/* cover and back: calm rings, mirrored around the page centre */
 document.querySelectorAll('svg[data-rings]').forEach(svg=>{
-  const cx=105, cy=216, P=(r,a)=>[cx+r*Math.cos(a*Math.PI/180), cy+r*Math.sin(a*Math.PI/180)];
+  const back=svg.dataset.rings==='back', cx=105, cy=back?297:216, P=(r,a)=>[cx+r*Math.cos(a*Math.PI/180), cy+r*Math.sin(a*Math.PI/180)];
   let s='';
-  [[46,.30,''],[68,.2,'1.4 1.8'],[92,.14,''],[118,.08,'']].forEach(([r,o,d])=>{s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-opacity="${o}" stroke-width=".3"${d?` stroke-dasharray="${d}"`:''}/>`});
-  const [x1,y1]=P(68,246),[x2,y2]=P(68,294);
-  s+=`<path d="M${x1.toFixed(2)},${y1.toFixed(2)} A68,68 0 0 1 ${x2.toFixed(2)},${y2.toFixed(2)}" stroke="#B6F06A" stroke-width=".9" stroke-linecap="round" fill="none"/>`;
-  [[92,205,'#7C5CF5'],[68,222,'#F97316'],[46,270,'#B6F06A'],[68,318,'#0EA5E9'],[92,335,'#EC4899']].forEach(([r,a,c])=>{const [x,y]=P(r,a);
+  (back?[[38,.3,''],[60,.2,'1.4 1.8'],[84,.14,''],[110,.08,'']]:[[46,.30,''],[68,.2,'1.4 1.8'],[92,.14,''],[118,.08,'']]).forEach(([r,o,d])=>{s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-opacity="${o}" stroke-width=".3"${d?` stroke-dasharray="${d}"`:''}/>`});
+  (back?[[84,205,'#EC4899'],[60,225,'#0EA5E9'],[60,315,'#F97316'],[84,335,'#7C5CF5']]:[[92,205,'#7C5CF5'],[68,222,'#F97316'],[68,318,'#0EA5E9'],[92,335,'#EC4899']]).forEach(([r,a,c])=>{const [x,y]=P(r,a);
     s+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3" fill="${c}" opacity=".22"/><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.15" fill="${c}"/>`});
   svg.innerHTML=s;
 });
