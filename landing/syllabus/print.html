@@ -363,13 +363,24 @@ img.seal{display:block;height:auto}
 .back .crew{left:0;right:0;justify-content:center}
 .back .crew img:first-child{margin-inline-start:0}
 .back .end{left:0;right:0;bottom:27mm;align-items:center}
+
+/* ================= COVER v8: one cinematic team photo, small seal ================= */
+.cover{background:var(--deep)}
+.cover .hero{position:absolute;left:0;right:0;top:147mm;height:117.2mm;background:
+  linear-gradient(to bottom,var(--deep) 0,rgba(11,18,38,.62) 12%,rgba(11,18,38,0) 36%),
+  linear-gradient(to top,var(--deep) 0,rgba(11,18,38,0) 27%),
+  linear-gradient(to right,rgba(11,18,38,.6) 0,rgba(11,18,38,0) 13%,rgba(11,18,38,0) 87%,rgba(11,18,38,.6) 100%),
+  url(assets/cover-team.jpg) center/cover}
+.cover .title{top:37mm}
+.cover h1{font-size:84pt}
+.prompt{top:113mm}
+.cover .medal{top:137mm;width:23mm}
 </style>
 </head>
 <body>
 
 <!-- ============ 1. COVER ============ -->
 <section class="page cover">
-  <svg class="rings" data-rings="1" viewBox="0 0 210 297"></svg>
   <div class="top"><img src="assets/logo-white.png" alt="היחידה ללימודי חוץ"></div>
   <div class="kicker"><span>סילבוס הקורס</span></div>
   <div class="title">
@@ -383,14 +394,7 @@ img.seal{display:block;height:auto}
     <p>בנה לי סוכן שעונה ללקוחות, מסנן לידים ומפיק דוחות<i></i></p>
     <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2945" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></span>
   </div>
-  <div class="floor"></div>
-  <div class="team">
-    <div class="agent" style="--w:43mm"><span class="sh"></span><img src="assets/bot-violet.png" alt=""></div>
-    <div class="agent" style="--w:50mm;z-index:2"><span class="sh"></span><img src="assets/bot-orange.png" alt=""></div>
-    <div class="agent" style="--w:66mm;z-index:3"><span class="sh"></span><img src="assets/bot-lime.png" alt=""></div>
-    <div class="agent" style="--w:50mm;z-index:2"><span class="sh"></span><img src="assets/bot-cyan.png" alt=""></div>
-    <div class="agent" style="--w:43mm"><span class="sh"></span><img src="assets/bot-pink.png" alt=""></div>
-  </div>
+  <div class="hero"></div>
   <div class="facts">
     <div><b>160</b><span>שעות אקדמיות</span></div>
     <div><b>12</b><span>מודולים</span></div>
