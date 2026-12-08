@@ -182,3 +182,9 @@
   .meter-rider { right: calc(90% - 1.6rem); transition: none; }
   .rider-spark, .bot-ticket { animation: none; }
 }
+
+/* ---------------------------------------------------------------- Logos that wave like flags (see Flag in App.jsx). */
+.flag { position: relative; display: block; }
+.flag > i { position: absolute; inset: 0; background-size: 100% 100%; background-repeat: no-repeat; animation: flag-wave 2.8s ease-in-out infinite; }
+@keyframes flag-wave { 0%, 100% { transform: translateY(calc(var(--amp) * -1)); } 50% { transform: translateY(var(--amp)); } }
+@media (prefers-reduced-motion: reduce) { .flag > i { animation: none; } }

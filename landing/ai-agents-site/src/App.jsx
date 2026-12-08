@@ -909,23 +909,53 @@ function About() {
 
 /* ---------------------------------------------------------------- The course in numbers: the five agents from the film, one number each */
 const STAT_HUES = ['pink', 'cyan', 'lime', 'orange', 'violet'] // right to left, the order the agents stand in the clip above
+const PARTNERS = [ // right to left; the widest sits in the middle
+  { src: '/logos/partner-tnufa.png', alt: "מנהלת 'תנופה לצפון'", ratio: 446 / 166, size: 'h-9 lg:h-[3.6rem]' },
+  { src: '/logos/partner-revaha.png', alt: 'משרד הרווחה והביטחון החברתי', ratio: 353 / 85, size: 'h-[1.7rem] lg:h-10' },
+  { src: '/logos/partner-hizdamnut.png', alt: 'מרכז הזדמנות, מתקדמים לעבודה', ratio: 221 / 149, size: 'h-10 lg:h-16' },
+]
+/* A logo that waves like a flag. It is cut into vertical strips; each rises and falls a beat after its neighbour,
+   and the swing grows away from the pole on the right. */
+const STRIPS = 26
+function Flag({ src, alt, ratio, className = '' }) {
+  return (
+    <span role="img" aria-label={alt} className={`flag ${className}`} style={{ aspectRatio: ratio }}>
+      {Array.from({ length: STRIPS }, (_, i) => (
+        <i key={i} style={{
+          backgroundImage: `url(${src})`,
+          clipPath: `inset(-6px ${Math.max(0, 100 - ((i + 1) / STRIPS) * 100 - 0.4).toFixed(2)}% -6px ${Math.max(0, (i / STRIPS) * 100 - 0.4).toFixed(2)}%)`,
+          '--amp': `${(0.5 + ((STRIPS - 1 - i) / STRIPS) * 2.3).toFixed(2)}px`,
+          animationDelay: `${(-i * 0.09).toFixed(2)}s`,
+        }} />
+      ))}
+    </span>
+  )
+}
 function Numbers() {
+  const { motion } = useContext(Motion)
+  const box = useRef(null)
+  const visible = useOnScreen(box, { threshold: 0.05 })
   const wide = useMedia('(min-width: 1024px)') // the wide band is a thinner slice of the clip, framed so every agent's eyes stay above the card
   return (
-    <section className="relative mx-2 mt-2 sm:mx-3 sm:mt-3 lg:mx-auto lg:mt-5 lg:w-full lg:max-w-page lg:px-8" aria-label="הקורס במספרים">
+    <section ref={box} className={`relative mx-2 mt-2 sm:mx-3 sm:mt-3 lg:mx-auto lg:mt-5 lg:w-full lg:max-w-page lg:px-8 ${!motion || !visible ? 'halt' : ''}`} aria-label="הקורס במספרים">
       <div className="relative h-40 overflow-hidden rounded-[28px] bg-accent sm:h-56 lg:aspect-[3.7/1] lg:h-auto lg:rounded-[36px]" aria-hidden="true">
         <div className="band absolute inset-0"><Clip name="f-team" position={wide ? '50% 60%' : '50% 62%'} /></div>
       </div>
       {/* One white card resting on the clip's lower edge; each number wears the colour of the agent standing above it */}
       <div className="relative -mt-12 px-3 sm:px-6 lg:-mt-14 lg:px-12">
-        <Reveal as="dl" className="glass grid grid-cols-6 gap-px overflow-hidden !bg-line lg:grid-cols-5">
-          {STATS.map(([n, label, pre], i) => (
-            <div key={label} style={tone(STAT_HUES[i])} className={`flex flex-col-reverse items-center justify-end bg-card px-2 pb-4 pt-5 text-center shadow-[inset_0_4px_0_rgb(var(--c))] sm:pb-5 sm:pt-6 lg:px-4 lg:pb-6 lg:pt-7 ${i < 3 ? 'col-span-2' : 'col-span-3'} lg:col-span-1`}>
-              <dt className="mt-1.5 max-w-[14rem] text-balance text-sm leading-snug text-muted sm:text-base lg:mt-2">{label}</dt>
-              {/* The number is centred on its own; "up to" hangs beside it without pushing it off centre */}
-              <dd className="font-display text-[2.3rem] font-bold leading-none text-[rgb(var(--ct))] sm:text-[2.8rem] lg:text-[3.1rem]"><span className="relative inline-block">{pre && <span className="absolute bottom-[0.12em] left-full whitespace-nowrap pl-1.5 text-[1rem] font-semibold text-muted lg:text-[1.15rem]">{pre}</span>}<span dir="ltr"><Count value={n} /></span></span></dd>
-            </div>
-          ))}
+        <Reveal className="glass overflow-hidden">
+          <dl className="grid grid-cols-6 gap-px bg-line lg:grid-cols-5">
+            {STATS.map(([n, label, pre], i) => (
+              <div key={label} style={tone(STAT_HUES[i])} className={`flex flex-col-reverse items-center justify-end bg-card px-2 pb-4 pt-5 text-center shadow-[inset_0_4px_0_rgb(var(--c))] sm:pb-5 sm:pt-6 lg:px-4 lg:pb-6 lg:pt-7 ${i < 3 ? 'col-span-2' : 'col-span-3'} lg:col-span-1`}>
+                <dt className="mt-1.5 max-w-[14rem] text-balance text-sm leading-snug text-muted sm:text-base lg:mt-2">{label}</dt>
+                {/* The number is centred on its own; "up to" hangs beside it without pushing it off centre */}
+                <dd className="font-display text-[2.3rem] font-bold leading-none text-[rgb(var(--ct))] sm:text-[2.8rem] lg:text-[3.1rem]"><span className="relative inline-block">{pre && <span className="absolute bottom-[0.12em] left-full whitespace-nowrap pl-1.5 text-[1rem] font-semibold text-muted lg:text-[1.15rem]">{pre}</span>}<span dir="ltr"><Count value={n} /></span></span></dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="flex items-center justify-center gap-x-3.5 border-t border-line px-3 py-4 sm:gap-x-10 lg:gap-x-16 lg:py-5">
+            {PARTNERS.map((l) => <li key={l.src}><Flag src={l.src} alt={l.alt} ratio={l.ratio} className={l.size} /></li>)}
+          </ul>
         </Reveal>
       </div>
     </section>
