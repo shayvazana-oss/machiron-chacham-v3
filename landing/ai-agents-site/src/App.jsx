@@ -908,23 +908,26 @@ function About() {
 }
 
 /* ---------------------------------------------------------------- The course in numbers: the five agents from the film, one number each */
+const STAT_HUES = ['pink', 'cyan', 'lime', 'orange', 'violet'] // right to left, the order the agents stand in the clip above
 function Numbers() {
-  const wide = useMedia('(min-width: 1024px)') // the wide band is a thinner slice of the clip, so it is framed higher to keep the agents' heads in
+  const wide = useMedia('(min-width: 1024px)') // the wide band is a thinner slice of the clip, framed so every agent's eyes stay above the card
   return (
-    <section className="relative mt-3 overflow-hidden bg-accent text-white lg:mt-6" aria-label="הקורס במספרים">
-      <div className="relative h-28 overflow-hidden sm:h-44 lg:h-60" aria-hidden="true">
-        <div className="band absolute inset-0"><Clip name="f-team" position={wide ? '50% 56%' : '50% 78%'} /></div>
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-accent to-transparent" />
+    <section className="relative mx-2 mt-2 sm:mx-3 sm:mt-3 lg:mx-auto lg:mt-5 lg:w-full lg:max-w-page lg:px-8" aria-label="הקורס במספרים">
+      <div className="relative h-40 overflow-hidden rounded-[28px] bg-accent sm:h-56 lg:aspect-[3.7/1] lg:h-auto lg:rounded-[36px]" aria-hidden="true">
+        <div className="band absolute inset-0"><Clip name="f-team" position={wide ? '50% 60%' : '50% 62%'} /></div>
       </div>
-      <Reveal as="dl" stagger className="page grid grid-cols-6 items-start gap-x-3 gap-y-6 pb-9 pt-3 lg:grid-cols-5 lg:gap-x-4 lg:pb-11 lg:pt-4">
-        {STATS.map(([n, label, pre], i) => (
-          <div key={label} className={`flex flex-col-reverse items-center justify-end text-center ${i < 3 ? 'col-span-2' : 'col-span-3'} lg:col-span-1`}>
-            <dt className="mt-2 max-w-[15rem] text-balance text-sm leading-snug text-white/75 sm:text-base">{label}</dt>
-            {/* The number is centred on its own; "up to" hangs beside it without pushing it off centre */}
-            <dd className="font-display text-[2.5rem] font-bold leading-none sm:text-[3rem] lg:text-[3.2rem]"><span className="relative inline-block">{pre && <span className="absolute bottom-[0.12em] left-full whitespace-nowrap ps-0 pl-1.5 text-[1.05rem] font-semibold text-white/75 lg:text-[1.25rem]">{pre}</span>}<span dir="ltr"><Count value={n} /></span></span></dd>
-          </div>
-        ))}
-      </Reveal>
+      {/* One white card resting on the clip's lower edge; each number wears the colour of the agent standing above it */}
+      <div className="relative -mt-12 px-3 sm:px-6 lg:-mt-14 lg:px-12">
+        <Reveal as="dl" className="glass grid grid-cols-6 gap-px overflow-hidden !bg-line lg:grid-cols-5">
+          {STATS.map(([n, label, pre], i) => (
+            <div key={label} style={tone(STAT_HUES[i])} className={`flex flex-col-reverse items-center justify-end bg-card px-2 pb-4 pt-5 text-center shadow-[inset_0_4px_0_rgb(var(--c))] sm:pb-5 sm:pt-6 lg:px-4 lg:pb-6 lg:pt-7 ${i < 3 ? 'col-span-2' : 'col-span-3'} lg:col-span-1`}>
+              <dt className="mt-1.5 max-w-[14rem] text-balance text-sm leading-snug text-muted sm:text-base lg:mt-2">{label}</dt>
+              {/* The number is centred on its own; "up to" hangs beside it without pushing it off centre */}
+              <dd className="font-display text-[2.3rem] font-bold leading-none text-[rgb(var(--ct))] sm:text-[2.8rem] lg:text-[3.1rem]"><span className="relative inline-block">{pre && <span className="absolute bottom-[0.12em] left-full whitespace-nowrap pl-1.5 text-[1rem] font-semibold text-muted lg:text-[1.15rem]">{pre}</span>}<span dir="ltr"><Count value={n} /></span></span></dd>
+            </div>
+          ))}
+        </Reveal>
+      </div>
     </section>
   )
 }
