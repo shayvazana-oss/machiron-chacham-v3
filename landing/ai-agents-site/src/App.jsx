@@ -508,28 +508,50 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
 }
 
 /* ---------------------------------------------------------------- Navigation */
+/* The three public bodies, shown beside the school's own logo. Each is a plain sharp image; a gleam crosses it now and then, masked to the logo's own shape. */
+const PARTNERS = [ // right to left
+  { src: '/logos/partner-tnufa.png', alt: "מנהלת 'תנופה לצפון'", w: 434, h: 160, size: 'h-7 md:h-8' },
+  { src: '/logos/partner-revaha.png', alt: 'משרד הרווחה והביטחון החברתי', w: 590, h: 140, size: 'h-[1.35rem] md:h-6' },
+  { src: '/logos/partner-hizdamnut.png', alt: 'מרכז הזדמנות, מתקדמים לעבודה', w: 221, h: 149, size: 'h-7 md:h-8' },
+]
+function Partners({ className = '' }) {
+  return (
+    <ul className={`items-center gap-x-3.5 ${className}`}>
+      {PARTNERS.map((l, i) => (
+        <li key={l.src} className="gleam relative shrink-0" style={{ '--m': `url(${l.src})`, '--d': `${i * 0.5}s` }}>
+          <img src={l.src} alt={l.alt} width={l.w} height={l.h} decoding="async" className={`block w-auto ${l.size}`} />
+        </li>
+      ))}
+    </ul>
+  )
+}
 function Nav() {
   const [open, setOpen] = useState(false)
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
   return (
     <>
       <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 border-line bg-bg text-ink`}>
-        <div className="page flex h-16 items-center justify-between gap-4">
-          <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className={`h-6 w-auto sm:h-7 `} /></a>
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="ניווט ראשי">
-            {NAV_LINKS.map((l) => <a key={l.href} href={l.href} className={`font-display text-[1.08rem] font-semibold transition-colors text-ink hover:text-accent`}>{l.label}</a>)}
+        <div className="page flex h-14 items-center justify-between gap-4 md:h-16">
+          <div className="flex min-w-0 items-center gap-4">
+            <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className={`h-6 w-auto sm:h-7 `} /></a>
+            <Partners className="hidden border-s border-ink/15 ps-4 md:flex" />
+          </div>
+          <nav className="hidden items-center gap-4 xl:flex" aria-label="ניווט ראשי">
+            {NAV_LINKS.map((l) => <a key={l.href} href={l.href} className={`whitespace-nowrap font-display text-[1.02rem] font-semibold transition-colors text-ink hover:text-accent`}>{l.label}</a>)}
           </nav>
           <div className="flex items-center gap-1.5">
-            <a href={`tel:${PHONE}`} className="hidden items-center gap-2 px-2 font-display text-lg font-semibold lg:flex"><Phone size={18} weight="fill" className="text-accent" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
+            <a href={`tel:${PHONE}`} aria-label={`חיוג ${PHONE}`} title={PHONE} className="hidden h-11 w-11 place-items-center rounded-full text-accent transition-colors hover:bg-accent/10 xl:grid"><Phone size={20} weight="fill" /></a>
             <a href="#quiz" className="btn btn-accent !hidden !px-4 !py-2.5 !text-base sm:!inline-flex">בדקו התאמה</a>
             <a href={`tel:${PHONE}`} aria-label={`חיוג ${PHONE}`} className={`grid h-11 w-11 place-items-center rounded-full sm:hidden text-accent`}><Phone size={22} weight="fill" /></a>
-            <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'} aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full lg:hidden">
+            <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'} aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full xl:hidden">
               {open ? <X size={24} /> : <List size={24} />}
             </button>
           </div>
         </div>
+        {/* On a phone the three logos take their own row, right under the school's logo */}
+        <div className="page flex h-10 items-start md:hidden"><Partners className="flex" /></div>
       </header>
-      <div className={`fixed inset-0 z-30 bg-bg px-5 pt-20 transition-opacity duration-300 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+      <div className={`fixed inset-0 z-30 bg-bg px-5 pt-28 transition-opacity duration-300 md:pt-20 xl:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
         <nav className="flex flex-col" aria-label="ניווט נייד">
           {NAV_LINKS.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-line py-4 font-display text-xl font-semibold">{l.label}</a>
@@ -585,11 +607,11 @@ function Hero({ heroRef }) {
     </p>
   )
   return (
-    <section id="home" ref={heroRef} className={`relative overflow-hidden bg-bg pt-16 lg:h-[100svh] lg:max-h-[1000px] lg:min-h-[740px] lg:pt-0 ${!live && !reduceMotion ? 'halt' : ''}`}>
+    <section id="home" ref={heroRef} className={`relative overflow-hidden bg-bg pt-24 md:pt-16 lg:h-[100svh] lg:max-h-[1000px] lg:min-h-[740px] lg:pt-0 ${!live && !reduceMotion ? 'halt' : ''}`}>
       <p className="sr-only">סרטון: אדם בונה מערכת סוכני AI במחשב ומפעיל חמישה סוכנים, וכל אחד עושה עבודה אחרת: {AGENTS.map((a) => `${AGENT_NAMES[a.hue]} ${a.he}`).join(', ')}. בסוף הכול רץ לבד והוא מתפנה לעיקר</p>
 
       {/* The film, fading into the warm page on the side and bottom where the text sits */}
-      <div className="relative aspect-[4/5] w-full sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto">
+      <div className="relative aspect-[5/6] w-full sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto">
         <video ref={vid} key={film.name} src={VID(film.name)} poster={IMG(film.name)} muted loop playsInline preload="auto" onPlaying={() => setBlocked(false)} aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent lg:hidden" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-bg via-bg/80 to-transparent" aria-hidden="true" />
@@ -608,12 +630,8 @@ function Hero({ heroRef }) {
 
       <div className="page relative flex flex-col lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-0 lg:pb-7 lg:pt-28">
         {/* The pitch */}
-        <div className="-mt-40 sm:-mt-32 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
-          <div className="pitch max-w-2xl">
-            {/* The three public bodies, first thing on the page: a white plate with a light that travels round its edge and a gleam that crosses the logos */}
-            <ul className="shine mb-3 inline-flex items-center gap-x-3.5 rounded-2xl px-3.5 py-2 lg:mb-6 lg:gap-x-6 lg:px-5 lg:py-2.5">
-              {PARTNERS.map((l) => <li key={l.src}><Flag src={l.src} alt={l.alt} ratio={l.ratio} className={l.size} /></li>)}
-            </ul>
+        <div className="-mt-32 sm:-mt-20 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
+          <div className="max-w-2xl">
             <h1 className="text-[2.35rem] leading-[1.08] text-ink min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[4.2rem]"><span className="block">תגרמו ל־AI לעבוד בשבילכם</span><span className="block text-[rgb(3_105_161)]">לא במקומכם</span></h1>
             <p className="mt-3 max-w-md text-muted sm:mt-5 sm:text-xl">קורס סוכני AI ואוטומציה. לומדים לבנות סוכנים שעונים ללקוחות, מסננים לידים ומפיקים דוחות, גם בלי רקע בתכנות. <span className="font-semibold text-ink">תעודת הסמכה ממשלתית</span></p>
             <p className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-line bg-card px-3.5 py-2 font-display font-semibold sm:mt-5 sm:px-4 sm:text-lg"><CheckCircle size={22} weight="fill" className="shrink-0 text-ok" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
@@ -913,28 +931,6 @@ function About() {
 
 /* ---------------------------------------------------------------- The course in numbers: the five agents from the film, one number each */
 const STAT_HUES = ['pink', 'cyan', 'lime', 'orange', 'violet'] // right to left, the order the agents stand in the clip above
-const PARTNERS = [ // right to left; the widest sits in the middle
-  { src: '/logos/partner-tnufa.png', alt: "מנהלת 'תנופה לצפון'", ratio: 446 / 166, size: 'h-8 lg:h-11' },
-  { src: '/logos/partner-revaha.png', alt: 'משרד הרווחה והביטחון החברתי', ratio: 353 / 85, size: 'h-6 lg:h-8' },
-  { src: '/logos/partner-hizdamnut.png', alt: 'מרכז הזדמנות, מתקדמים לעבודה', ratio: 221 / 149, size: 'h-9 lg:h-12' },
-]
-/* A logo that waves like a flag. It is cut into vertical strips; each rises and falls a beat after its neighbour,
-   and the swing grows away from the pole on the right. */
-const STRIPS = 26
-function Flag({ src, alt, ratio, className = '' }) {
-  return (
-    <span role="img" aria-label={alt} className={`flag ${className}`} style={{ aspectRatio: ratio }}>
-      {Array.from({ length: STRIPS }, (_, i) => (
-        <i key={i} style={{
-          backgroundImage: `url(${src})`,
-          clipPath: `inset(-6px ${Math.max(0, 100 - ((i + 1) / STRIPS) * 100 - 0.4).toFixed(2)}% -6px ${Math.max(0, (i / STRIPS) * 100 - 0.4).toFixed(2)}%)`,
-          '--amp': `${(0.5 + ((STRIPS - 1 - i) / STRIPS) * 2.3).toFixed(2)}px`,
-          animationDelay: `${(-i * 0.09).toFixed(2)}s`,
-        }} />
-      ))}
-    </span>
-  )
-}
 function Numbers() {
   const { motion } = useContext(Motion)
   const box = useRef(null)
@@ -1306,7 +1302,7 @@ function Thread({ children }) {
     <div ref={box} className="relative">
       {children}
       {/* Reading progress, a thin bar under the top bar */}
-      <div ref={bar} className={`pointer-events-none fixed inset-x-0 top-16 z-40 h-[3px] transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true">
+      <div ref={bar} className={`pointer-events-none fixed inset-x-0 top-24 z-40 h-[3px] md:top-16 transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true">
         <span className="absolute inset-0 origin-right bg-accent" style={{ transform: 'scaleX(var(--p, 0))' }} />
       </div>
     </div>

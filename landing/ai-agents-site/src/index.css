@@ -183,27 +183,9 @@
   .rider-spark, .bot-ticket { animation: none; }
 }
 
-/* ---------------------------------------------------------------- Logos that wave like flags (see Flag in App.jsx). */
-.flag { position: relative; display: block; }
-.flag > i { position: absolute; inset: 0; background-size: 100% 100%; background-repeat: no-repeat; animation: flag-wave 2.8s ease-in-out infinite; }
-@keyframes flag-wave { 0%, 100% { transform: translateY(calc(var(--amp) * -1)); } 50% { transform: translateY(var(--amp)); } }
-@media (prefers-reduced-motion: reduce) { .flag > i { animation: none; } }
-
-/* A white plate that shines: a light travels round its edge, a gleam crosses whatever sits on it, and a warm halo lifts it off the page. */
-@property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.shine { position: relative; overflow: hidden; border: 2px solid transparent;
-  background: linear-gradient(#fff, #fff) padding-box, conic-gradient(from var(--spin), rgb(245 180 40 / 0.3) 0 60%, rgb(255 205 80) 76%, #fff 84%, rgb(255 205 80) 92%, rgb(245 180 40 / 0.3) 100%) border-box;
-  box-shadow: 0 0 0 4px rgb(245 180 40 / 0.14), 0 10px 34px -8px rgb(245 180 40 / 0.75);
-  animation: shine-spin 5s linear infinite; }
-@keyframes shine-spin { to { --spin: 360deg; } }
-.shine::after { content: ''; position: absolute; inset: -2px; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.92) 50%, transparent 60%); transform: translateX(120%); animation: shine-sweep 5s ease-in-out infinite; }
-@keyframes shine-sweep { 0%, 50% { transform: translateX(120%); } 100% { transform: translateX(-120%); } }
-@media (prefers-reduced-motion: reduce) { .shine, .shine::after { animation: none; } }
-
-/* Short laptop screens: the opening pitch tightens so the five agents under it stay on screen. */
-@media (min-width: 1024px) and (max-height: 830px) {
-  .pitch h1 { font-size: 3.3rem; }
-  .pitch .shine { margin-bottom: 0.75rem; }
-  .pitch > p { margin-top: 0.7rem; }
-  .pitch > div { margin-top: 1rem; }
-}
+/* ---------------------------------------------------------------- A gleam that crosses a logo, masked to the logo's own shape so the page around it stays untouched. */
+.gleam::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.95) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 160% 0;
+  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; animation: gleam 5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes gleam { 0%, 60% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+@media (prefers-reduced-motion: reduce) { .gleam::after { animation: none; } }
+@media (max-width: 767px) { html { scroll-padding-top: 7rem; } }
