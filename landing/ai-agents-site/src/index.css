@@ -39,8 +39,8 @@
 
 @layer components {
   .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
-  .h2 { font-size: 2rem; }
-  @media (min-width: 640px) { .h2 { font-size: 2.9rem; } }
+  .h2 { font-size: 1.7rem; }
+  @media (min-width: 640px) { .h2 { font-size: 2.4rem; } }
   .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-display font-semibold; padding: 0.9rem 1.5rem; font-size: 1.125rem;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s, border-color 0.25s, box-shadow 0.25s; }
   .btn:active { transform: scale(0.97); }
