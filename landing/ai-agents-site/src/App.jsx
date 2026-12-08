@@ -608,8 +608,12 @@ function Hero({ heroRef }) {
 
       <div className="page relative flex flex-col lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-0 lg:pb-7 lg:pt-28">
         {/* The pitch */}
-        <div className="-mt-24 sm:-mt-20 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
-          <div className="max-w-2xl">
+        <div className="-mt-40 sm:-mt-32 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
+          <div className="pitch max-w-2xl">
+            {/* The three public bodies, first thing on the page: a white plate with a light that travels round its edge and a gleam that crosses the logos */}
+            <ul className="shine mb-3 inline-flex items-center gap-x-3.5 rounded-2xl px-3.5 py-2 lg:mb-6 lg:gap-x-6 lg:px-5 lg:py-2.5">
+              {PARTNERS.map((l) => <li key={l.src}><Flag src={l.src} alt={l.alt} ratio={l.ratio} className={l.size} /></li>)}
+            </ul>
             <h1 className="text-[2.35rem] leading-[1.08] text-ink min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[4.2rem]"><span className="block">תגרמו ל־AI לעבוד בשבילכם</span><span className="block text-[rgb(3_105_161)]">לא במקומכם</span></h1>
             <p className="mt-3 max-w-md text-muted sm:mt-5 sm:text-xl">קורס סוכני AI ואוטומציה. לומדים לבנות סוכנים שעונים ללקוחות, מסננים לידים ומפיקים דוחות, גם בלי רקע בתכנות. <span className="font-semibold text-ink">תעודת הסמכה ממשלתית</span></p>
             <p className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-line bg-card px-3.5 py-2 font-display font-semibold sm:mt-5 sm:px-4 sm:text-lg"><CheckCircle size={22} weight="fill" className="shrink-0 text-ok" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
@@ -910,9 +914,9 @@ function About() {
 /* ---------------------------------------------------------------- The course in numbers: the five agents from the film, one number each */
 const STAT_HUES = ['pink', 'cyan', 'lime', 'orange', 'violet'] // right to left, the order the agents stand in the clip above
 const PARTNERS = [ // right to left; the widest sits in the middle
-  { src: '/logos/partner-tnufa.png', alt: "מנהלת 'תנופה לצפון'", ratio: 446 / 166, size: 'h-9 lg:h-[3.6rem]' },
-  { src: '/logos/partner-revaha.png', alt: 'משרד הרווחה והביטחון החברתי', ratio: 353 / 85, size: 'h-[1.7rem] lg:h-10' },
-  { src: '/logos/partner-hizdamnut.png', alt: 'מרכז הזדמנות, מתקדמים לעבודה', ratio: 221 / 149, size: 'h-10 lg:h-16' },
+  { src: '/logos/partner-tnufa.png', alt: "מנהלת 'תנופה לצפון'", ratio: 446 / 166, size: 'h-8 lg:h-11' },
+  { src: '/logos/partner-revaha.png', alt: 'משרד הרווחה והביטחון החברתי', ratio: 353 / 85, size: 'h-6 lg:h-8' },
+  { src: '/logos/partner-hizdamnut.png', alt: 'מרכז הזדמנות, מתקדמים לעבודה', ratio: 221 / 149, size: 'h-9 lg:h-12' },
 ]
 /* A logo that waves like a flag. It is cut into vertical strips; each rises and falls a beat after its neighbour,
    and the swing grows away from the pole on the right. */
@@ -953,9 +957,6 @@ function Numbers() {
               </div>
             ))}
           </dl>
-          <ul className="flex items-center justify-center gap-x-3.5 border-t border-line px-3 py-4 sm:gap-x-10 lg:gap-x-16 lg:py-5">
-            {PARTNERS.map((l) => <li key={l.src}><Flag src={l.src} alt={l.alt} ratio={l.ratio} className={l.size} /></li>)}
-          </ul>
         </Reveal>
       </div>
     </section>
@@ -967,14 +968,13 @@ function Projects() {
   return (
     <Scene tone="lime" id="projects" className="py-9 lg:py-16">
       <div className="page">
-        <Head split sub="לאורך הקורס בונים מערכות שעובדות באמת, מאפס, ויוצאים עם תיק עבודות">פרויקטים אמיתיים, סוכנים שעובדים</Head>
+        <Head split sub="דוגמאות לפרויקטים שסטודנטים בנו בקורסים שלנו. בקורס הזה כל סטודנט בונה פרויקט גמר משלו">פרויקטים שסטודנטים שלנו בנו</Head>
       </div>
       <Reveal as="ol" stagger className="no-bar mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 pt-2 sm:px-8 lg:mx-auto lg:mt-8 lg:grid lg:max-w-page lg:grid-cols-4 lg:overflow-visible">
         {PROJECTS.map(([title, text, en], i) => (
           <li key={title} className="glass lift group w-[62%] shrink-0 snap-center overflow-hidden sm:w-[38%] lg:w-auto">
             <div className="relative aspect-square overflow-hidden bg-accent">
               <Clip name={`p${i + 1}`} alt={`סוכן בעבודה: ${title}`} />
-              <span dir="ltr" className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-0.5 text-xs font-semibold text-white" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             </div>
             <div className="px-3.5 pb-4 pt-3 sm:px-4">
               <p className="text-[0.82rem] font-semibold text-[rgb(var(--ct))]">{en}</p>
@@ -1101,7 +1101,7 @@ const NEXT_STEPS = ['משאירים פרטים', 'יועץ לימודים חוז
 const VALUE = [
   { Icon: Certificate, title: 'תעודת הסמכה ממשלתית', text: 'פיתוח פתרונות דיגיטליים לפרויקטים עסקיים, No-Code & AI' },
   { Icon: Certificate, title: 'תעודת בוגר Agents and Automation', text: 'מטעם היחידה ללימודי חוץ' },
-  { Icon: Briefcase, title: 'תיק עבודות של מערכות שעובדות', text: 'פרויקטים מעשיים ופרויקט גמר שאפשר להציג בראיון עבודה או ללקוח' },
+  { Icon: Briefcase, title: 'פרויקט גמר משלכם', text: 'מערכת עובדת שבניתם בעצמכם, ואפשר להציג בראיון עבודה או ללקוח' },
   { Icon: UsersThree, title: 'חממת התעסוקה של היחידה', text: '80%+ השמה בחממת התעסוקה שמובילה היחידה' },
   { Icon: Wrench, title: 'הכלים שהשוק עובד איתם', text: 'ChatGPT, Claude, Gemini, Make ו-n8n, בעבודה על משימות אמיתיות' },
   { Icon: Laptop, title: 'לומדים אונליין, מכל מקום', text: 'לימודים מכל מקום בארץ' },
