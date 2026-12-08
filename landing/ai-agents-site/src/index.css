@@ -69,6 +69,9 @@
 @keyframes bob { 50% { transform: translateY(-5px) rotate(-3deg); } }
 .fade-in { animation: fade-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* The hero's stills (shown when a phone will not start the film by itself) drift slowly so the picture never sits dead */
+.stills { animation: stills 14s ease-in-out infinite alternate; }
+@keyframes stills { to { transform: scale(1.07); } }
 .feed-in { animation: feed-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes feed-in { from { opacity: 0; transform: translateY(-10px) scale(0.98); } to { opacity: 1; transform: none; } }
 .live-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6); animation: live 1.8s ease-out infinite; }
@@ -100,14 +103,15 @@
 .bot { --ex: 0; --ey: 0; display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
 .bot-body { transform-origin: 50% 92%; transform: translate(calc(var(--ex) * 2.5px), calc(var(--ey) * 1.5px)) rotate(calc(var(--ex) * 5deg)); }
 .bot-eyes { transform: translate(calc(var(--ex) * 9px), calc(var(--ey) * 8px)); }
-.bot-eye { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite; animation-delay: var(--blink, 0s); }
-@keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+/* A blink is a class the bot gets for a moment (see Bot): a keyframe loop would tick every frame for every eye on the page. */
+.bot-eye { transform-box: fill-box; transform-origin: center; transition: transform 0.09s ease-in-out; }
+.bot-blink .bot-eye { transform: scaleY(0.1); }
 .bot-smile { opacity: 0; }
 .bot:hover .bot-open, .bot-happy .bot-open { opacity: 0; }
 .bot:hover .bot-smile, .bot-happy .bot-smile { opacity: 1; }
 .bot:hover, .bot-happy { animation: squish 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes squish { 0% { transform: scale(1, 1); } 30% { transform: scale(1.12, 0.86); } 60% { transform: scale(0.94, 1.08); } 100% { transform: scale(1, 1); } }
-.bot-sleepy .bot-eye { animation: none; transform: scaleY(0.28) translateY(60%); }
+.bot-sleepy .bot-eye { transform: scaleY(0.28) translateY(60%); }
 .bot-think .bot-eyes { animation: scan 0.9s ease-in-out infinite alternate; }
 @keyframes scan { from { transform: translate(-8px, -4px); } to { transform: translate(8px, -4px); } }
 
@@ -136,8 +140,9 @@
   .hero-pin > section::after { content: ''; position: absolute; inset: 0; z-index: 30; pointer-events: none; background: rgb(var(--accent)); opacity: calc(var(--out, 0) * 0.3); }
   .sheet { margin-top: -100vh; border-radius: 44px 44px 0 0; box-shadow: 0 -24px 60px -24px rgb(30 41 69 / 0.35); }
 }
-/* 2. Each panel docks into place as it scrolls in (--in runs 0 → 1 with the scroll). */
-@media (prefers-reduced-motion: no-preference) {
+/* 2. Each panel docks into place as it scrolls in (--in runs 0 → 1 with the scroll). Wide screens only:
+      on a phone a panel is several screens tall, and moving it with the scroll costs more than it gives. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .scene { transform: translateY(calc((1 - var(--in, 1)) * 90px)) scale(calc(0.92 + var(--in, 1) * 0.08)); transform-origin: 50% 0; opacity: calc(0.35 + var(--in, 1) * 0.65); }
   .band { transform: scale(calc(1.22 - var(--in, 1) * 0.22)); }
   #quiz, #contact { transform: none; opacity: 1; } /* jump targets: no docking, so a link lands exactly on them */
@@ -184,8 +189,8 @@
 }
 
 /* ---------------------------------------------------------------- A gleam that crosses a logo, masked to the logo's own shape so the page around it stays untouched. */
-.gleam::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.95) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 160% 0;
-  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; animation: gleam 5s ease-in-out infinite; animation-delay: var(--d, 0s); }
-@keyframes gleam { 0%, 60% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
-@media (prefers-reduced-motion: reduce) { .gleam::after { animation: none; } }
+.gleam > span { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
+.gleam > span::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 45%; background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.95) 50%, transparent); transform: translateX(-130%); animation: gleam 5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes gleam { 0%, 60% { transform: translateX(-130%); } 100% { transform: translateX(340%); } }
+@media (prefers-reduced-motion: reduce) { .gleam > span::after { animation: none; } }
 @media (max-width: 767px) { html { scroll-padding-top: 7rem; } }

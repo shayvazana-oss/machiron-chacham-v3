@@ -27,7 +27,7 @@ function useOnScreen(ref, options) {
 }
 
 /* ---------------------------------------------------------------- Clips.
-   A still first; the video is added only once the clip is on screen, and it plays only while it stays there.
+   A still first; the video exists only while the clip is on screen, so a long page never holds more than a few at once.
    One switch (in the hero) stops every clip and demo on the page. */
 const Motion = createContext({ motion: true, setMotion: () => {} })
 /* An iPhone in Low Power Mode (and some browsers with autoplay switched off) will not start a video on its own.
@@ -56,20 +56,18 @@ function Clip({ name, alt = '', position = 'center' }) {
   const box = useRef(null)
   const vid = useRef(null)
   const visible = useOnScreen(box, { threshold: 0.35 })
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => { if (visible) setMounted(true) }, [visible])
   const play = motion && visible
   useEffect(() => {
     const v = vid.current
     if (!v) return
-    want(v, play)
-    return () => { wanted.delete(v) }
-  }, [play, mounted])
+    want(v, true)
+    return () => { wanted.delete(v); v.pause(); v.removeAttribute('src'); v.load() } // a phone keeps only a few decoders: hand this one back
+  }, [play])
   const fit = 'absolute inset-0 h-full w-full object-cover'
   return (
     <div ref={box} className="absolute inset-0">
       <img src={IMG(name)} alt={alt} loading="lazy" decoding="async" className={fit} style={{ objectPosition: position }} />
-      {mounted && motion && <video ref={vid} src={VID(name)} muted loop playsInline preload="auto" aria-hidden="true" className={fit} style={{ objectPosition: position }} />}
+      {play && <video ref={vid} src={VID(name)} muted loop playsInline preload="auto" aria-hidden="true" className={fit} style={{ objectPosition: position }} />}
     </div>
   )
 }
@@ -167,13 +165,18 @@ const BOT = { violet: '#8B6CFF', orange: '#FF7A1A', lime: '#8FCC1F', cyan: '#2FA
 const pointer = { x: -1, y: -1, t: -1e9 }
 const bots = new Set()
 let botLoop = 0
+const touch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+let botLast = 0
 function botTick(now) {
+  if (touch && now - botLast < 66) { botLoop = bots.size ? requestAnimationFrame(botTick) : 0; return }
+  botLast = now
   let tx = pointer.x, ty = pointer.y, has = now - pointer.t < 5000
   const a = document.activeElement
   if (a && a.matches && a.matches('input, textarea') && now - pointer.t > 900) { // typing: watch the field
     const r = a.getBoundingClientRect()
     tx = r.left + r.width / 2; ty = r.top + r.height / 2; has = true
   }
+  bots.forEach((f) => f(null))
   bots.forEach((f) => f(now, tx, ty, has))
   botLoop = bots.size ? requestAnimationFrame(botTick) : 0
 }
@@ -191,15 +194,17 @@ function Bot({ hue = 'violet', mood = '', still = false, gear = '', className = 
     const el = ref.current
     if (!el || !visible || !motion || reduceMotion || still) return
     const cur = { x: 0, y: 0 }
+    let r
     const f = (now, px, py, has) => {
-      const r = el.getBoundingClientRect()
+      if (now === null) { r = el.getBoundingClientRect(); return } // first pass: measure only
       let dx, dy
       if (has) { dx = px - (r.left + r.width / 2); dy = py - (r.top + r.height / 2) }
       else { const k = now / 1000 + seed; dx = Math.sin(k * 0.8) * 260; dy = Math.cos(k * 0.55) * 150 } // nobody around: look about
       const dist = Math.hypot(dx, dy) || 1
       const reach = Math.min(1, dist / 240)
-      cur.x += ((dx / dist) * reach - cur.x) * 0.16
-      cur.y += ((dy / dist) * reach - cur.y) * 0.16
+      const k2 = touch ? 0.45 : 0.16
+      cur.x += ((dx / dist) * reach - cur.x) * k2
+      cur.y += ((dy / dist) * reach - cur.y) * k2
       el.style.setProperty('--ex', cur.x.toFixed(3))
       el.style.setProperty('--ey', cur.y.toFixed(3))
     }
@@ -207,10 +212,22 @@ function Bot({ hue = 'violet', mood = '', still = false, gear = '', className = 
     if (!botLoop) botLoop = requestAnimationFrame(botTick)
     return () => { bots.delete(f) }
   }, [visible, motion, still])
+  useEffect(() => { // blink now and then, only while on screen
+    const el = ref.current
+    if (!el || !visible || !motion || reduceMotion) return
+    let next, open
+    const blink = () => {
+      el.classList.add('bot-blink')
+      open = setTimeout(() => el.classList.remove('bot-blink'), 130)
+      next = setTimeout(blink, 2800 + Math.random() * 3600)
+    }
+    next = setTimeout(blink, 600 + seed * 180)
+    return () => { clearTimeout(next); clearTimeout(open); el.classList.remove('bot-blink') }
+  }, [visible, motion])
   const c = BOT[hue]
   return (
     <span className={`bot-wrap ${className}`} aria-hidden="true">
-      <svg ref={ref} viewBox="0 0 100 100" overflow="visible" className={`bot ${mood ? `bot-${mood}` : ''}`} style={{ '--blink': `-${seed.toFixed(2)}s` }}>
+      <svg ref={ref} viewBox="0 0 100 100" overflow="visible" className={`bot ${mood ? `bot-${mood}` : ''} ${visible ? '' : 'halt'}`} >
         <g className="bot-body">
           <circle cx="27" cy="19" r="8" fill={c} /><circle cx="73" cy="19" r="8" fill={c} />
           {gear === 'voucher' && (
@@ -520,6 +537,7 @@ function Partners({ className = '' }) {
       {PARTNERS.map((l, i) => (
         <li key={l.src} className="gleam relative shrink-0" style={{ '--m': `url(${l.src})`, '--d': `${i * 0.5}s` }}>
           <img src={l.src} alt={l.alt} width={l.w} height={l.h} decoding="async" className={`block w-auto max-w-none ${l.size}`} />
+          <span aria-hidden="true" />
         </li>
       ))}
     </ul>
@@ -583,17 +601,31 @@ function Hero({ heroRef }) {
   }, [live, film])
   useEffect(() => {
     const v = vid.current
-    if (!v || reduceMotion || !live) return
+    if (!v || reduceMotion || !live || blocked) return
     let raf
-    const tick = () => { setT(v.currentTime); raf = requestAnimationFrame(tick) }
+    const tick = () => { setT(Math.round(v.currentTime * 4) / 4); raf = requestAnimationFrame(tick) } // same value → no render
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [live, film])
+  }, [live, film, blocked])
+  useEffect(() => { // the film may not start by itself: stills from each chapter keep the story moving, at a pace a still can be read
+    if (!blocked || !live) return
+    const cs = film.chapters
+    const stay = cs.map((c, i) => Math.max(2.2, (cs[i + 1] ? cs[i + 1].t : film.len) - c.t))
+    const total = stay.reduce((x, y) => x + y, 0)
+    const start = performance.now()
+    const id = setInterval(() => {
+      let s = ((performance.now() - start) / 1000) % total, i = 0
+      while (s >= stay[i]) s -= stay[i++]
+      const end = cs[i + 1] ? cs[i + 1].t : film.len
+      setT(Math.round((cs[i].t + (s / stay[i]) * (end - cs[i].t)) * 20) / 20)
+    }, 250)
+    return () => clearInterval(id)
+  }, [blocked, live, film])
   useEffect(() => { // how far the page has slid over the film, 0 → 1
-    if (reduceMotion) return
+    if (reduceMotion || !window.matchMedia('(min-width: 1024px)').matches) return // the pin is a wide-screen effect
     const el = heroRef.current
-    let raf = 0
-    const f = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; el.style.setProperty('--out', Math.min(1, window.scrollY / window.innerHeight).toFixed(3)) }) }
+    let raf = 0, last = ''
+    const f = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; const o = Math.min(1, window.scrollY / window.innerHeight).toFixed(3); if (o !== last) { last = o; el.style.setProperty('--out', o) } }) }
     window.addEventListener('scroll', f, { passive: true })
     return () => window.removeEventListener('scroll', f)
   }, [])
@@ -614,18 +646,24 @@ function Hero({ heroRef }) {
       {/* The film, fading into the warm page on the side and bottom where the text sits */}
       <div className="relative aspect-[5/6] w-full sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto">
         <video ref={vid} key={film.name} src={VID(film.name)} poster={IMG(film.name)} muted loop playsInline preload="auto" onPlaying={() => setBlocked(false)} aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        {blocked && (
+          <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div className="stills absolute inset-0">
+              {cs.map((c, i) => <img key={c.t} src={IMG(`${film.name}-${i}`)} alt="" decoding="async" className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${i <= ci ? 'opacity-100' : 'opacity-0'}`} />)}
+            </div>
+          </div>
+        )}
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent lg:hidden" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-bg via-bg/80 to-transparent" aria-hidden="true" />
         <div className="absolute inset-y-0 right-0 hidden w-[60%] bg-gradient-to-l from-bg via-bg/90 to-transparent lg:block" aria-hidden="true" />
         {blocked && (
-          <button type="button" onClick={() => vid.current?.play().catch(() => {})} className="absolute left-1/2 top-[38%] z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 lg:left-[30%] lg:top-1/2">
-            <span className="grid h-20 w-20 place-items-center rounded-full bg-card text-ink shadow-[0_14px_40px_rgb(0_0_0/0.35)]"><Play size={30} weight="fill" className="translate-x-0.5" aria-hidden="true" /></span>
-            <span className="rounded-full bg-black/65 px-3 py-1 text-sm font-medium text-white">הפעילו את הסרט</span>
+          <button type="button" onClick={() => vid.current?.play().catch(() => {})} className="absolute left-4 top-[43%] z-20 flex min-h-11 items-center gap-2 rounded-full bg-ink/85 py-2 pl-4 pr-3 text-sm font-medium text-white sm:left-8 lg:left-10 lg:top-24">
+            <Play size={13} weight="fill" aria-hidden="true" />הפעילו את הסרט
           </button>
         )}
         <div className="absolute inset-x-0 top-4 px-5 sm:px-8 lg:hidden" aria-hidden="true">
           {caption(true)}
-          <span className="mt-2.5 block h-0.5 overflow-hidden rounded-full bg-white/30"><span className="block h-full origin-right bg-[#fff]" style={{ transform: `scaleX(${Math.min(1, t / film.len)})` }} /></span>
+          <span className="mt-2.5 block h-0.5 overflow-hidden rounded-full bg-white/30"><span className="block h-full origin-right bg-[#fff] transition-transform duration-300 ease-linear" style={{ transform: `scaleX(${Math.min(1, t / film.len)})` }} /></span>
         </div>
       </div>
 
@@ -655,7 +693,7 @@ function Hero({ heroRef }) {
               const fill = Math.max(0, Math.min(1, (t - c.t) / (end - c.t)))
               return (
                 <div key={c.t} style={{ flexGrow: end - c.t, flexBasis: 0 }}>
-                  <span className="block h-1 overflow-hidden rounded-full bg-ink/10"><span className="block h-full origin-right rounded-full bg-accent" style={{ transform: `scaleX(${fill})` }} /></span>
+                  <span className="block h-1 overflow-hidden rounded-full bg-ink/10"><span className="block h-full origin-right rounded-full bg-accent transition-transform duration-300 ease-linear" style={{ transform: `scaleX(${fill})` }} /></span>
                   <span className={`mt-1.5 block truncate text-[0.74rem] transition-colors ${i === ci ? 'font-semibold text-ink' : 'text-muted'}`}>{c.tag}</span>
                 </div>
               )
@@ -755,8 +793,10 @@ function Count({ value }) {
 /* ---------------------------------------------------------------- The tools taught in the course, on a moving belt */
 const STACK = [{ Icon: OpenAiLogo, name: 'ChatGPT' }, { logo: 'claude', name: 'Claude' }, { logo: 'googlegemini', name: 'Gemini' }, { logo: 'n8n', name: 'n8n' }, { logo: 'make', name: 'Make' }]
 function Stack() {
+  const box = useRef(null)
+  const visible = useOnScreen(box)
   return (
-    <section aria-label="הכלים בקורס">
+    <section ref={box} aria-label="הכלים בקורס" className={visible ? '' : 'halt'}>
       <div className="page flex flex-col items-center gap-4 py-6 lg:flex-row lg:gap-10">
         <p className="shrink-0 font-display text-lg font-semibold">עובדים עם הכלים שהשוק עובד איתם</p>
         <p className="sr-only">{STACK.map((t) => t.name).join(', ')}</p>
@@ -1279,17 +1319,26 @@ function Thread({ children }) {
   const [on, setOn] = useState(false)
   useEffect(() => {
     const el = box.current
-    let scenes = []
-    const measure = () => { scenes = [...el.querySelectorAll(':scope > .scene')]; update() }
-    const update = () => {
+    const wide = window.matchMedia('(min-width: 1024px)')
+    let scenes = [] // [panel, its offset in the thread, the last value written]
+    let top = 0, height = 0, lastP = '' // the thread's place in the document, measured on resize only
+    const measure = () => {
       const r = el.getBoundingClientRect()
-      const y = Math.max(0, Math.min(r.height, window.innerHeight * 0.45 - r.top))
-      if (bar.current) bar.current.style.setProperty('--p', (r.height ? y / r.height : 0).toFixed(4))
-      if (!reduceMotion) scenes.forEach((s) => { // 0 → 1 while the panel rises into the viewport
-        const top = r.top + s.offsetTop
-        s.style.setProperty('--in', Math.max(0, Math.min(1, (window.innerHeight - top) / (window.innerHeight * 0.6))).toFixed(3))
+      top = r.top + window.scrollY; height = r.height
+      scenes = [...el.querySelectorAll(':scope > .scene')].map((s) => [s, s.offsetTop, ''])
+      update()
+    }
+    const update = () => {
+      const vh = window.innerHeight
+      const rt = top - window.scrollY
+      const y = Math.max(0, Math.min(height, vh * 0.45 - rt))
+      const pr = (height ? y / height : 0).toFixed(3)
+      if (pr !== lastP && bar.current) { lastP = pr; bar.current.style.setProperty('--p', pr) }
+      if (!reduceMotion && wide.matches) scenes.forEach((sc) => { // 0 → 1 while the panel rises into the viewport
+        const v = Math.max(0, Math.min(1, (vh - rt - sc[1]) / (vh * 0.6))).toFixed(3)
+        if (v !== sc[2]) { sc[2] = v; sc[0].style.setProperty('--in', v) }
       })
-      setOn(y > 0 && y < r.height)
+      setOn(y > 0 && y < height)
     }
     let raf = 0
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update() }) }
