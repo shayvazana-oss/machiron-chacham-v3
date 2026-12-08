@@ -510,16 +510,16 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
 /* ---------------------------------------------------------------- Navigation */
 /* The three public bodies, shown beside the school's own logo. Each is a plain sharp image; a gleam crosses it now and then, masked to the logo's own shape. */
 const PARTNERS = [ // right to left
-  { src: '/logos/partner-tnufa.png', alt: "מנהלת 'תנופה לצפון'", w: 434, h: 160, size: 'h-7 md:h-8' },
-  { src: '/logos/partner-revaha.png', alt: 'משרד הרווחה והביטחון החברתי', w: 590, h: 140, size: 'h-[1.35rem] md:h-6' },
-  { src: '/logos/partner-hizdamnut.png', alt: 'מרכז הזדמנות, מתקדמים לעבודה', w: 221, h: 149, size: 'h-7 md:h-8' },
+  { src: '/logos/partner-tnufa.png', alt: "מנהלת 'תנופה לצפון'", w: 434, h: 160, size: 'h-8 lg:h-9 min-[1440px]:h-10' },
+  { src: '/logos/partner-revaha.png', alt: 'משרד הרווחה והביטחון החברתי', w: 590, h: 140, size: 'h-6 lg:h-[1.6rem] min-[1440px]:h-7' },
+  { src: '/logos/partner-hizdamnut.png', alt: 'מרכז הזדמנות, מתקדמים לעבודה', w: 221, h: 149, size: 'h-8 lg:h-9 min-[1440px]:h-10' },
 ]
 function Partners({ className = '' }) {
   return (
-    <ul className={`items-center gap-x-3.5 ${className}`}>
+    <ul className={`items-center gap-x-3 ${className}`}>
       {PARTNERS.map((l, i) => (
         <li key={l.src} className="gleam relative shrink-0" style={{ '--m': `url(${l.src})`, '--d': `${i * 0.5}s` }}>
-          <img src={l.src} alt={l.alt} width={l.w} height={l.h} decoding="async" className={`block w-auto ${l.size}`} />
+          <img src={l.src} alt={l.alt} width={l.w} height={l.h} decoding="async" className={`block w-auto max-w-none ${l.size}`} />
         </li>
       ))}
     </ul>
@@ -531,27 +531,28 @@ function Nav() {
   return (
     <>
       <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 border-line bg-bg text-ink`}>
-        <div className="page flex h-14 items-center justify-between gap-4 md:h-16">
-          <div className="flex min-w-0 items-center gap-4">
-            <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className={`h-6 w-auto sm:h-7 `} /></a>
-            <Partners className="hidden border-s border-ink/15 ps-4 md:flex" />
+        {/* Wider than the page, so the links can sit in the true centre between the logos and the buttons */}
+        <div className="mx-auto flex h-14 w-full max-w-[1720px] items-center justify-between gap-4 px-5 sm:px-8 md:h-16 min-[1360px]:grid min-[1360px]:grid-cols-[1fr_auto_1fr]">
+          <div className="flex items-center gap-3">
+            <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className={`h-6 w-auto max-w-none sm:h-7 `} /></a>
+            <Partners className="hidden border-s border-ink/15 ps-3 md:flex" />
           </div>
-          <nav className="hidden items-center gap-4 xl:flex" aria-label="ניווט ראשי">
-            {NAV_LINKS.map((l) => <a key={l.href} href={l.href} className={`whitespace-nowrap font-display text-[1.02rem] font-semibold transition-colors text-ink hover:text-accent`}>{l.label}</a>)}
+          <nav className="hidden items-center gap-5 min-[1360px]:flex" aria-label="ניווט ראשי">
+            {NAV_LINKS.map((l) => <a key={l.href} href={l.href} className={`whitespace-nowrap font-display text-[1.05rem] font-semibold transition-colors text-ink hover:text-accent`}>{l.label}</a>)}
           </nav>
-          <div className="flex items-center gap-1.5">
-            <a href={`tel:${PHONE}`} aria-label={`חיוג ${PHONE}`} title={PHONE} className="hidden h-11 w-11 place-items-center rounded-full text-accent transition-colors hover:bg-accent/10 xl:grid"><Phone size={20} weight="fill" /></a>
+          <div className="flex items-center gap-1.5 justify-self-end">
+            <a href={`tel:${PHONE}`} className="hidden items-center gap-2 px-2 font-display text-lg font-semibold min-[1360px]:flex"><Phone size={18} weight="fill" className="text-accent" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
             <a href="#quiz" className="btn btn-accent !hidden !px-4 !py-2.5 !text-base sm:!inline-flex">בדקו התאמה</a>
             <a href={`tel:${PHONE}`} aria-label={`חיוג ${PHONE}`} className={`grid h-11 w-11 place-items-center rounded-full sm:hidden text-accent`}><Phone size={22} weight="fill" /></a>
-            <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'} aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full xl:hidden">
+            <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'} aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full min-[1360px]:hidden">
               {open ? <X size={24} /> : <List size={24} />}
             </button>
           </div>
         </div>
         {/* On a phone the three logos take their own row, right under the school's logo */}
-        <div className="page flex h-10 items-start md:hidden"><Partners className="flex" /></div>
+        <div className="flex h-10 items-start px-5 md:hidden"><Partners className="flex" /></div>
       </header>
-      <div className={`fixed inset-0 z-30 bg-bg px-5 pt-28 transition-opacity duration-300 md:pt-20 xl:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+      <div className={`fixed inset-0 z-30 bg-bg px-5 pt-28 transition-opacity duration-300 md:pt-20 min-[1360px]:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
         <nav className="flex flex-col" aria-label="ניווט נייד">
           {NAV_LINKS.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-line py-4 font-display text-xl font-semibold">{l.label}</a>
