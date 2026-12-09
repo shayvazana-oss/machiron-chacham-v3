@@ -88,8 +88,8 @@ img.seal{display:block;height:auto}
 .hdr .facts span{display:block;font-size:8.5pt;color:rgba(255,255,255,.66);margin:2mm auto 0;line-height:1.3;max-width:36mm}
 
 /* ================= 2 OVERVIEW ================= */
-.ov .hdr{height:86mm;padding-top:24mm}
-.ov .body{padding:13mm 16mm 0}
+.ov .hdr{height:101mm;padding-top:22mm}
+.ov .body{padding:11mm 16mm 0}
 .route{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:1mm}
 .route .st{border-top:.9mm solid var(--c)}
 .route h3{display:flex;align-items:baseline;gap:2.2mm;font-size:13.5pt;white-space:nowrap;font-weight:800;padding:3.4mm 0 3mm}
@@ -98,7 +98,7 @@ img.seal{display:block;height:auto}
 .route ol{list-style:none;font-size:9.5pt;line-height:1.35}
 .route li{display:flex;gap:2mm;padding:2.35mm 0;border-top:.3mm solid var(--line);white-space:nowrap}
 .route li i{font-style:normal;font-weight:800;color:var(--cd);min-width:5.5mm}
-.squad{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:24mm;border-radius:6mm;color:#fff;text-align:center;background:
+.squad{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:21mm;border-radius:6mm;color:#fff;text-align:center;background:
   radial-gradient(120mm 36mm at 50% 128%,rgba(182,240,106,.22),transparent 70%),var(--deep)}
 .squad div{position:relative;padding:11.5mm 4.5mm 8.5mm;border-inline-start:.3mm solid rgba(255,255,255,.12)}
 .squad div:first-child{border:0}
@@ -385,6 +385,20 @@ img.seal{display:block;height:auto}
 .trio span{display:block;font-size:9.4pt;line-height:1.45;color:rgba(255,255,255,.78);margin-top:3mm}
 .back .cta{margin-top:13mm;text-align:right}
 .back .end{left:0;right:0;bottom:14mm;align-items:center}
+.hdr .aid{width:128mm;margin:8.5mm auto 0;padding-top:6mm;border-top:.35mm solid rgba(255,255,255,.2);font-size:12pt;font-weight:500;color:#fff;line-height:1.3}
+.hdr .aid b{font-size:15pt;font-weight:900;color:var(--hi);margin-inline-end:1mm}
+.hdr .aid small{display:block;font-size:8.6pt;font-weight:500;color:rgba(255,255,255,.6);margin-top:1.8mm}
+.how{grid-template-columns:repeat(4,1fr)}
+.how b{font-size:17pt}
+.how span{max-width:36mm;margin-inline:auto}
+.qa .hdr{height:74mm;padding-top:24mm}
+.faq{padding:15mm 16mm 0}
+.faq .q{display:grid;grid-template-columns:21mm 1fr;align-items:start;padding:9mm 0;border-top:.3mm solid var(--line)}
+.faq .q:first-child{border-top:0;padding-top:0}
+.faq .n{font-size:27pt;font-weight:900;line-height:.9;color:var(--lime-d);text-align:right}
+.faq h3{font-size:16.5pt;font-weight:900;line-height:1.2}
+.faq p{font-size:11.5pt;line-height:1.6;color:#3D4457;margin-top:2.6mm;max-width:134mm}
+.fine{position:absolute;left:16mm;right:16mm;bottom:22mm;text-align:center;font-size:8.2pt;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -417,6 +431,7 @@ img.seal{display:block;height:auto}
   <div class="hdr">
     <h2 class="h2">תגרמו ל־AI לעבוד בשבילכם,<br>לא במקומכם</h2>
     <p class="lede">12 מודולים בשלושה שלבים: מתחילים מהיסודות, עוברים לדאטה ולאוטומציה, ומסיימים בהטמעה ובפרויקט גמר. לימוד עיוני, תרגול מעשי ופרויקט אמיתי</p>
+    <p class="aid"><b>עד 90% מימון</b> לזכאים בתוכנית השוברים, כולל מילואימניקים<small>הפרטים המלאים בעמוד האחרון</small></p>
   </div>
   <div class="body">
     <div class="eyebrow"><i>01</i>המסלול, 12 מודולים ב־3 שלבים</div>
@@ -428,7 +443,7 @@ img.seal{display:block;height:auto}
       <div class="st" style="--c:var(--lime);--cd:var(--lime-d)"><h3><small>שלב 3</small>הטמעה וגמר<em class="ltr">10–12</em></h3>
         <ol><li><i>10</i>Data Validation ואבטחת מידע</li><li><i>11</i>Vibe Coding</li><li><i>12</i>פרויקט גמר</li></ol></div>
     </div>
-    <div class="eyebrow" style="margin-top:17mm"><i>02</i>מה תדעו לעשות בסוף</div>
+    <div class="eyebrow" style="margin-top:12mm"><i>02</i>מה תדעו לעשות בסוף</div>
     <div class="squad">
       <div style="--c:#B9A5FF"><img src="assets/bot-violet.png" alt=""><span class="t">AI Agents</span><h3>סוכנים שעובדים לבד</h3><p>בונים סוכן שמקבל משימה, אוסף את המידע, מפעיל את הכלים הנכונים ומחליט מה לעשות. בלי שתעמדו לו מעל הראש</p></div>
       <div style="--c:#FDA35A"><img src="assets/bot-orange.png" alt=""><span class="t">RAG · Knowledge Base</span><h3>סוכן שמכיר את העסק</h3><p>מחברים את הסוכן למסמכים ולנתונים של הארגון, כדי שיענה לפי מה שכתוב אצלכם ולא ינחש</p></div>
@@ -558,7 +573,7 @@ img.seal{display:block;height:auto}
   </div>
   <div class="sec">
     <div class="eyebrow"><i>02</i>איך לומדים</div>
-    <div class="how"><div><b>160</b><span>שעות אקדמיות</span></div><div><b>עיוני ומעשי</b><span>לימוד עיוני, תרגול מעשי ופרויקט גמר</span></div><div><b>אונליין</b><span>מכל מקום בארץ</span></div></div>
+    <div class="how"><div><b>160</b><span>שעות אקדמיות</span></div><div><b>עיוני ומעשי</b><span>לימוד עיוני, תרגול מעשי ופרויקט גמר</span></div><div><b>אונליין</b><span>מכל מקום בארץ</span></div><div><b>מרצים מהשטח</b><span>ידע עשיר מהתעשייה וניסיון רב בהוראה</span></div></div>
   </div>
   <div class="sec">
     <div class="who">
@@ -569,7 +584,23 @@ img.seal{display:block;height:auto}
   <div class="run"><span><b>סוכני AI ואוטומציה</b> · פרטים</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">07</span></span></div>
 </section>
 
-<!-- ============ 8. BACK ============ -->
+<!-- ============ 8. QUESTIONS ============ -->
+<section class="page qa">
+  <div class="hdr">
+    <h2 class="h2">שאלות ותשובות</h2>
+    <p class="lede">מה ששואלים לפני שמתחילים</p>
+  </div>
+  <div class="faq">
+    <div class="q"><div class="n ltr">01</div><div><h3>אין לי רקע טכני, זה בשבילי?</h3><p>כן. הקורס בנוי גם לאנשי שיווק, מכירות, יועצים ובעלי עסקים. עובדים עם כלי <span style="white-space:nowrap">No-Code</span> כמו Make ו-n8n, ותנאי הקבלה הם יכולת בסיסית בעבודת מחשב ואנגלית ברמה בסיסית</p></div></div>
+    <div class="q"><div class="n ltr">02</div><div><h3>אני עובד, אפשר לשלב את זה?</h3><p>הלימודים אונליין, מכל מקום בארץ. את מערכת השעות המדויקת תקבלו בשיחת הייעוץ</p></div></div>
+    <div class="q"><div class="n ltr">03</div><div><h3>AI משתנה כל חודש, מה שאלמד לא יתיישן?</h3><p>הכלים מתחלפים, היכולת נשארת. לומדים לאפיין תהליך, לחבר בין מערכות ולבנות סוכן. את זה לוקחים לכל כלי חדש שיגיע</p></div></div>
+    <div class="q"><div class="n ltr">04</div><div><h3>איך בודקים זכאות לפיקדון או לשוברים?</h3><p>משאירים פרטים או מתקשרים ל־<span class="ltr">*3068</span>. בשיחת הייעוץ בודקים יחד את המסלול המתאים לכם</p></div></div>
+  </div>
+  <p class="fine">ייתכנו שינויים בתוכנית הלימודים ובכלים הנלמדים, בהתאם להתפתחות התחום</p>
+  <div class="run"><span><b>סוכני AI ואוטומציה</b> · שאלות ותשובות</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">08</span></span></div>
+</section>
+
+<!-- ============ 9. BACK ============ -->
 <section class="page back">
   <h2 class="h2">לאן ממשיכים מכאן</h2>
   <div class="roles">
