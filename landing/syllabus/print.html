@@ -495,6 +495,15 @@ img.seal{display:block;height:auto}
 .faq .n{font-size:25pt}
 .faq h3{font-size:16pt}
 .faq p{font-size:11.5pt;margin-top:2.2mm;max-width:150mm}
+
+/* v13: the tools' own marks */
+.kit li{display:flex;align-items:center;justify-content:flex-end;gap:3mm;padding:2.1mm 0}
+.kit li i{flex:none;width:9.5mm;height:9.5mm;border-radius:2.4mm;background:#fff;box-shadow:inset 0 0 0 .3mm var(--line);display:grid;place-items:center}
+.kit li i img{width:5.8mm;height:5.8mm;display:block}
+.lgs{display:inline-flex;gap:1.6mm;vertical-align:-1mm}
+.lgs img{width:4.2mm;height:4.2mm;display:block}
+.chat .ai .tg{display:flex;justify-content:space-between;align-items:center;direction:ltr}
+.node .hd .tg .lgs{margin-right:2mm}
 </style>
 </head>
 <body>
@@ -569,7 +578,7 @@ img.seal{display:block;height:auto}
   <div class="chat">
     <div class="msg"><div class="me"><small>מודול 01</small>מבוא לעולם הפתרונות הדיגיטליים ו-NoCode</div><div class="ai"><div>מה זה בכלל פתרון דיגיטלי, למה עסקים רצים לאוטומציה, ואיך בונים מערכת חכמה בלי לכתוב קוד כבד<span class="tg">No-Code Fundamentals</span></div><img src="assets/bot-violet.png" alt=""></div></div>
     <div class="msg"><div class="me"><small>מודול 02</small>אפיון תהליכים ופתרונות דיגיטליים</div><div class="ai"><div>מבינים מה העסק באמת צריך, והופכים תהליך מבולגן לתוכנית עבודה שאפשר לבנות ממנה<span class="tg">Process Design</span></div><img src="assets/bot-violet.png" alt=""></div></div>
-    <div class="msg"><div class="me"><small>מודול 03</small>הנדסת פרומפטים ועבודה עם מודלי שפה גדולים</div><div class="ai"><div>איך מבקשים מ-Gemini, מ-ChatGPT ומ-Claude בדיוק את מה שצריך, ומקבלים תוצאה טובה שוב ושוב<span class="tg">Prompt Engineering · LLMs</span></div><img src="assets/bot-violet.png" alt=""></div></div>
+    <div class="msg"><div class="me"><small>מודול 03</small>הנדסת פרומפטים ועבודה עם מודלי שפה גדולים</div><div class="ai"><div>איך מבקשים מ-Gemini, מ-ChatGPT ומ-Claude בדיוק את מה שצריך, ומקבלים תוצאה טובה שוב ושוב<span class="tg">Prompt Engineering · LLMs<span class="lgs"><img src="assets/chatgpt.svg" alt=""><img src="assets/claude.svg" alt=""><img src="assets/googlegemini.svg" alt=""></span></span></div><img src="assets/bot-violet.png" alt=""></div></div>
     <div class="msg"><div class="me"><small>מודול 04</small>בניית יישומים ודפי נחיתה</div><div class="ai"><div>מרעיון לדף נחיתה, לממשק או לאפליקציה שנראים מקצועי ועובדים<span class="tg">Apps &amp; Landing Pages</span></div><img src="assets/bot-violet.png" alt=""></div></div>
   </div>
   <div class="run"><span><b>סוכני AI ואוטומציה</b> · שלב 1</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">03</span></span></div>
@@ -594,7 +603,7 @@ img.seal{display:block;height:auto}
     <svg data-links="1" viewBox="0 0 178 146"></svg>
     <div class="node r" style="top:0"><div class="hd"><b>05</b><span class="tg">AI Content &amp; Research</span></div><h3>יצירת תוכן ומחקר נתונים באמצעות AI</h3><p>כותבים תוכן שיווקי ותפעולי, חוקרים נתונים ובונים דוחות BI ולוחות בקרה</p></div>
     <div class="node l" style="top:28mm"><div class="hd"><b>06</b><span class="tg">AI Data Analysis · BI</span></div><h3>מחקר וניתוח נתונים באמצעות כלי AI</h3><p>מנתחים נתונים, מזהים דפוסים ומוציאים מסקנות שאפשר לפעול לפיהן</p></div>
-    <div class="node r" style="top:56mm"><div class="hd"><b>07</b><span class="tg">Workflows · Make · n8n</span></div><h3>בניית תרחישי אוטומציה ב-Make וב-n8n</h3><p>מחברים כלים וטריגרים לתהליכים שרצים לבד ברקע, בלי שמישהו נוגע בהם</p></div>
+    <div class="node r" style="top:56mm"><div class="hd"><b>07</b><span class="tg"><span class="lgs"><img src="assets/make.svg" alt=""><img src="assets/n8n.svg" alt=""></span>Workflows · Make · n8n</span></div><h3>בניית תרחישי אוטומציה ב-Make וב-n8n</h3><p>מחברים כלים וטריגרים לתהליכים שרצים לבד ברקע, בלי שמישהו נוגע בהם</p></div>
     <div class="node l hot" style="top:84mm"><div class="hd"><b>08</b><span class="tg">AI Agents · API · JSON</span></div><h3>שילוב סוכן AI או צ'אטבוט בתהליך אוטומטי</h3><p>משלבים סוכן שמגיב, מנתח ומחליט, ומעבירים מידע בין מערכות עם API ו-JSON</p></div>
     <div class="node r" style="top:112mm"><div class="hd"><b>09</b><span class="tg">CRM &amp; Integrations</span></div><h3>חיבור מערכות עסקיות חיצוניות</h3><p>ה-CRM, הדיוור, הטפסים והניהול מדברים זה עם זה. בלי כפילויות ובלי להקליד פעמיים</p></div>
   </div>
@@ -670,9 +679,9 @@ img.seal{display:block;height:auto}
   <div class="sec">
     <div class="eyebrow"><i>01</i>הכלים שעובדים איתם</div>
     <div class="kit">
-      <div style="--c:var(--violet)"><h4>מודלי שפה</h4><ul><li>ChatGPT</li><li>Claude</li><li>Gemini</li></ul></div>
-      <div style="--c:var(--cyan)"><h4>אוטומציה ובנייה</h4><ul><li>Make</li><li>n8n</li><li>Vibe Coding</li></ul></div>
-      <div style="--c:var(--lime)"><h4>חיבורים ונתונים</h4><ul><li>API · JSON</li><li>CRM</li><li>BI</li></ul></div>
+      <div style="--c:var(--violet)"><h4>מודלי שפה</h4><ul><li><span>ChatGPT</span><i><img src="assets/chatgpt.svg" alt=""></i></li><li><span>Claude</span><i><img src="assets/claude.svg" alt=""></i></li><li><span>Gemini</span><i><img src="assets/googlegemini.svg" alt=""></i></li></ul></div>
+      <div style="--c:var(--cyan)"><h4>אוטומציה ובנייה</h4><ul><li><span>Make</span><i><img src="assets/make.svg" alt=""></i></li><li><span>n8n</span><i><img src="assets/n8n.svg" alt=""></i></li><li><span>Vibe Coding</span><i><img src="assets/i-code.svg" alt=""></i></li></ul></div>
+      <div style="--c:var(--lime)"><h4>חיבורים ונתונים</h4><ul><li><span>API · JSON</span><i><img src="assets/i-api.svg" alt=""></i></li><li><span>CRM</span><i><img src="assets/i-crm.svg" alt=""></i></li><li><span>BI</span><i><img src="assets/i-bi.svg" alt=""></i></li></ul></div>
     </div>
   </div>
   <div class="sec">
