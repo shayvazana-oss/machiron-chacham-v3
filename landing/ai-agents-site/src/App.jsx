@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft, Phone, Pause, Play, List, X, CheckCircle, Check, Certificate, CaretDown,
+  ArrowLeft, Pause, Play, List, X, CheckCircle, Check, Certificate, CaretDown,
   OpenAiLogo, Lightning, Megaphone, Clock, Globe, PaperPlaneRight, Sparkle, Briefcase, UsersThree, Wrench, Laptop, ChatsCircle,
 } from '@phosphor-icons/react'
 import { isLive, track } from './track.js'
 import {
-  IMG, VID, LOGO, PHONE, PRIVACY_URL, TERMS_URL, NAV_LINKS, STATS, AUDIENCE, ADMISSION, CAPABILITIES,
+  IMG, VID, LOGO, PRIVACY_URL, TERMS_URL, NAV_LINKS, STATS, AUDIENCE, ADMISSION, CAPABILITIES,
   PROJECTS, PHASES, ROLES, CERTS, FORM_TRACKS, FAQS,
 } from './data.js'
 
@@ -484,7 +484,7 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
       done()
     } catch {
       setStatus('idle')
-      setErrors({ form: `השליחה לא הצליחה. נסו שוב, או חייגו ${PHONE}` })
+      setErrors({ form: 'השליחה לא הצליחה. נסו שוב בעוד רגע' })
     }
   }
   if (status === 'sent') {
@@ -550,18 +550,16 @@ function Nav() {
     <>
       <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 border-line bg-bg text-ink`}>
         {/* Wider than the page, so the links can sit in the true centre between the logos and the buttons */}
-        <div className="mx-auto flex h-14 w-full max-w-[1720px] items-center justify-between gap-4 px-5 sm:px-8 md:h-16 min-[1360px]:grid min-[1360px]:grid-cols-[1fr_auto_1fr]">
+        <div className="mx-auto flex h-14 w-full max-w-[1720px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 sm:px-8 md:h-16 min-[1360px]:grid min-[1360px]:grid-cols-[1fr_auto_1fr]">
           <div className="flex items-center gap-3">
-            <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className={`h-6 w-auto max-w-none sm:h-7 `} /></a>
+            <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className={`h-[22px] w-auto max-w-none sm:h-7 `} /></a>
             <Partners className="hidden border-s border-ink/15 ps-3 md:flex" />
           </div>
           <nav className="hidden items-center gap-5 min-[1360px]:flex" aria-label="ניווט ראשי">
             {NAV_LINKS.map((l) => <a key={l.href} href={l.href} className={`whitespace-nowrap font-display text-[1.05rem] font-semibold transition-colors text-ink hover:text-accent`}>{l.label}</a>)}
           </nav>
           <div className="flex items-center gap-1.5 justify-self-end">
-            <a href={`tel:${PHONE}`} className="hidden items-center gap-2 px-2 font-display text-lg font-semibold min-[1360px]:flex"><Phone size={18} weight="fill" className="text-accent" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
-            <a href="#quiz" className="btn btn-accent !hidden !px-4 !py-2.5 !text-base sm:!inline-flex">בדקו התאמה</a>
-            <a href={`tel:${PHONE}`} aria-label={`חיוג ${PHONE}`} className={`grid h-11 w-11 place-items-center rounded-full sm:hidden text-accent`}><Phone size={22} weight="fill" /></a>
+            <a href="#quiz" className="btn btn-accent !gap-1.5 !px-3 !py-2 !text-[0.95rem] sm:!px-6 sm:!py-2.5 sm:!text-lg">השאירו פרטים<span className="hidden sm:inline-flex"><Arrow /></span></a>
             <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'} aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full min-[1360px]:hidden">
               {open ? <X size={24} /> : <List size={24} />}
             </button>
@@ -1125,7 +1123,6 @@ function Faq() {
           <li className="flex flex-col items-start gap-3 px-1 pt-3 sm:flex-row sm:items-center sm:gap-5">
             <p className="text-lg font-semibold">יש לכם שאלה אחרת?</p>
             <a href="#quiz" className="btn btn-accent w-full sm:w-auto">דברו עם יועץ לימודים<Arrow /></a>
-            <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 text-lg font-semibold"><Phone size={18} weight="fill" className="text-accent" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
           </li>
         </Reveal>
       </div>
@@ -1235,7 +1232,6 @@ function Quiz({ quizRef, id = 'quiz', place = 'quiz', closing = false }) {
                   <li key={t} className="flex items-center gap-3 sm:text-lg"><span dir="ltr" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent font-semibold text-white">{i + 1}</span>{t}</li>
                 ))}
               </ol>
-              <a href={`tel:${PHONE}`} className="mt-5 inline-flex items-center gap-2 self-start text-lg font-semibold">מעדיפים לדבר? <Phone size={20} weight="fill" className="text-accent" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
               <div className="media mt-8 hidden aspect-video lg:block">
                 <Clip name="f-done" position="50% 40%" alt="אדם יושב עם כוס קפה ליד המחשב, וחמשת הסוכנים עומדים על השולחן לידו" />
               </div>
@@ -1383,8 +1379,7 @@ function StickyBar({ heroRef, contactRef, offerRef }) {
   const show = ready && !heroOn && !contactOn && !offerOn
   return (
     <div className={`fixed inset-x-0 bottom-0 z-30 flex gap-2 bg-bg p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-[0_-1px_0_rgb(var(--line))] transition-transform duration-500 md:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}>
-      <a href={`tel:${PHONE}`} className="btn flex-[0.7] ring-1 ring-inset ring-line"><Phone size={18} weight="bold" aria-hidden="true" /><span dir="ltr">{PHONE}</span></a>
-      <a href="#quiz" className="btn btn-accent flex-1">בדקו התאמה</a>
+      <a href="#quiz" className="btn btn-accent flex-1">בדקו התאמה ב־30 שניות<Arrow /></a>
     </div>
   )
 }
