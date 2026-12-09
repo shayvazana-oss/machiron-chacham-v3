@@ -399,6 +399,32 @@ img.seal{display:block;height:auto}
 .faq h3{font-size:16.5pt;font-weight:900;line-height:1.2}
 .faq p{font-size:11.5pt;line-height:1.6;color:#3D4457;margin-top:2.6mm;max-width:134mm}
 .fine{position:absolute;left:16mm;right:16mm;bottom:22mm;text-align:center;font-size:8.2pt;color:var(--muted)}
+/* page 2: a short title, the funding as a ribbon on the seam, the three stages closing on one line */
+.ov .hdr{height:auto;padding:19mm 16mm 13mm}
+.ov .hdr::after{display:none}
+.ov .hdr .h2{font-size:35pt}
+.ov .hdr .h2 span{color:var(--hi)}
+.ribbon{background:var(--hi);color:var(--deep);text-align:center;font-size:11.5pt;font-weight:600;padding:3.3mm 16mm 3.7mm;line-height:1.3}
+.ribbon b{font-size:13.5pt;font-weight:900;margin-inline-end:.8mm}
+.ribbon small{font-size:8.8pt;font-weight:700;opacity:.72;margin-inline-start:4mm;padding-inline-start:4mm;border-inline-start:.35mm solid rgba(11,18,38,.35)}
+.ov .body{padding-top:12mm}
+.route .st{display:flex;flex-direction:column}
+.route ol{flex:1}
+.route .pg{display:flex;justify-content:space-between;border-top:.3mm solid var(--line);padding-top:2.6mm;margin-top:1mm;font-size:8.4pt;font-weight:800;color:var(--cd)}
+.route .pg span:last-child{color:var(--muted)}
+/* page 6: the graduate on one side, the project on the other */
+.pj .hdr{height:106mm;padding:0;text-align:right;background:var(--deep)}
+.pj .hdr .ph{position:absolute;left:0;top:0;bottom:0;width:92mm;background:url(assets/m-grad.jpg) 44% 45%/cover}
+.pj .hdr .tx{position:absolute;right:16mm;left:104mm;top:15mm}
+.pj .hdr .kick{letter-spacing:.06em}
+.pj .hdr .h2{font-size:45pt;line-height:1;letter-spacing:-.01em}
+.pj .hdr .lede{margin:5mm 0 0;max-width:none;font-size:12pt;line-height:1.5;color:rgba(255,255,255,.8)}
+.path4{list-style:none;counter-reset:s;display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;margin-top:8mm}
+.path4 li{counter-increment:s;display:flex;align-items:baseline;gap:3mm;padding:3mm 0;border-top:.35mm solid rgba(255,255,255,.2);font-size:12pt;font-weight:700;white-space:nowrap}
+.path4 li::before{content:"0" counter(s);direction:ltr;unicode-bidi:isolate;font-size:16pt;font-weight:900;color:var(--hi)}
+.pj .body{padding-top:11mm}
+.gal .im{aspect-ratio:3/2}
+.gal{gap:9mm 6mm}
 </style>
 </head>
 <body>
@@ -429,21 +455,22 @@ img.seal{display:block;height:auto}
 <!-- ============ 2. OVERVIEW ============ -->
 <section class="page ov">
   <div class="hdr">
-    <h2 class="h2">תגרמו ל־AI לעבוד בשבילכם,<br>לא במקומכם</h2>
-    <p class="lede">12 מודולים בשלושה שלבים: מתחילים מהיסודות, עוברים לדאטה ולאוטומציה, ומסיימים בהטמעה ובפרויקט גמר. לימוד עיוני, תרגול מעשי ופרויקט אמיתי</p>
-    <p class="aid"><b>עד 90% מימון</b> לזכאים בתוכנית השוברים, כולל מילואימניקים<small>הפרטים המלאים בעמוד האחרון</small></p>
+    <div class="kick">על הקורס</div>
+    <h2 class="h2">תגרמו ל־AI לעבוד בשבילכם,<br><span>לא במקומכם</span></h2>
+    <p class="lede">לימוד עיוני, תרגול מעשי ופרויקט אמיתי</p>
   </div>
+  <div class="ribbon"><b>עד 90% מימון</b> לזכאים בתוכנית השוברים, כולל מילואימניקים<small>הפרטים בעמוד האחרון</small></div>
   <div class="body">
     <div class="eyebrow"><i>01</i>המסלול, 12 מודולים ב־3 שלבים</div>
     <div class="route">
       <div class="st" style="--c:var(--violet);--cd:var(--violet-d)"><h3><small>שלב 1</small>יסודות<em class="ltr">01–04</em></h3>
-        <ol><li><i>01</i>מבוא לפתרונות דיגיטליים ו-NoCode</li><li><i>02</i>אפיון תהליכים ופתרונות</li><li><i>03</i>הנדסת פרומפטים ומודלי שפה</li><li><i>04</i>בניית יישומים ודפי נחיתה</li></ol></div>
+        <ol><li><i>01</i>מבוא לפתרונות דיגיטליים ו-NoCode</li><li><i>02</i>אפיון תהליכים ופתרונות</li><li><i>03</i>הנדסת פרומפטים ומודלי שפה</li><li><i>04</i>בניית יישומים ודפי נחיתה</li></ol><div class="pg"><span>4 מודולים</span><span>עמוד 3</span></div></div>
       <div class="st" style="--c:var(--cyan);--cd:var(--cyan-d)"><h3><small>שלב 2</small>דאטה ואוטומציה<em class="ltr">05–09</em></h3>
-        <ol><li><i>05</i>תוכן ומחקר נתונים עם AI</li><li><i>06</i>ניתוח נתונים בכלי AI</li><li><i>07</i>אוטומציה ב-Make וב-n8n</li><li><i>08</i>סוכן AI בתהליך אוטומטי</li><li><i>09</i>חיבור מערכות עסקיות</li></ol></div>
+        <ol><li><i>05</i>תוכן ומחקר נתונים עם AI</li><li><i>06</i>ניתוח נתונים בכלי AI</li><li><i>07</i>אוטומציה ב-Make וב-n8n</li><li><i>08</i>סוכן AI בתהליך אוטומטי</li><li><i>09</i>חיבור מערכות עסקיות</li></ol><div class="pg"><span>5 מודולים</span><span>עמוד 4</span></div></div>
       <div class="st" style="--c:var(--lime);--cd:var(--lime-d)"><h3><small>שלב 3</small>הטמעה וגמר<em class="ltr">10–12</em></h3>
-        <ol><li><i>10</i>Data Validation ואבטחת מידע</li><li><i>11</i>Vibe Coding</li><li><i>12</i>פרויקט גמר</li></ol></div>
+        <ol><li><i>10</i>Data Validation ואבטחת מידע</li><li><i>11</i>Vibe Coding</li><li><i>12</i>פרויקט גמר</li></ol><div class="pg"><span>3 מודולים</span><span>עמוד 5</span></div></div>
     </div>
-    <div class="eyebrow" style="margin-top:12mm"><i>02</i>מה תדעו לעשות בסוף</div>
+    <div class="eyebrow" style="margin-top:13mm"><i>02</i>מה תדעו לעשות בסוף</div>
     <div class="squad">
       <div style="--c:#B9A5FF"><img src="assets/bot-violet.png" alt=""><span class="t">AI Agents</span><h3>סוכנים שעובדים לבד</h3><p>בונים סוכן שמקבל משימה, אוסף את המידע, מפעיל את הכלים הנכונים ומחליט מה לעשות. בלי שתעמדו לו מעל הראש</p></div>
       <div style="--c:#FDA35A"><img src="assets/bot-orange.png" alt=""><span class="t">RAG · Knowledge Base</span><h3>סוכן שמכיר את העסק</h3><p>מחברים את הסוכן למסמכים ולנתונים של הארגון, כדי שיענה לפי מה שכתוב אצלכם ולא ינחש</p></div>
@@ -533,10 +560,13 @@ img.seal{display:block;height:auto}
 <!-- ============ 6. PROJECTS ============ -->
 <section class="page pj">
   <div class="hdr">
-    <div class="kick">מודול 12</div>
-    <h2 class="h2">פרויקט הגמר</h2>
-    <p class="lede">כל סטודנט בוחר בעיה אמיתית מעסק, מתכנן לה פתרון, בונה אותו ומציג דמו</p>
-    <ol class="path"><li>אפיון</li><li>תוכן ודאטה</li><li>אוטומציה וממשק</li><li>הצגת דמו</li></ol>
+    <div class="ph"></div>
+    <div class="tx">
+      <div class="kick">מודול 12 · <span class="ltr">CAPSTONE PROJECT</span></div>
+      <h2 class="h2">פרויקט הגמר</h2>
+      <p class="lede">כל סטודנט בוחר בעיה אמיתית מעסק, מתכנן לה פתרון, בונה אותו ומציג דמו</p>
+      <ol class="path4"><li>אפיון</li><li>תוכן ודאטה</li><li>אוטומציה וממשק</li><li>הצגת דמו</li></ol>
+    </div>
   </div>
   <div class="body">
     <div class="eyebrow">דוגמאות לפרויקטים שסטודנטים בנו בקורסים שלנו</div>
