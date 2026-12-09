@@ -88,24 +88,24 @@ img.seal{display:block;height:auto}
 .hdr .facts span{display:block;font-size:8.5pt;color:rgba(255,255,255,.66);margin:2mm auto 0;line-height:1.3;max-width:36mm}
 
 /* ================= 2 OVERVIEW ================= */
-.ov .hdr{height:106mm}
-.ov .body{padding:11mm 16mm 0}
+.ov .hdr{height:86mm;padding-top:24mm}
+.ov .body{padding:13mm 16mm 0}
 .route{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:1mm}
 .route .st{border-top:.9mm solid var(--c)}
-.route h3{display:flex;align-items:baseline;gap:2.2mm;font-size:13pt;font-weight:800;padding:3mm 0 2.6mm}
-.route h3 small{font-size:7.5pt;font-weight:800;color:var(--cd)}
-.route h3 em{font-style:normal;margin-inline-start:auto;font-size:7.5pt;font-weight:600;color:var(--muted)}
-.route ol{list-style:none;font-size:8.7pt;line-height:1.35}
-.route li{display:flex;gap:2mm;padding:1.75mm 0;border-top:.3mm solid var(--line);white-space:nowrap}
+.route h3{display:flex;align-items:baseline;gap:2.2mm;font-size:13.5pt;white-space:nowrap;font-weight:800;padding:3.4mm 0 3mm}
+.route h3 small{font-size:8.2pt;font-weight:800;color:var(--cd)}
+.route h3 em{font-style:normal;margin-inline-start:auto;font-size:8.2pt;font-weight:600;color:var(--muted)}
+.route ol{list-style:none;font-size:9.5pt;line-height:1.35}
+.route li{display:flex;gap:2mm;padding:2.35mm 0;border-top:.3mm solid var(--line);white-space:nowrap}
 .route li i{font-style:normal;font-weight:800;color:var(--cd);min-width:5.5mm}
-.squad{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:17mm;border-radius:6mm;color:#fff;text-align:center;background:
+.squad{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:24mm;border-radius:6mm;color:#fff;text-align:center;background:
   radial-gradient(120mm 36mm at 50% 128%,rgba(182,240,106,.22),transparent 70%),var(--deep)}
-.squad div{position:relative;padding:9.5mm 4.5mm 7mm;border-inline-start:.3mm solid rgba(255,255,255,.12)}
+.squad div{position:relative;padding:11.5mm 4.5mm 8.5mm;border-inline-start:.3mm solid rgba(255,255,255,.12)}
 .squad div:first-child{border:0}
-.squad img{position:absolute;top:-15.5mm;right:50%;transform:translateX(50%);width:19mm}
-.squad .t{display:block;font-size:7.2pt;font-weight:800;color:var(--c);direction:ltr;unicode-bidi:isolate}
-.squad h3{font-size:12pt;font-weight:800;line-height:1.2;margin-top:1mm;min-height:2.4em;display:grid;place-items:center}
-.squad p{font-size:8.6pt;color:rgba(255,255,255,.76);line-height:1.5;margin-top:1.5mm}
+.squad img{position:absolute;top:-19mm;right:50%;transform:translateX(50%);width:23mm}
+.squad .t{display:block;font-size:7.8pt;font-weight:800;color:var(--c);direction:ltr;unicode-bidi:isolate}
+.squad h3{font-size:13.5pt;font-weight:800;line-height:1.2;margin-top:1mm;min-height:2.4em;display:grid;place-items:center}
+.squad p{font-size:9.4pt;color:rgba(255,255,255,.8);line-height:1.5;margin-top:2mm}
 
 /* ================= STAGES (shared header) ================= */
 .stage .band{position:relative;height:90mm;color:#fff;padding:13mm 16mm 0;background:
@@ -334,7 +334,57 @@ img.seal{display:block;height:auto}
   url(assets/cover-heroes.jpg) center/cover}
 .cover .title{top:43mm}
 .cover h1{font-size:84pt}
-.prompt{top:120mm}
+.cover .en{font-size:14.5pt;font-weight:800;color:#fff;margin-top:4.5mm;letter-spacing:.2em}
+.prompt{top:123mm}
+.prompt small{top:-8.2mm;font-size:11pt;font-weight:700;color:var(--hi)}
+
+/* ================= v10: a document, not a site =================
+   Every inner page opens with its title band and closes with the same footer. One topic per page. No fades between paper and picture. */
+.hdr{background:radial-gradient(125mm 62mm at 50% 122%,rgba(182,240,106,.26),transparent 70%),var(--deep)}
+.hdr .kick{font-size:9.5pt;font-weight:800;letter-spacing:.08em;color:var(--hi);margin-bottom:2.5mm}
+.prog{position:relative;display:flex;align-items:center;gap:1.6mm;height:5.5mm}
+.prog b{font-size:9.5pt;font-weight:800;letter-spacing:.03em;margin-inline-end:2.6mm}
+.prog i{width:13mm;height:1mm;border-radius:.5mm;background:rgba(255,255,255,.22)}
+.prog i.f{background:var(--g)}
+.stage .band .meta .rng{direction:ltr;unicode-bidi:isolate;font-size:10pt;font-weight:700;color:rgba(255,255,255,.62);padding-right:3.5mm;border-right:.3mm solid rgba(255,255,255,.3)}
+.chat{gap:5.6mm;padding-top:15mm}
+.chat .msg{gap:2.4mm}
+.chat .me{font-size:12.5pt;padding:2.8mm 5mm 3.2mm}
+.chat .ai div{font-size:10.6pt;padding:3mm 5mm 3.2mm}
+.wf{margin-top:27mm}
+.mods{padding:25mm 16mm 0}
+.mods .m{display:grid;grid-template-columns:31mm 1fr;align-items:start;padding:13mm 0;border-top:.3mm solid var(--line)}
+.mods .m:first-child{border-top:0;padding-top:0}
+.mods .no{font-size:56pt;font-weight:900;line-height:.82;letter-spacing:-.02em;color:var(--lime-d);text-align:right}
+.mods h3{font-size:19pt;font-weight:900;line-height:1.15}
+.mods .tg{display:block;text-align:right;margin-top:1.6mm;font-size:8.6pt}
+.mods p{font-size:11.5pt;line-height:1.55;color:#3D4457;margin-top:3mm;max-width:118mm}
+.mods .more{display:inline-block;margin-top:4mm;font-size:9.5pt;font-weight:800;color:var(--navy);border-bottom:.5mm solid var(--lime)}
+.pj .hdr{height:auto;padding-bottom:13mm}
+.path{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s;margin:10mm auto 0;max-width:160mm}
+.path li{position:relative;padding-top:11.5mm;font-size:11.5pt;font-weight:700;counter-increment:s}
+.path li::before{content:counter(s);position:absolute;top:0;right:50%;transform:translateX(50%);width:8.5mm;height:8.5mm;border-radius:50%;border:.4mm solid var(--hi);color:var(--hi);background:var(--deep);font-size:10pt;font-weight:900;display:grid;place-items:center}
+.path li + li::after{content:"";position:absolute;top:4.1mm;right:calc(-50% + 4.25mm);width:calc(100% - 8.5mm);height:.4mm;background:rgba(182,240,106,.55)}
+.pj .body{padding:12mm 16mm 0}
+.gal{grid-template-columns:repeat(3,1fr);gap:10mm 6mm;padding:0;margin-top:1.5mm}
+.gal .im{aspect-ratio:4/3;border-radius:3.5mm}
+.gal .lbl{font-size:8pt;margin-top:3.4mm}
+.gal h3{font-size:12pt;min-height:2.5em}
+.gal p{font-size:9.4pt;min-height:2.9em}
+.back{background:radial-gradient(130mm 100mm at 50% 104%,rgba(182,240,106,.3),transparent 70%),var(--deep);text-align:center}
+.back .h2{padding-top:24mm;font-size:33pt;font-weight:900;line-height:1.06}
+.roles{display:block;margin:10mm auto 0;width:134mm}
+.roles div{padding:3.1mm 0;border-top:.3mm solid rgba(255,255,255,.16)}
+.roles div:last-child{border-bottom:.3mm solid rgba(255,255,255,.16)}
+.roles b{font-size:12pt;font-weight:700;display:block}
+.roles span{font-size:8.6pt;color:rgba(255,255,255,.6)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin:13mm 16mm 0}
+.trio div{padding:0 5mm;border-inline-start:.35mm solid rgba(255,255,255,.18)}
+.trio div:first-child{border:0}
+.trio b{display:block;font-size:27pt;font-weight:900;line-height:1;color:var(--hi)}
+.trio span{display:block;font-size:9.4pt;line-height:1.45;color:rgba(255,255,255,.78);margin-top:3mm}
+.back .cta{margin-top:13mm;text-align:right}
+.back .end{left:0;right:0;bottom:14mm;align-items:center}
 </style>
 </head>
 <body>
@@ -367,12 +417,6 @@ img.seal{display:block;height:auto}
   <div class="hdr">
     <h2 class="h2">תגרמו ל־AI לעבוד בשבילכם,<br>לא במקומכם</h2>
     <p class="lede">12 מודולים בשלושה שלבים: מתחילים מהיסודות, עוברים לדאטה ולאוטומציה, ומסיימים בהטמעה ובפרויקט גמר. לימוד עיוני, תרגול מעשי ופרויקט אמיתי</p>
-    <div class="facts">
-      <div><b>160</b><span>שעות אקדמיות</span></div>
-      <div><b>12</b><span>מודולים</span></div>
-      <div><b>1</b><span>פרויקט גמר אישי</span></div>
-      <div><b class="ltr">80%+</b><span>השמה בחממת התעסוקה שמובילה היחידה</span></div>
-    </div>
   </div>
   <div class="body">
     <div class="eyebrow"><i>01</i>המסלול, 12 מודולים ב־3 שלבים</div>
@@ -384,7 +428,7 @@ img.seal{display:block;height:auto}
       <div class="st" style="--c:var(--lime);--cd:var(--lime-d)"><h3><small>שלב 3</small>הטמעה וגמר<em class="ltr">10–12</em></h3>
         <ol><li><i>10</i>Data Validation ואבטחת מידע</li><li><i>11</i>Vibe Coding</li><li><i>12</i>פרויקט גמר</li></ol></div>
     </div>
-    <div class="eyebrow" style="margin-top:11mm"><i>02</i>מה תדעו לעשות בסוף</div>
+    <div class="eyebrow" style="margin-top:17mm"><i>02</i>מה תדעו לעשות בסוף</div>
     <div class="squad">
       <div style="--c:#B9A5FF"><img src="assets/bot-violet.png" alt=""><span class="t">AI Agents</span><h3>סוכנים שעובדים לבד</h3><p>בונים סוכן שמקבל משימה, אוסף את המידע, מפעיל את הכלים הנכונים ומחליט מה לעשות. בלי שתעמדו לו מעל הראש</p></div>
       <div style="--c:#FDA35A"><img src="assets/bot-orange.png" alt=""><span class="t">RAG · Knowledge Base</span><h3>סוכן שמכיר את העסק</h3><p>מחברים את הסוכן למסמכים ולנתונים של הארגון, כדי שיענה לפי מה שכתוב אצלכם ולא ינחש</p></div>
@@ -400,10 +444,10 @@ img.seal{display:block;height:auto}
   <div class="band" style="--g:#9B7DFF">
     <svg class="orb" data-orb="1" viewBox="0 0 210 90"></svg>
     <div class="num ltr">01</div>
-    <ol class="steps"><li class="on"><i>01</i>יסודות</li><li><i>02</i>דאטה ואוטומציה</li><li><i>03</i>הטמעה וגמר</li></ol>
+    <div class="prog"><b>שלב 1 מתוך 3</b><i class="f"></i><i></i><i></i></div>
     <h2>יסודות</h2>
     <div class="en ltr">FOUNDATIONS</div>
-    <div class="meta"><b>4</b>מודולים<span class="mm"><i>01</i><i>02</i><i>03</i><i>04</i></span></div>
+    <div class="meta"><b>4</b>מודולים<span class="rng">01 – 04</span></div>
     <img class="bot" src="assets/wave-violet.png" alt="">
     <div class="ui">
       <div class="hd"><span class="spark"></span>פרומפט</div>
@@ -416,10 +460,8 @@ img.seal{display:block;height:auto}
     <div class="msg"><div class="me"><small>מודול 02</small>אפיון תהליכים ופתרונות דיגיטליים</div><div class="ai"><div>מבינים מה העסק באמת צריך, והופכים תהליך מבולגן לתוכנית עבודה שאפשר לבנות ממנה<span class="tg">Process Design</span></div><img src="assets/bot-violet.png" alt=""></div></div>
     <div class="msg"><div class="me"><small>מודול 03</small>הנדסת פרומפטים ועבודה עם מודלי שפה גדולים</div><div class="ai"><div>איך מבקשים מ-Gemini, מ-ChatGPT ומ-Claude בדיוק את מה שצריך, ומקבלים תוצאה טובה שוב ושוב<span class="tg">Prompt Engineering · LLMs</span></div><img src="assets/bot-violet.png" alt=""></div></div>
     <div class="msg"><div class="me"><small>מודול 04</small>בניית יישומים ודפי נחיתה</div><div class="ai"><div>מרעיון לדף נחיתה, לממשק או לאפליקציה שנראים מקצועי ועובדים<span class="tg">Apps &amp; Landing Pages</span></div><img src="assets/bot-violet.png" alt=""></div></div>
-    <div class="typing"><i></i><i></i><i></i></div>
   </div>
-  <div class="shot" style="--img:url(assets/f-team.jpg);--h:33mm;background-position:50% 70%"></div>
-  <div class="run on-img"><span><b>סוכני AI ואוטומציה</b> · שלב 1</span><span class="n">03</span></div>
+  <div class="run"><span><b>סוכני AI ואוטומציה</b> · שלב 1</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">03</span></span></div>
 </section>
 
 <!-- ============ 4. STAGE 2: a workflow ============ -->
@@ -427,10 +469,10 @@ img.seal{display:block;height:auto}
   <div class="band" style="--g:#38BDF8">
     <svg class="orb" data-orb="2" viewBox="0 0 210 90"></svg>
     <div class="num ltr">02</div>
-    <ol class="steps"><li class="done"><i>01</i>יסודות</li><li class="on"><i>02</i>דאטה ואוטומציה</li><li><i>03</i>הטמעה וגמר</li></ol>
+    <div class="prog"><b>שלב 2 מתוך 3</b><i class="f"></i><i class="f"></i><i></i></div>
     <h2>דאטה ואוטומציה</h2>
     <div class="en ltr">DATA &amp; AUTOMATION</div>
-    <div class="meta"><b>5</b>מודולים<span class="mm"><i>05</i><i>06</i><i>07</i><i>08</i><i>09</i></span></div>
+    <div class="meta"><b>5</b>מודולים<span class="rng">05 – 09</span></div>
     <img class="bot" src="assets/bot-cyan.png" alt="">
     <div class="ui">
       <div class="hd"><span class="spark"></span>תרחיש אוטומציה<span class="live">רץ</span></div>
@@ -445,8 +487,7 @@ img.seal{display:block;height:auto}
     <div class="node l hot" style="top:84mm"><div class="hd"><b>08</b><span class="tg">AI Agents · API · JSON</span></div><h3>שילוב סוכן AI או צ'אטבוט בתהליך אוטומטי</h3><p>משלבים סוכן שמגיב, מנתח ומחליט, ומעבירים מידע בין מערכות עם API ו-JSON</p></div>
     <div class="node r" style="top:112mm"><div class="hd"><b>09</b><span class="tg">CRM &amp; Integrations</span></div><h3>חיבור מערכות עסקיות חיצוניות</h3><p>ה-CRM, הדיוור, הטפסים והניהול מדברים זה עם זה. בלי כפילויות ובלי להקליד פעמיים</p></div>
   </div>
-  <div class="shot" style="--img:url(assets/agents.jpg);--h:38mm;background-position:50% 35%"></div>
-  <div class="run on-img"><span><b>סוכני AI ואוטומציה</b> · שלב 2</span><span class="n">04</span></div>
+  <div class="run"><span><b>סוכני AI ואוטומציה</b> · שלב 2</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">04</span></span></div>
 </section>
 
 <!-- ============ 5. STAGE 3: a launch ============ -->
@@ -454,10 +495,10 @@ img.seal{display:block;height:auto}
   <div class="band" style="--g:#B6F06A">
     <svg class="orb" data-orb="3" viewBox="0 0 210 90"></svg>
     <div class="num ltr">03</div>
-    <ol class="steps"><li class="done"><i>01</i>יסודות</li><li class="done"><i>02</i>דאטה ואוטומציה</li><li class="on"><i>03</i>הטמעה וגמר</li></ol>
+    <div class="prog"><b>שלב 3 מתוך 3</b><i class="f"></i><i class="f"></i><i class="f"></i></div>
     <h2>הטמעה<br>ופרויקט גמר</h2>
     <div class="en ltr">DEPLOY &amp; CAPSTONE</div>
-    <div class="meta"><b>3</b>מודולים<span class="mm"><i>10</i><i>11</i><i>12</i></span></div>
+    <div class="meta"><b>3</b>מודולים<span class="rng">10 – 12</span></div>
     <img class="bot" src="assets/wave-lime.png" alt="">
     <div class="ui">
       <div class="hd"><span class="spark"></span>בדיקות לפני עלייה<span class="live">באוויר</span></div>
@@ -466,38 +507,34 @@ img.seal{display:block;height:auto}
       <div class="row"><span>בדיקות קלט</span><b>✓</b></div>
     </div>
   </div>
-  <div class="pipe">
-    <span class="rail"></span>
-    <div class="s"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="no ltr">10</div><h3>Data Validation ואבטחת מידע בסיסית</h3><span class="tg">Data Validation · Security</span><p>שומרים על נתונים תקינים ומאובטחים: פרטיות, הרשאות, בדיקות קלט ועבודה נכונה עם מידע</p></div>
-    <div class="s"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="no ltr">11</div><h3>היכרות עם פלטפורמות מתקדמות, Vibe Coding</h3><span class="tg">Vibe Coding</span><p>סביבות פיתוח מהירות: מנסים רעיון, בונים מהר ומשפרים תוך כדי עבודה</p></div>
-    <div class="s go"><span class="dot">באוויר</span><div class="no ltr">12</div><h3>פרויקט גמר</h3><span class="tg">Capstone Project</span><p>בונים מוצר אמיתי שמחבר אפיון, תוכן, דאטה, אוטומציה וממשק, ומציגים אותו בדמו</p></div>
+  <div class="mods">
+    <div class="m"><div class="no ltr">10</div><div><h3>Data Validation ואבטחת מידע בסיסית</h3><span class="tg">Data Validation · Security</span><p>שומרים על נתונים תקינים ומאובטחים: פרטיות, הרשאות, בדיקות קלט ועבודה נכונה עם מידע</p></div></div>
+    <div class="m"><div class="no ltr">11</div><div><h3>היכרות עם פלטפורמות מתקדמות, Vibe Coding</h3><span class="tg">Vibe Coding</span><p>סביבות פיתוח מהירות: מנסים רעיון, בונים מהר ומשפרים תוך כדי עבודה</p></div></div>
+    <div class="m"><div class="no ltr">12</div><div><h3>פרויקט גמר</h3><span class="tg">Capstone Project</span><p>בונים מוצר אמיתי שמחבר אפיון, תוכן, דאטה, אוטומציה וממשק, ומציגים אותו בדמו</p><span class="more">הפירוט המלא בעמוד הבא</span></div></div>
   </div>
-  <div class="cap">
-    <div class="en ltr">CAPSTONE PROJECT</div>
-    <h3>פרויקט הגמר</h3>
-    <p>לוקחים בעיה אמיתית מעסק, מתכננים לה פתרון, בונים אותו ומציגים דמו</p>
-    <ol><li>אפיון</li><li>תוכן ודאטה</li><li>אוטומציה וממשק</li><li>הצגת דמו</li></ol>
-  </div>
-  <div class="run on-navy"><span><b>סוכני AI ואוטומציה</b> · שלב 3</span><span class="end"><img src="assets/logo-white.png" alt=""><span class="n">05</span></span></div>
+  <div class="run"><span><b>סוכני AI ואוטומציה</b> · שלב 3</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">05</span></span></div>
 </section>
 
 <!-- ============ 6. PROJECTS ============ -->
 <section class="page pj">
   <div class="hdr">
-    <h2 class="h2">פרויקטי סטודנטים</h2>
-    <p class="lede">דוגמאות לפרויקטים שסטודנטים בנו בקורסים שלנו, כל אחד סביב תהליך אמיתי שיש כמעט בכל עסק</p>
+    <div class="kick">מודול 12</div>
+    <h2 class="h2">פרויקט הגמר</h2>
+    <p class="lede">כל סטודנט בוחר בעיה אמיתית מעסק, מתכנן לה פתרון, בונה אותו ומציג דמו</p>
+    <ol class="path"><li>אפיון</li><li>תוכן ודאטה</li><li>אוטומציה וממשק</li><li>הצגת דמו</li></ol>
   </div>
-  <div class="gal">
-    <div style="--img:url(assets/p1.jpg)"><div class="im"></div><span class="lbl">שירות לקוחות</span><h3>צ'אטבוט ו-AI Agent לשירות לקוחות ושיווק</h3><p>עונה ללקוחות, מחליט מה דחוף ושולף תשובות מהידע של העסק</p></div>
-    <div style="--img:url(assets/p2.jpg)"><div class="im"></div><span class="lbl">ניהול לידים</span><h3>מערכת לניהול לידים ושיווק דיגיטלי</h3><p>מסווגת כל ליד, משלימה עליו פרטים ומעדכנת את ה-CRM</p></div>
-    <div style="--img:url(assets/p3.jpg)"><div class="im"></div><span class="lbl">אוטומציית מכירות</span><h3>אוטומציה לתהליכי מכירה ושירות</h3><p>מנתחת את הנתונים ומציעה מה הצעד הבא מול כל לקוח</p></div>
-    <div style="--img:url(assets/p4.jpg)"><div class="im"></div><span class="lbl">קליטת עובדים</span><h3>אוטומציה לניהול משאבי אנוש</h3><p>קולטת עובד חדש, עונה לפניות שלו ומלווה אותו בימים הראשונים</p></div>
-    <div style="--img:url(assets/p5.jpg)"><div class="im"></div><span class="lbl">דוחות פיננסיים</span><h3>אוטומציה לדוחות וניתוח נתונים פיננסיים</h3><p>מסכמת את המספרים, מסמנת חריגות ומגישה למנהלים את השורה התחתונה</p></div>
-    <div style="--img:url(assets/p6.jpg)"><div class="im"></div><span class="lbl">תזמון משימות</span><h3>מערכת לניהול ותזמון משימות <span style="white-space:nowrap">פנים-ארגוניות</span></h3><p>סוכנים ו-Workflows שמחלקים משימות, מתזמנים אותן ומבצעים</p></div>
-    <div style="--img:url(assets/p7.jpg)"><div class="im"></div><span class="lbl">חוויית לקוח</span><h3>אוטומציה לשיפור חווית לקוח</h3><p>קוראת את המשובים של הלקוחות ומצביעה על מה שכדאי לתקן</p></div>
-    <div class="own" style="--img:url(assets/p8.jpg)"><div class="im"></div><span class="lbl">פרויקט גמר</span><h3>הפרויקט שלכם</h3><p>כל סטודנט בוחר בעיה אמיתית מעסק, מתכנן לה פתרון, בונה אותו ומציג דמו</p></div>
+  <div class="body">
+    <div class="eyebrow">דוגמאות לפרויקטים שסטודנטים בנו בקורסים שלנו</div>
+    <div class="gal">
+      <div style="--img:url(assets/p1.jpg)"><div class="im"></div><span class="lbl">שירות לקוחות</span><h3>צ'אטבוט ו-AI Agent לשירות לקוחות ושיווק</h3><p>עונה ללקוחות, מחליט מה דחוף ושולף תשובות מהידע של העסק</p></div>
+      <div style="--img:url(assets/p2.jpg)"><div class="im"></div><span class="lbl">ניהול לידים</span><h3>מערכת לניהול לידים ושיווק דיגיטלי</h3><p>מסווגת כל ליד, משלימה עליו פרטים ומעדכנת את ה-CRM</p></div>
+      <div style="--img:url(assets/p3.jpg)"><div class="im"></div><span class="lbl">אוטומציית מכירות</span><h3>אוטומציה לתהליכי מכירה ושירות</h3><p>מנתחת את הנתונים ומציעה מה הצעד הבא מול כל לקוח</p></div>
+      <div style="--img:url(assets/p4.jpg)"><div class="im"></div><span class="lbl">קליטת עובדים</span><h3>אוטומציה לניהול משאבי אנוש</h3><p>קולטת עובד חדש, עונה לפניות שלו ומלווה אותו בימים הראשונים</p></div>
+      <div style="--img:url(assets/p5.jpg)"><div class="im"></div><span class="lbl">דוחות פיננסיים</span><h3>אוטומציה לדוחות וניתוח נתונים פיננסיים</h3><p>מסכמת את המספרים, מסמנת חריגות ומגישה למנהלים את השורה התחתונה</p></div>
+      <div style="--img:url(assets/p6.jpg)"><div class="im"></div><span class="lbl">תזמון משימות</span><h3>מערכת לניהול ותזמון משימות <span style="white-space:nowrap">פנים-ארגוניות</span></h3><p>סוכנים ו-Workflows שמחלקים משימות, מתזמנים אותן ומבצעים</p></div>
+    </div>
   </div>
-  <div class="run"><span><b>סוכני AI ואוטומציה</b> · פרויקטים</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">06</span></span></div>
+  <div class="run"><span><b>סוכני AI ואוטומציה</b> · פרויקט הגמר</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">06</span></span></div>
 </section>
 
 <!-- ============ 7. DETAILS ============ -->
@@ -534,32 +571,20 @@ img.seal{display:block;height:auto}
 
 <!-- ============ 8. BACK ============ -->
 <section class="page back">
-  <svg class="rings" data-rings="back" viewBox="0 0 210 297"></svg>
-  <div class="top">
-    <h2 class="h2">לאן ממשיכים מכאן</h2>
-    <div class="roles">
-      <div><b><span class="spark"></span>מומחה אוטומציה ו-AI</b><span>AI Automation Specialist</span></div>
-      <div><b><span class="spark"></span>אדריכל יישומים דיגיטליים</b><span>Digital Solutions Architect</span></div>
-      <div><b><span class="spark"></span>מנהל פרויקטים טכנולוגיים</b><span>Technical Project Manager</span></div>
-      <div><b><span class="spark"></span>מומחה אינטגרציה</b><span>Integration Specialist</span></div>
-      <div><b><span class="spark"></span>יועץ עצמאי ל-AI ואוטומציה</b><span>Freelance AI Consultant</span></div>
-      <div><b><span class="spark"></span>מוביל חדשנות AI</b><span>AI Innovation Lead</span></div>
-      <div class="all"><b><span class="spark"></span>מומחה הדרכה והטמעה</b><span>AI Enablement Trainer</span></div>
-    </div>
-    <div class="place"><b>80%+</b><span>השמה בחממת התעסוקה שמובילה היחידה</span></div>
+  <h2 class="h2">לאן ממשיכים מכאן</h2>
+  <div class="roles">
+    <div><b>מומחה אוטומציה ו-AI</b><span>AI Automation Specialist</span></div>
+    <div><b>אדריכל יישומים דיגיטליים</b><span>Digital Solutions Architect</span></div>
+    <div><b>מנהל פרויקטים טכנולוגיים</b><span>Technical Project Manager</span></div>
+    <div><b>מומחה אינטגרציה</b><span>Integration Specialist</span></div>
+    <div><b>יועץ עצמאי ל-AI ואוטומציה</b><span>Freelance AI Consultant</span></div>
+    <div><b>מוביל חדשנות AI</b><span>AI Innovation Lead</span></div>
+    <div><b>מומחה הדרכה והטמעה</b><span>AI Enablement Trainer</span></div>
   </div>
-  <div class="fund">
-    <div class="big">
-      <small>לזכאים, כולל מילואימניקים</small>
-      <div class="v"><em>עד</em><b>90%</b><em>מימון</em></div>
-      <div class="meter"><i></i></div>
-      <div class="meter-l"><span>0%</span><span>100%</span></div>
-      <p>בתוכנית השוברים, בכפוף לתנאי התוכנית</p>
-    </div>
-    <div class="side">
-      <b>פיקדון</b>
-      <div><h3>חיילים משוחררים</h3><p>הקורס מוכר לשימוש בכספי הפיקדון</p></div>
-    </div>
+  <div class="trio">
+    <div><b class="ltr">80%+</b><span>השמה בחממת התעסוקה שמובילה היחידה</span></div>
+    <div><b>עד 90%</b><span>מימון בתוכנית השוברים לזכאים, כולל מילואימניקים, בכפוף לתנאי התוכנית</span></div>
+    <div><b>פיקדון</b><span>לחיילים משוחררים: הקורס מוכר לשימוש בכספי הפיקדון</span></div>
   </div>
   <div class="cta">
     <div>
@@ -570,7 +595,6 @@ img.seal{display:block;height:auto}
     <div class="qr"><img src="assets/qr.png" alt=""><span>סורקים ובודקים התאמה</span></div>
   </div>
   <div class="end"><img src="assets/logo-white.png" alt="היחידה ללימודי חוץ"><span>לימודים אונליין, מכל מקום בארץ</span></div>
-  <div class="crew"><img src="assets/bot-pink.png" alt=""><img src="assets/bot-cyan.png" alt=""><img src="assets/bot-lime.png" alt=""><img src="assets/bot-orange.png" alt=""><img src="assets/bot-violet.png" alt=""></div>
 </section>
 
 <script>
