@@ -504,6 +504,25 @@ img.seal{display:block;height:auto}
 .lgs img{width:4.2mm;height:4.2mm;display:block}
 .chat .ai .tg{display:flex;justify-content:space-between;align-items:center;direction:ltr}
 .node .hd .tg .lgs{margin-right:2mm}
+
+/* v14: the page bodies carry pictures and voices too */
+.mods.pic{padding:21mm 16mm 0;display:grid;gap:6mm}
+.mods.pic .m{display:grid;grid-template-columns:1fr 78mm;align-items:stretch;height:48mm;padding:0;border:0;background:#fff;border-radius:4mm;overflow:hidden;box-shadow:inset 0 0 0 .3mm var(--line)}
+.mods.pic .tx{padding:5mm 7mm 0 7mm}
+.mods.pic .top{display:flex;align-items:center;gap:3mm}
+.mods.pic .no{font-size:27pt;font-weight:900;line-height:1;letter-spacing:-.02em;color:var(--lime-d)}
+.mods.pic .tg{display:inline;margin:0;font-size:8.2pt;padding-right:3mm;border-right:.3mm solid var(--line)}
+.mods.pic h3{font-size:15.5pt;margin-top:2.6mm}
+.mods.pic p{font-size:10.4pt;line-height:1.5;margin-top:2mm;max-width:none}
+.mods.pic .more{margin-top:2.4mm;font-size:8.8pt}
+.mods.pic .im{background-size:cover;background-repeat:no-repeat}
+.qchat{padding-top:1mm;gap:5mm}
+.qchat .me{font-size:13pt}
+.qchat .ai div{font-size:11pt;line-height:1.5}
+.roles{counter-reset:r}
+.roles div{counter-increment:r}
+.roles div::before{content:"0" counter(r);direction:ltr;unicode-bidi:isolate;font-size:11pt;font-weight:900;color:var(--hi);min-width:9mm;text-align:right}
+.roles b{margin-inline-end:auto}
 </style>
 </head>
 <body>
@@ -627,10 +646,10 @@ img.seal{display:block;height:auto}
       <div class="row"><span>בדיקות קלט</span><b>✓</b></div>
     </div>
   </div>
-  <div class="mods">
-    <div class="m"><div class="no ltr">10</div><div><h3>Data Validation ואבטחת מידע בסיסית</h3><span class="tg">Data Validation · Security</span><p>שומרים על נתונים תקינים ומאובטחים: פרטיות, הרשאות, בדיקות קלט ועבודה נכונה עם מידע</p></div></div>
-    <div class="m"><div class="no ltr">11</div><div><h3>היכרות עם פלטפורמות מתקדמות, Vibe Coding</h3><span class="tg">Vibe Coding</span><p>סביבות פיתוח מהירות: מנסים רעיון, בונים מהר ומשפרים תוך כדי עבודה</p></div></div>
-    <div class="m"><div class="no ltr">12</div><div><h3>פרויקט גמר</h3><span class="tg">Capstone Project</span><p>בונים מוצר אמיתי שמחבר אפיון, תוכן, דאטה, אוטומציה וממשק, ומציגים אותו בדמו</p><span class="more">הפירוט המלא בעמוד הבא</span></div></div>
+  <div class="mods pic">
+    <div class="m"><div class="tx"><div class="top"><b class="no ltr">10</b><span class="tg">Data Validation · Security</span></div><h3>Data Validation ואבטחת מידע בסיסית</h3><p>שומרים על נתונים תקינים ומאובטחים: פרטיות, הרשאות, בדיקות קלט ועבודה נכונה עם מידע</p></div><div class="im" style="background-image:url(assets/s3-data.webp);background-position:50% 45%"></div></div>
+    <div class="m"><div class="tx"><div class="top"><b class="no ltr">11</b><span class="tg">Vibe Coding</span></div><h3>היכרות עם פלטפורמות מתקדמות, Vibe Coding</h3><p>סביבות פיתוח מהירות: מנסים רעיון, בונים מהר ומשפרים תוך כדי עבודה</p></div><div class="im" style="background-image:url(assets/s3-build.webp);background-position:30% 40%"></div></div>
+    <div class="m"><div class="tx"><div class="top"><b class="no ltr">12</b><span class="tg">Capstone Project</span></div><h3>פרויקט גמר</h3><p>בונים מוצר אמיתי שמחבר אפיון, תוכן, דאטה, אוטומציה וממשק, ומציגים אותו בדמו</p><span class="more">הפירוט המלא בעמוד הבא</span></div><div class="im" style="background-image:url(assets/s3-team.webp);background-position:50% 60%"></div></div>
   </div>
   <div class="run"><span><b>סוכני AI ואוטומציה</b> · שלב 3</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">05</span></span></div>
 </section>
@@ -708,11 +727,11 @@ img.seal{display:block;height:auto}
       <div style="--c:var(--navy);--cd:var(--muted)"><h3>תנאי קבלה</h3><ul><li><i>01</i>ראיון אישי או ייעוץ להכוונה מקצועית</li><li><i>02</i>יכולת בסיסית בעבודת מחשב</li><li><i>03</i>היכרות עם אנגלית ברמה בסיסית</li></ul></div>
     </div>
   </div>
-  <div class="faq">
-    <div class="eyebrow"><i>02</i>שאלות ותשובות</div>
-    <div class="q"><div class="n ltr">01</div><div><h3>אני עובד, אפשר לשלב את זה?</h3><p>הלימודים אונליין, מכל מקום בארץ. את מערכת השעות המדויקת מקבלים מיועץ הלימודים</p></div></div>
-    <div class="q"><div class="n ltr">02</div><div><h3>AI משתנה כל חודש, מה שאלמד לא יתיישן?</h3><p>הכלים מתחלפים, היכולת נשארת. לומדים לאפיין תהליך, לחבר בין מערכות ולבנות סוכן. את זה לוקחים לכל כלי חדש שיגיע</p></div></div>
-    <div class="q"><div class="n ltr">03</div><div><h3>איך בודקים זכאות לפיקדון או לשוברים?</h3><p>יועץ הלימודים בודק איתכם את הזכאות ואת המסלול המתאים לכם</p></div></div>
+  <div class="sec"><div class="eyebrow"><i>02</i>שאלות ותשובות</div></div>
+  <div class="chat qchat">
+    <div class="msg"><div class="me">אני עובד, אפשר לשלב את זה?</div><div class="ai"><div>הלימודים אונליין, מכל מקום בארץ. את מערכת השעות המדויקת מקבלים מיועץ הלימודים</div><img src="assets/bot-violet.png" alt=""></div></div>
+    <div class="msg"><div class="me">AI משתנה כל חודש, מה שאלמד לא יתיישן?</div><div class="ai"><div>הכלים מתחלפים, היכולת נשארת. לומדים לאפיין תהליך, לחבר בין מערכות ולבנות סוכן. את זה לוקחים לכל כלי חדש שיגיע</div><img src="assets/bot-violet.png" alt=""></div></div>
+    <div class="msg"><div class="me">איך בודקים זכאות לפיקדון או לשוברים?</div><div class="ai"><div>יועץ הלימודים בודק איתכם את הזכאות ואת המסלול המתאים לכם</div><img src="assets/bot-violet.png" alt=""></div></div>
   </div>
   <p class="fine">ייתכנו שינויים בתוכנית הלימודים ובכלים הנלמדים, בהתאם להתפתחות התחום</p>
   <div class="run"><span><b>סוכני AI ואוטומציה</b> · לפני שמתחילים</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">08</span></span></div>
