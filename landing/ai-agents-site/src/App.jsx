@@ -545,6 +545,7 @@ function Partners({ className = '' }) {
 }
 function Nav() {
   const [open, setOpen] = useState(false)
+  const { motion } = useContext(Motion)
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
   return (
     <>
@@ -559,7 +560,7 @@ function Nav() {
             {NAV_LINKS.map((l) => <a key={l.href} href={l.href} className={`whitespace-nowrap font-display text-[1.05rem] font-semibold transition-colors text-ink hover:text-accent`}>{l.label}</a>)}
           </nav>
           <div className="flex items-center gap-1.5 justify-self-end">
-            <a href="#quiz" className="btn btn-accent !gap-1.5 !px-3 !py-2 !text-[0.95rem] sm:!px-6 sm:!py-2.5 sm:!text-lg">השאירו פרטים<span className="hidden sm:inline-flex"><Arrow /></span></a>
+            <a href="#quiz" className={`btn btn-accent led !gap-1.5 !px-3 !py-2 !text-[0.95rem] sm:!px-6 sm:!py-2.5 sm:!text-lg ${motion ? '' : 'halt'}`}>השאירו פרטים<span className="hidden sm:inline-flex"><Arrow /></span></a>
             <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'} aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full min-[1360px]:hidden">
               {open ? <X size={24} /> : <List size={24} />}
             </button>

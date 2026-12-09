@@ -78,7 +78,15 @@
 @keyframes live { 70% { box-shadow: 0 0 0 8px rgb(74 222 128 / 0); } 100% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0); } }
 
 /* Paused while off screen or switched off. */
+/* The top bar's button: one soft light travels round its edge. Only a transform moves, so it costs the phone nothing. */
+.led { position: relative; z-index: 0; overflow: hidden; background: transparent !important; }
+.led::before { content: ""; position: absolute; z-index: -2; left: 50%; top: 50%; width: 220%; aspect-ratio: 1; margin: -110% 0 0 -110%;
+  background: conic-gradient(from 0deg, #3b5478 0deg, #3b5478 200deg, #5cc8fa 285deg, #eefaff 322deg, #b6f06a 344deg, #3b5478 360deg);
+  animation: led 4.2s linear infinite; }
+.led::after { content: ""; position: absolute; z-index: -1; inset: 2px; border-radius: 14px; background: rgb(var(--accent)); }
+@keyframes led { to { transform: rotate(1turn); } }
 .halt, .halt *, .halt *::before, .halt *::after { animation-play-state: paused !important; }
+.halt.led::before { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -194,3 +202,4 @@
 @keyframes gleam { 0%, 60% { transform: translateX(-130%); } 100% { transform: translateX(340%); } }
 @media (prefers-reduced-motion: reduce) { .gleam > span::after { animation: none; } }
 @media (max-width: 767px) { html { scroll-padding-top: 7rem; } }
+@media (prefers-reduced-motion: reduce) { .led::before { animation: none; } }
