@@ -1,3 +1,7 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Measurement IDs. They are public (visible in any page's source), so they live here with the code.
+[build.environment]
+  VITE_META_PIXEL_ID = "1792850267609258"

@@ -1,4 +1,4 @@
-/* Measurement. The IDs come from the Netlify environment, so turning a tool on needs no code change:
+/* Measurement. The IDs come from the build environment (netlify.toml), so turning a tool on needs no code change:
      VITE_GTM_ID          Google Tag Manager container, e.g. GTM-XXXXXXX (if set, GA4 is configured inside GTM)
      VITE_GA4_ID          GA4 measurement ID, e.g. G-XXXXXXXXXX (used directly only when there is no GTM)
      VITE_META_PIXEL_ID   Meta Pixel ID, digits only
