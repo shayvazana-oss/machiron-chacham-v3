@@ -523,6 +523,21 @@ img.seal{display:block;height:auto}
 .roles div{counter-increment:r}
 .roles div::before{content:"0" counter(r);direction:ltr;unicode-bidi:isolate;font-size:11pt;font-weight:900;color:var(--hi);min-width:9mm;text-align:right}
 .roles b{margin-inline-end:auto}
+
+/* v15: live. Pictures and buttons open a clip on the course site. On paper they are simply marks. */
+a{color:inherit;text-decoration:none}
+.play{flex:none;display:grid;place-items:center;width:9mm;height:9mm;border-radius:50%;background:var(--hi)}
+.play::before{content:"";margin-left:.9mm;border-style:solid;border-width:1.9mm 0 1.9mm 3.1mm;border-color:transparent transparent transparent var(--deep)}
+.gal a.im{display:block;position:relative}
+.gal a.im .play{position:absolute;right:2.5mm;bottom:2.5mm}
+.eyebrow em{font-style:normal;order:3;color:var(--lime-d);font-weight:800}
+.ov .hdr .see{position:absolute;left:0;right:0;bottom:3.2mm;display:flex;justify-content:center;align-items:center;gap:2.6mm;font-size:12pt;font-weight:800;color:#fff}
+.ov .hdr .see .play{width:8mm;height:8mm}
+.ov .hdr .see .play::before{border-width:1.7mm 0 1.7mm 2.8mm}
+.wf{margin-top:15mm}
+.try{position:absolute;left:16mm;right:16mm;bottom:21mm;display:flex;align-items:center;gap:4mm;background:var(--deep);color:#fff;border-radius:4mm;padding:4mm 6mm}
+.try span{font-size:11pt;color:rgba(255,255,255,.8)}
+.try b{display:block;font-size:13.5pt;font-weight:900;color:#fff}
 </style>
 </head>
 <body>
@@ -555,6 +570,7 @@ img.seal{display:block;height:auto}
   <div class="hdr">
     <div class="kick">על הקורס</div>
     <h2 class="h2">תגרמו ל־AI לעבוד בשבילכם,<br><span>לא במקומכם</span></h2>
+    <a class="see" href="https://ai-agent-specialist-preview.netlify.app/watch.html?v=film"><i class="play"></i>ראו אותם בפעולה</a>
   </div>
   <div class="ribbon"><b>עד 90% מימון</b> לזכאים בתוכנית השוברים, כולל מילואימניקים<small>הפרטים בעמוד האחרון</small></div>
   <div class="body">
@@ -626,6 +642,7 @@ img.seal{display:block;height:auto}
     <div class="node l hot" style="top:84mm"><div class="hd"><b>08</b><span class="tg">AI Agents · API · JSON</span></div><h3>שילוב סוכן AI או צ'אטבוט בתהליך אוטומטי</h3><p>משלבים סוכן שמגיב, מנתח ומחליט, ומעבירים מידע בין מערכות עם API ו-JSON</p></div>
     <div class="node r" style="top:112mm"><div class="hd"><b>09</b><span class="tg">CRM &amp; Integrations</span></div><h3>חיבור מערכות עסקיות חיצוניות</h3><p>ה-CRM, הדיוור, הטפסים והניהול מדברים זה עם זה. בלי כפילויות ובלי להקליד פעמיים</p></div>
   </div>
+  <a class="try" href="https://ai-agent-specialist-preview.netlify.app/#about"><i class="play"></i><span><b>רוצים לראות סוכן עובד?</b>תנו לו משימה בעצמכם, באתר הקורס</span></a>
   <div class="run"><span><b>סוכני AI ואוטומציה</b> · שלב 2</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">04</span></span></div>
 </section>
 
@@ -666,14 +683,14 @@ img.seal{display:block;height:auto}
     </div>
   </div>
   <div class="body">
-    <div class="eyebrow">דוגמאות לפרויקטים שסטודנטים בנו בקורסים שלנו</div>
+    <div class="eyebrow">דוגמאות לפרויקטים שסטודנטים בנו בקורסים שלנו<em>לחצו על תמונה לצפייה</em></div>
     <div class="gal">
-      <div style="--img:url(assets/p1.jpg)"><div class="im"></div><span class="lbl">שירות לקוחות</span><h3>צ'אטבוט ו-AI Agent לשירות לקוחות ושיווק</h3><p>עונה ללקוחות, מחליט מה דחוף ושולף תשובות מהידע של העסק</p></div>
-      <div style="--img:url(assets/p2.jpg)"><div class="im"></div><span class="lbl">ניהול לידים</span><h3>מערכת לניהול לידים ושיווק דיגיטלי</h3><p>מסווגת כל ליד, משלימה עליו פרטים ומעדכנת את ה-CRM</p></div>
-      <div style="--img:url(assets/p3.jpg)"><div class="im"></div><span class="lbl">אוטומציית מכירות</span><h3>אוטומציה לתהליכי מכירה ושירות</h3><p>מנתחת את הנתונים ומציעה מה הצעד הבא מול כל לקוח</p></div>
-      <div style="--img:url(assets/p4.jpg)"><div class="im"></div><span class="lbl">קליטת עובדים</span><h3>אוטומציה לניהול משאבי אנוש</h3><p>קולטת עובד חדש, עונה לפניות שלו ומלווה אותו בימים הראשונים</p></div>
-      <div style="--img:url(assets/p5.jpg)"><div class="im"></div><span class="lbl">דוחות פיננסיים</span><h3>אוטומציה לדוחות וניתוח נתונים פיננסיים</h3><p>מסכמת את המספרים, מסמנת חריגות ומגישה למנהלים את השורה התחתונה</p></div>
-      <div style="--img:url(assets/p6.jpg)"><div class="im"></div><span class="lbl">תזמון משימות</span><h3>מערכת לניהול ותזמון משימות <span style="white-space:nowrap">פנים-ארגוניות</span></h3><p>סוכנים ו-Workflows שמחלקים משימות, מתזמנים אותן ומבצעים</p></div>
+      <div style="--img:url(assets/p1.jpg)"><a class="im" href="https://ai-agent-specialist-preview.netlify.app/watch.html?v=p1"><i class="play"></i></a><span class="lbl">שירות לקוחות</span><h3>צ'אטבוט ו-AI Agent לשירות לקוחות ושיווק</h3><p>עונה ללקוחות, מחליט מה דחוף ושולף תשובות מהידע של העסק</p></div>
+      <div style="--img:url(assets/p2.jpg)"><a class="im" href="https://ai-agent-specialist-preview.netlify.app/watch.html?v=p2"><i class="play"></i></a><span class="lbl">ניהול לידים</span><h3>מערכת לניהול לידים ושיווק דיגיטלי</h3><p>מסווגת כל ליד, משלימה עליו פרטים ומעדכנת את ה-CRM</p></div>
+      <div style="--img:url(assets/p3.jpg)"><a class="im" href="https://ai-agent-specialist-preview.netlify.app/watch.html?v=p3"><i class="play"></i></a><span class="lbl">אוטומציית מכירות</span><h3>אוטומציה לתהליכי מכירה ושירות</h3><p>מנתחת את הנתונים ומציעה מה הצעד הבא מול כל לקוח</p></div>
+      <div style="--img:url(assets/p4.jpg)"><a class="im" href="https://ai-agent-specialist-preview.netlify.app/watch.html?v=p4"><i class="play"></i></a><span class="lbl">קליטת עובדים</span><h3>אוטומציה לניהול משאבי אנוש</h3><p>קולטת עובד חדש, עונה לפניות שלו ומלווה אותו בימים הראשונים</p></div>
+      <div style="--img:url(assets/p5.jpg)"><a class="im" href="https://ai-agent-specialist-preview.netlify.app/watch.html?v=p5"><i class="play"></i></a><span class="lbl">דוחות פיננסיים</span><h3>אוטומציה לדוחות וניתוח נתונים פיננסיים</h3><p>מסכמת את המספרים, מסמנת חריגות ומגישה למנהלים את השורה התחתונה</p></div>
+      <div style="--img:url(assets/p6.jpg)"><a class="im" href="https://ai-agent-specialist-preview.netlify.app/watch.html?v=p6"><i class="play"></i></a><span class="lbl">תזמון משימות</span><h3>מערכת לניהול ותזמון משימות <span style="white-space:nowrap">פנים-ארגוניות</span></h3><p>סוכנים ו-Workflows שמחלקים משימות, מתזמנים אותן ומבצעים</p></div>
     </div>
   </div>
   <div class="run"><span><b>סוכני AI ואוטומציה</b> · פרויקט הגמר</span><span class="end"><img src="assets/logo-dark.png" alt=""><span class="n">06</span></span></div>
